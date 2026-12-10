@@ -8,6 +8,9 @@
 Mono-dépôt du projet de mémoire DevOps : `backend` (Django + DRF), `frontend`
 (Next.js), orchestrés avec Docker Compose pour le développement local.
 
+Application en ligne : <https://gestion-patients.abrdns.com> (VM Google Cloud,
+déployée automatiquement par la chaîne CI/CD à chaque fusion sur `main`).
+
 ## Prérequis
 
 - [Docker](https://docs.docker.com/get-docker/) et Docker Compose (inclus dans
