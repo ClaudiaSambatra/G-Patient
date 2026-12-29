@@ -168,15 +168,25 @@ gestion-patients/
 └── docker-compose.yml  # Orchestration de dev (backend, frontend, db, pgadmin)
 ```
 
-## Prochaines étapes (voir le cahier des charges)
+## Avancement du cahier des charges
 
-- Étape 3 : compléter le backend (endpoints rendez-vous, consultations,
-  ordonnances, facturation, tests)
-- Étape 4 : construire les pages du frontend (patients, rendez-vous,
-  consultations…) avec shadcn/ui
-- Étape 5 : pipeline CI (GitHub Actions — lint + tests à chaque push)
-- Étape 6 : conteneurisation de prod et CD (Docker Hub / GHCR)
-- Étape 7 : supervision (Prometheus/Grafana), journaux (Loki), sécurité (Trivy, OWASP ZAP)
+Les étapes de développement et d'industrialisation sont déjà réalisées dans le dépôt :
+
+| Étape | État | Éléments présents |
+|---|---|---|
+| Environnement de développement | Terminé | Dockerfiles de développement et de production, Compose, Django, Next.js et PostgreSQL |
+| Backend et API | Terminé | Authentification JWT et rôles, patients, rendez-vous, consultations, ordonnances, examens, facturation, stocks, planning, téléconsultations et journal d'audit |
+| Interface web | Réalisée | Pages des modules métier, appels API, états de chargement et gestion des erreurs |
+| Intégration continue | Terminé | GitHub Actions : lint backend et frontend, tests backend et API, analyse SonarCloud conditionnelle |
+| Conteneurisation et livraison | Terminé | Images de production publiées sur GHCR et déploiement automatisé par Ansible sur la VM |
+| Supervision et sécurité | Terminé | Prometheus, Grafana, Loki, sauvegardes, Trivy et scan OWASP ZAP |
+| Déploiement de démonstration | Terminé | Application en ligne derrière un proxy HTTPS |
+
+Les travaux restant à suivre sont la couverture complète des écrans en français, malagasy et anglais, ainsi que les livrables du mémoire qui ne résident pas dans le code : espace Notion (backlog, sprints et journal de bord), maquettes Figma, rapport et support de soutenance. Le portail patient est une évolution V2 optionnelle du cahier des charges.
+
+### Téléconsultation vidéo
+
+La page **Téléconsultation** permet au personnel autorisé de lier une séance à un rendez-vous futur de consultation, puis au médecin concerné de démarrer et terminer la séance. Le lien patient est un jeton aléatoire à usage de salle : il ne révèle pas l'identité du patient dans le nom de la salle. La page patient attend le démarrage du médecin avant d'afficher la visioconférence Jitsi. Le médecin peut enregistrer des notes internes ; elles ne sont pas visibles par la secrétaire ni par le patient. L'URL du service Jitsi se règle avec `JITSI_BASE_URL` (par défaut `https://meet.jit.si`) ; sur le déploiement Ansible, utilisez la variable GitHub `APP_JITSI_BASE_URL`. Le serveur Jitsi reçoit les flux audio et vidéo : le service public par défaut convient à une démonstration, et une instance contrôlée doit être configurée pour les données de santé réelles.
 
 ## Récupération de mot de passe par Email
 

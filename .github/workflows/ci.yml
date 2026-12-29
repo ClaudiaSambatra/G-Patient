@@ -493,6 +493,7 @@ jobs:
       APP_ADMIN_PASSWORD: ${{ secrets.APP_ADMIN_PASSWORD }}
       APP_EMAIL_HOST_USER: ${{ secrets.APP_EMAIL_HOST_USER }}
       APP_EMAIL_HOST_PASSWORD: ${{ secrets.APP_EMAIL_HOST_PASSWORD }}
+      APP_JITSI_BASE_URL: ${{ vars.APP_JITSI_BASE_URL }}
       # Supervision Grafana Cloud (facultatif : sans ces secrets, Alloy ne démarre pas)
       APP_GRAFANA_CLOUD_PROM_URL: ${{ secrets.APP_GRAFANA_CLOUD_PROM_URL }}
       APP_GRAFANA_CLOUD_PROM_USER: ${{ secrets.APP_GRAFANA_CLOUD_PROM_USER }}
