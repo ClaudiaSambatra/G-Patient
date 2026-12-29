@@ -26,8 +26,10 @@ import {
   FactureMedModalState,
 } from "@/components/consultations/FactureMedicamentsModal"
 import { useConsultationMutations } from "@/components/consultations/useConsultationMutations"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 export default function ConsultationsPage() {
+  const { t } = useI18n()
   const [search, setSearch] = useState("")
   const [dateDebut, setDateDebut] = useState("")
   const [dateFin, setDateFin] = useState("")
@@ -184,13 +186,13 @@ export default function ConsultationsPage() {
             </div>
             <div>
               <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl flex items-center gap-2.5">
-                Consultations médicales
+                {t.consultations.titre}
                 <span className="rounded-full bg-primary/10 px-3 py-0.5 text-xs font-semibold text-primary dark:bg-primary/20 dark:text-primary-foreground">
-                  {data?.count ?? 0} dossiers
+                  {data?.count ?? 0} {t.consultations.dossiers}
                 </span>
               </h1>
               <p className="text-sm text-muted-foreground mt-0.5">
-                Registre médical, constantes vitales, diagnostics et suivi des patients
+                {t.consultations.sousTitre}
               </p>
             </div>
           </div>

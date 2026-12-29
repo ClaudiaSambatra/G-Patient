@@ -30,6 +30,7 @@ class RendezVous(models.Model):
         related_name='rendez_vous_controles'
     )
     motif = models.CharField(max_length=255, blank=True)
+    rappel_envoye_le = models.DateTimeField(null=True, blank=True)
     date_creation = models.DateTimeField(auto_now_add=True)
     date_modification = models.DateTimeField(auto_now=True)
 
@@ -164,7 +165,12 @@ class RendezVous(models.Model):
 
         ancien_statut = None
         if self.pk:
-            ancien_statut = RendezVous.objects.filter(pk=self.pk).values_list('statut', flat=True).first()
+            ancien = RendezVous.objects.filter(pk=self.pk).values('statut', 'date_heure').first()
+            if ancien:
+                ancien_statut = ancien['statut']
+                if ancien['date_heure'] != self.date_heure:
+                    # Un RDV déplacé à une nouvelle date redevient éligible à un rappel
+                    self.rappel_envoye_le = None
 
         super().save(*args, **kwargs)
 

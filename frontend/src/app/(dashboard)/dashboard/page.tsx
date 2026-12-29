@@ -27,8 +27,10 @@ import { SecretaireDashboardView } from "@/components/dashboard/SecretaireDashbo
 import { MedecinDashboardView } from "@/components/dashboard/MedecinDashboardView"
 import { AdminDashboardView } from "@/components/dashboard/AdminDashboardView"
 import { GardesEnCours } from "@/components/planning/GardesEnCours"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 export default function DashboardPage() {
+  const { langue, t } = useI18n()
   const queryClient = useQueryClient()
   const [notification, setNotification] = useState<{ type: "success" | "error"; message: string } | null>(null)
 
@@ -73,16 +75,17 @@ export default function DashboardPage() {
       queryClient.invalidateQueries({ queryKey: ["rendezvous"] })
       showNotification(
         "success",
-        "Présence du patient confirmée avec succès. Il apparaît désormais dans la file d'attente."
+        t.dashboard.presenceConfirmee
       )
     },
     onError: () => {
-      showNotification("error", "Impossible de confirmer la présence.")
+      showNotification("error", t.dashboard.presenceErreur)
     },
   })
 
   const isLoading = userLoading || statsLoading
-  const todayFormatted = new Date().toLocaleDateString("fr-FR", {
+  const locale = langue === "mg" ? "mg-MG" : langue === "en" ? "en-US" : "fr-FR"
+  const todayFormatted = new Date().toLocaleDateString(locale, {
     weekday: "long",
     day: "numeric",
     month: "long",
@@ -93,7 +96,7 @@ export default function DashboardPage() {
     return (
       <div className="flex flex-1 flex-col items-center justify-center min-h-[60vh] gap-3">
         <Heartbeat size={36} weight="duotone" className="text-primary animate-pulse" />
-        <p className="text-sm font-medium text-muted-foreground">Chargement de votre tableau de bord...</p>
+        <p className="text-sm font-medium text-muted-foreground">{t.dashboard.chargement}</p>
       </div>
     )
   }
@@ -125,11 +128,11 @@ export default function DashboardPage() {
             <div className="flex items-center gap-2.5 flex-wrap">
               <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
                 {user?.role === "MEDECIN" ? (
-                  <>Bonjour, Dr. {user.last_name}</>
+                  <>{t.dashboard.salutation}, Dr. {user.last_name}</>
                 ) : user?.role === "ADMIN" || user?.is_superuser ? (
-                  <>Tableau de bord Administrateur</>
+                  <>{t.dashboard.titreAdmin}</>
                 ) : (
-                  <>Bonjour, {user?.first_name || user?.username}</>
+                  <>{t.dashboard.salutation}, {user?.first_name || user?.username}</>
                 )}
               </h1>
               <Badge
@@ -149,7 +152,7 @@ export default function DashboardPage() {
                 ) : (
                   <UserCheck size={14} weight="duotone" />
                 )}
-                {user?.role === "MEDECIN" ? "Médecin Praticien" : user?.role_display || user?.role}
+                {user?.role === "MEDECIN" ? t.dashboard.roleMedecin : t.nav.roles[user?.role || "SECRETAIRE"]}
               </Badge>
             </div>
             <p className="text-xs sm:text-sm text-muted-foreground capitalize flex items-center gap-1.5" suppressHydrationWarning>
@@ -165,10 +168,10 @@ export default function DashboardPage() {
               onClick={() => refetch()}
               disabled={isRefetching}
               className="gap-2 text-xs h-9 cursor-pointer"
-              title="Actualiser les données"
+              title={t.dashboard.actualiserTitle}
             >
               <ArrowClockwise size={16} weight="bold" className={`${isRefetching ? "animate-spin text-primary" : ""}`} />
-              Actualiser
+              {t.dashboard.actualiser}
             </Button>
           </div>
         </div>

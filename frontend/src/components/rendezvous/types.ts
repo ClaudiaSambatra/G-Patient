@@ -21,6 +21,7 @@ export interface RendezVous {
   patient: number
   patient_nom: string
   patient_contact: string
+  patient_email?: string
   patient_allergies?: string
   patient_antecedents?: string
   medecin: number
@@ -32,6 +33,7 @@ export interface RendezVous {
   consultation_origine?: number | null
   statut_paiement: "PAYE" | "IMPAYE" | "GRATUIT"
   motif: string
+  rappel_envoye_le?: string | null
   consultation_id?: number | null
   facture_id?: number | null
 }

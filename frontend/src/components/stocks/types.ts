@@ -50,6 +50,6 @@ export const MEDICAMENT_FORM_VIDE: MedicamentForm = {
 
 export type MouvementMode = "ENTREE" | "AJUSTEMENT"
 
-export function formatAriary(valeur: string | number) {
-  return `${Number(valeur).toLocaleString("fr-FR")} Ar`
+export function formatAriary(valeur: string | number, locale = "fr-FR") {
+  return `${Number(valeur).toLocaleString(locale)} Ar`
 }

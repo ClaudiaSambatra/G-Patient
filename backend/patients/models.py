@@ -1,3 +1,4 @@
+import re
 from datetime import date
 from django.db import models
 
@@ -25,6 +26,9 @@ class Patient(models.Model):
     date_naissance = models.DateField()
     contact = models.CharField(
         max_length=100, blank=True, help_text="Téléphone et/ou courriel"
+    )
+    email = models.EmailField(
+        blank=True, default="", help_text="Adresse courriel pour les rappels de rendez-vous"
     )
     adresse = models.TextField(blank=True)
     antecedents = models.TextField(blank=True, help_text="Antécédents médicaux")
@@ -56,6 +60,16 @@ class Patient(models.Model):
                 < (self.date_naissance.month, self.date_naissance.day)
             )
         )
+
+    def courriel_destinataire(self):
+        """Retourne l'e-mail dédié du patient ou, à défaut, celui extrait du champ contact."""
+        if self.email:
+            return self.email.strip()
+        if self.contact:
+            match = re.search(r'[\w.+-]+@[\w-]+\.[\w.-]+', self.contact)
+            if match:
+                return match.group(0)
+        return ''
 
 
 class DocumentMedical(models.Model):

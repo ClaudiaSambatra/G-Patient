@@ -63,6 +63,7 @@ class UtilisateurSerializer(serializers.ModelSerializer):
             'first_name',
             'last_name',
             'role',
+            'langue',
             'telephone',
             'photo',
             'specialite',
@@ -138,6 +139,7 @@ class UtilisateurCreateSerializer(serializers.ModelSerializer):
             'first_name',
             'last_name',
             'role',
+            'langue',
             'telephone',
             'password',
             'is_active',
@@ -183,6 +185,7 @@ class UtilisateurUpdateSerializer(serializers.ModelSerializer):
             'first_name',
             'last_name',
             'role',
+            'langue',
             'telephone',
             'is_active',
             'specialite',
@@ -280,7 +283,7 @@ class UserProfileUpdateSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Utilisateur
-        fields = ['first_name', 'last_name', 'telephone', 'photo']
+        fields = ['first_name', 'last_name', 'telephone', 'photo', 'langue']
 
     def validate(self, attrs):
         forbidden_fields = {'role', 'is_active', 'email', 'username', 'is_staff', 'is_superuser', 'id'}

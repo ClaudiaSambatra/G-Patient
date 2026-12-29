@@ -22,6 +22,8 @@ interface RendezVousTableViewProps {
   onOpenEdit: (rdv: RendezVous) => void
   onCancelRdv: (id: number) => void
   onDeleteRdv: (id: number) => void
+  onSendReminder: (id: number) => void
+  isSendingReminder?: boolean
 }
 
 export function RendezVousTableView({
@@ -40,6 +42,8 @@ export function RendezVousTableView({
   onOpenEdit,
   onCancelRdv,
   onDeleteRdv,
+  onSendReminder,
+  isSendingReminder = false,
 }: RendezVousTableViewProps) {
   return (
     <Card className="border-border/80 shadow-xs rounded-lg overflow-hidden">
@@ -90,6 +94,8 @@ export function RendezVousTableView({
                     onOpenEdit={onOpenEdit}
                     onCancelRdv={onCancelRdv}
                     onDeleteRdv={onDeleteRdv}
+                    onSendReminder={onSendReminder}
+                    isSendingReminder={isSendingReminder}
                   />
                 ))}
               </tbody>

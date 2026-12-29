@@ -1,0 +1,1012 @@
+export type Langue = "fr" | "mg" | "en"
+
+export const LANGUES_DISPONIBLES: Array<{ code: Langue; label: string; court: string }> = [
+  { code: "fr", label: "Français", court: "FR" },
+  { code: "mg", label: "Malagasy", court: "MG" },
+  { code: "en", label: "English", court: "EN" },
+]
+
+export interface DictionnaireI18n {
+  commun: {
+    langue: string
+    rechercher: string
+    reinitialiser: string
+    filtresAvances: string
+    ajouter: string
+    modifier: string
+    supprimer: string
+    annuler: string
+    enregistrer: string
+    fermer: string
+    actions: string
+    chargement: string
+    precedent: string
+    suivant: string
+    exporterPdf: string
+    copier: string
+    copie: string
+    envoyer: string
+    statut: string
+    date: string
+    heure: string
+    patient: string
+    medecin: string
+    tous: string
+    aucunResultat: string
+  }
+  nav: {
+    appNom: string
+    tableauBord: string
+    patients: string
+    rendezVous: string
+    teleconsultations: string
+    planning: string
+    consultations: string
+    ordonnances: string
+    examens: string
+    facturation: string
+    stocks: string
+    utilisateurs: string
+    journalAudit: string
+    deconnexion: string
+    monProfil: string
+    roles: {
+      ADMIN: string
+      MEDECIN: string
+      SECRETAIRE: string
+      PATIENT: string
+    }
+  }
+  auth: {
+    titreConnexionPrefix: string
+    titreConnexionAccent: string
+    sousTitreConnexion: string
+    nomUtilisateur: string
+    placeholderUtilisateur: string
+    motDePasse: string
+    placeholderMotDePasse: string
+    motDePasseOublie: string
+    seConnecter: string
+    connexionEnCours: string
+    erreurReseau: string
+    erreurIdentifiants: string
+    erreurGenerique: string
+  }
+  profil: {
+    titre: string
+    sousTitre: string
+    chargement: string
+    erreurChargement: string
+    carteLangueTitre: string
+    carteLangueDesc: string
+    langueEnregistree: string
+  }
+  patients: {
+    titre: string
+    sousTitre: string
+    nouveau: string
+    placeholderRecherche: string
+    pathologie: string
+    medecinTraitant: string
+    sexe: string
+    groupeSanguin: string
+    periodeDu: string
+    periodeAu: string
+    dossierMedical: string
+  }
+  rendezVous: {
+    titre: string
+    sousTitre: string
+    nouveau: string
+    rappels24h: string
+    envoiEnCours: string
+    liste: string
+    calendrier: string
+    rappel: string
+    rappele: string
+    teleconsultation: string
+    cabinet: string
+  }
+  teleconsultations: {
+    titre: string
+    sousTitre: string
+    nouvelleSeance: string
+    rejoindreSalle: string
+    demarrer: string
+    terminer: string
+    annuler: string
+    copierLienPatient: string
+    lienCopie: string
+    envoyerInvitation: string
+    ouvrirOnglet: string
+    quitterSalle: string
+    notesSeance: string
+    enregistrerNotes: string
+    aucuneSeance: string
+    statuts: {
+      PLANIFIEE: string
+      EN_COURS: string
+      TERMINEE: string
+      ANNULEE: string
+    }
+    publicTitre: string
+    publicSousTitre: string
+    publicRejoindreBouton: string
+    publicInvalide: string
+    publicTerminee: string
+    selectionnerRdv: string
+    aucunRdvEligible: string
+    chargement: string
+    erreurChargement: string
+    erreurCreation: string
+    creationReussie: string
+    demarrageErreur: string
+    finErreur: string
+    annulationConfirmee: string
+    notesEnregistrees: string
+    patient: string
+    medecin: string
+    date: string
+    enAttenteActivation: string
+    actualiser: string
+    videoError: string
+  }
+  dashboard: {
+    chargement: string
+    salutation: string
+    titreAdmin: string
+    roleMedecin: string
+    actualiser: string
+    actualiserTitle: string
+    presenceConfirmee: string
+    presenceErreur: string
+    secretaire: {
+      patients: string
+      nouveauxPatients: string
+      rdvJour: string
+      salleAttente: string
+      rdvConfirmer: string
+      consultationsJour: string
+      facturesEmises: string
+      encaisseJour: string
+    }
+    medecin: {
+      rdvJour: string
+      enAttente: string
+      consultesJour: string
+      totalActes: string
+      suivisRecommandes: string
+      suivisAVenir: string
+    }
+    admin: {
+      patients: string
+      consultations: string
+      recettes: string
+      resteRecouvrer: string
+      tauxRecouvrement: string
+      totalRdv: string
+      facturesImpayees: string
+      medecinsPresents: string
+    }
+  }
+  stocks: {
+    titre: string
+    sousTitre: string
+    nouveauMedicament: string
+    recherchePlaceholder: string
+    commander: string
+    actif: string
+    modifie: string
+    ajoute: string
+    erreurEnregistrer: string
+    entreeEnregistree: string
+    inventaireEnregistre: string
+    erreurMouvement: string
+    medicament: string
+    prixUnitaire: string
+    enStock: string
+    seuil: string
+    actions: string
+    chargement: string
+    aucunMedicament: string
+    desactive: string
+    rupture: string
+    aCommander: string
+    reception: string
+    ajustement: string
+    historique: string
+    nouveau: string
+    modifierMedicament: string
+    nom: string
+    placeholderNom: string
+    dosage: string
+    placeholderDosage: string
+    forme: string
+    unite: string
+    placeholderUnite: string
+    seuilAlerte: string
+    stockInitial: string
+    proposeMedecins: string
+    stockExplainer: string
+    annuler: string
+    enregistrer: string
+    enregistrerEnCours: string
+    receptionTitre: string
+    inventaireTitre: string
+    quantiteRecue: string
+    quantiteComptee: string
+    motif: string
+    motifLivraison: string
+    motifInventaire: string
+    valider: string
+    historiqueTitre: string
+    aucunMouvement: string
+    date: string
+    type: string
+    variation: string
+    stock: string
+    motifAuteur: string
+    par: string
+    entree: string
+    sortie: string
+  }
+  consultations: {
+    titre: string
+    dossiers: string
+    sousTitre: string
+    recherchePlaceholder: string
+    du: string
+    au: string
+    reinitialiserFiltres: string
+    registre: string
+    page: string
+    sur: string
+    resultat: string
+    resultats: string
+    chargement: string
+    patienter: string
+    aucune: string
+    aucunResultat: string
+    aucunResultatDescription: string
+    effacerFiltres: string
+    dateHeure: string
+    patient: string
+    medecin: string
+    motifDiagnostic: string
+    indicateurs: string
+    paiement: string
+    action: string
+    sansContact: string
+    motifNonPrecise: string
+    diagnostic: string
+    enAttente: string
+    constantes: string
+    sansConstantes: string
+    suiviPrevu: string
+    paye: string
+    impaye: string
+    gratuit: string
+    consulter: string
+    consultation: string
+    consultations: string
+    precedent: string
+    suivant: string
+    suiviGratuit: string
+    ans: string
+    neLe: string
+    modifierConsultation: string
+    fermerDossier: string
+    modificationReglementee: string
+    motifConsultation: string
+    diagnosticLabel: string
+    observationsCliniques: string
+    compteRenduMedical: string
+  }
+  facturation: {
+    titre: string
+    sousTitre: string
+    nouvelleFacture: string
+    factureEnregistree: string
+    erreurCreation: string
+    factureEncaissee: string
+    erreurEncaissement: string
+    rendezVousConfirme: string
+    recherchePlaceholder: string
+    type: string
+    tousTypes: string
+    consultation: string
+    medicaments: string
+    statut: string
+    tousStatuts: string
+    impayee: string
+    payee: string
+    annulee: string
+    registre: string
+    chargement: string
+    aucune: string
+    modifierFiltres: string
+    referenceDate: string
+    patient: string
+    designation: string
+    montant: string
+    action: string
+    encaisser: string
+    recu: string
+    patientSelectionner: string
+    attacherRdv: string
+    liaisonAutomatique: string
+    rdvConfirmePaiement: string
+    typePrestation: string
+    consultationMedicale: string
+    designationConsultationDefaut: string
+    designationMotif: string
+    placeholderDesignation: string
+    montantTotal: string
+    tarifStandard: string
+    annulerAction: string
+    creation: string
+    creerFacture: string
+  }
+  pages: {
+    dashboardTitre: string
+    consultationsTitre: string
+    ordonnancesTitre: string
+    examensTitre: string
+    facturationTitre: string
+    stocksTitre: string
+    planningTitre: string
+    utilisateursTitre: string
+    auditTitre: string
+  }
+}
+
+export const DICTIONNAIRES: Record<Langue, DictionnaireI18n> = {
+  fr: {
+    commun: {
+      langue: "Langue",
+      rechercher: "Rechercher",
+      reinitialiser: "Réinitialiser",
+      filtresAvances: "Filtres avancés",
+      ajouter: "Ajouter",
+      modifier: "Modifier",
+      supprimer: "Supprimer",
+      annuler: "Annuler",
+      enregistrer: "Enregistrer",
+      fermer: "Fermer",
+      actions: "Actions",
+      chargement: "Chargement...",
+      precedent: "Précédent",
+      suivant: "Suivant",
+      exporterPdf: "Exporter PDF",
+      copier: "Copier",
+      copie: "Copié",
+      envoyer: "Envoyer",
+      statut: "Statut",
+      date: "Date",
+      heure: "Heure",
+      patient: "Patient",
+      medecin: "Médecin",
+      tous: "Tous",
+      aucunResultat: "Aucun résultat trouvé",
+    },
+    nav: {
+      appNom: "Gestion Patients",
+      tableauBord: "Tableau de bord",
+      patients: "Patients",
+      rendezVous: "Rendez-vous",
+      teleconsultations: "Téléconsultation",
+      planning: "Planning des médecins",
+      consultations: "Consultations",
+      ordonnances: "Ordonnances",
+      examens: "Examens médicaux",
+      facturation: "Facturation",
+      stocks: "Pharmacie & stocks",
+      utilisateurs: "Utilisateurs",
+      journalAudit: "Journal d'audit",
+      deconnexion: "Déconnexion",
+      monProfil: "Accéder à mon profil",
+      roles: {
+        ADMIN: "Admin",
+        MEDECIN: "Médecin",
+        SECRETAIRE: "Secrétaire",
+        PATIENT: "Patient",
+      },
+    },
+    auth: {
+      titreConnexionPrefix: "Bon",
+      titreConnexionAccent: "retour",
+      sousTitreConnexion: "Connectez-vous pour accéder à la gestion de vos patients.",
+      nomUtilisateur: "Nom d'utilisateur",
+      placeholderUtilisateur: "Entrez votre nom d'utilisateur",
+      motDePasse: "Mot de passe",
+      placeholderMotDePasse: "Entrez votre mot de passe",
+      motDePasseOublie: "Mot de passe oublié ?",
+      seConnecter: "Se connecter",
+      connexionEnCours: "Connexion en cours...",
+      erreurReseau: "Impossible de contacter le serveur. Veuillez vérifier que le backend est en cours d'exécution.",
+      erreurIdentifiants: "Identifiants incorrects ou compte inactif. Veuillez réessayer.",
+      erreurGenerique: "Une erreur est survenue lors de la connexion.",
+    },
+    profil: {
+      titre: "Mon profil",
+      sousTitre: "Gérez vos informations personnelles et les détails de votre compte",
+      chargement: "Chargement du profil...",
+      erreurChargement: "Impossible de charger votre profil. Veuillez vous reconnecter.",
+      carteLangueTitre: "Langue de l'interface",
+      carteLangueDesc: "Choisissez la langue d'affichage de l'application (Français, Malagasy ou English).",
+      langueEnregistree: "Préférence de langue mise à jour.",
+    },
+    patients: {
+      titre: "Gestion des Patients",
+      sousTitre: "Consultez, enregistrez et mettez à jour les dossiers médicaux complets",
+      nouveau: "Nouveau Patient",
+      placeholderRecherche: "Rechercher par nom, prénom, téléphone, courriel...",
+      pathologie: "Pathologie / Antécédent",
+      medecinTraitant: "Médecin traitant",
+      sexe: "Sexe",
+      groupeSanguin: "Groupe",
+      periodeDu: "Visite / dossier du",
+      periodeAu: "Au",
+      dossierMedical: "Dossier médical",
+    },
+    rendezVous: {
+      titre: "Agenda & Rendez-vous",
+      sousTitre: "Gérez les rendez-vous des patients et le planning médical en temps réel",
+      nouveau: "Nouveau RDV",
+      rappels24h: "Rappels 24h",
+      envoiEnCours: "Envoi...",
+      liste: "Liste",
+      calendrier: "Calendrier",
+      rappel: "Rappel",
+      rappele: "Rappelé",
+      teleconsultation: "Téléconsultation",
+      cabinet: "Au cabinet",
+    },
+    teleconsultations: {
+      titre: "Téléconsultation",
+      sousTitre: "Consultations médicales à distance par visioconférence sécurisée",
+      nouvelleSeance: "Nouvelle téléconsultation",
+      rejoindreSalle: "Ouvrir la salle vidéo",
+      demarrer: "Démarrer la séance",
+      terminer: "Terminer",
+      annuler: "Annuler",
+      copierLienPatient: "Copier le lien patient",
+      lienCopie: "Lien copié",
+      envoyerInvitation: "Envoyer le lien par e-mail",
+      ouvrirOnglet: "Ouvrir en plein écran",
+      quitterSalle: "Fermer la salle",
+      notesSeance: "Notes de téléconsultation",
+      enregistrerNotes: "Enregistrer les notes",
+      aucuneSeance: "Aucune séance de téléconsultation",
+      statuts: {
+        PLANIFIEE: "Planifiée",
+        EN_COURS: "En cours",
+        TERMINEE: "Terminée",
+        ANNULEE: "Annulée",
+      },
+      publicTitre: "Salle de téléconsultation",
+      publicSousTitre: "Vous allez rejoindre votre consultation vidéo avec votre praticien.",
+      publicRejoindreBouton: "Rejoindre la visioconférence",
+      publicInvalide: "Lien de téléconsultation introuvable ou expiré.",
+      publicTerminee: "Cette séance de téléconsultation est terminée ou annulée.",
+      selectionnerRdv: "Choisir un rendez-vous", aucunRdvEligible: "Aucun rendez-vous à distance disponible.",
+      chargement: "Chargement des séances…", erreurChargement: "Impossible de charger les téléconsultations.",
+      erreurCreation: "Impossible de planifier cette téléconsultation.", creationReussie: "Téléconsultation planifiée.",
+      demarrageErreur: "Impossible de démarrer la séance.", finErreur: "Impossible de terminer la séance.",
+      annulationConfirmee: "Téléconsultation annulée.", notesEnregistrees: "Notes enregistrées.",
+      patient: "Patient", medecin: "Médecin", date: "Date et heure", enAttenteActivation: "La salle vidéo sera disponible lorsque le médecin démarrera la séance.", actualiser: "Actualiser", videoError: "La salle vidéo est indisponible. Réessayez ou contactez le cabinet.",
+    },
+    dashboard: {
+      chargement: "Chargement de votre tableau de bord...",
+      salutation: "Bonjour",
+      titreAdmin: "Tableau de bord Administrateur",
+      roleMedecin: "Médecin Praticien",
+      actualiser: "Actualiser",
+      actualiserTitle: "Actualiser les données",
+      presenceConfirmee: "Présence du patient confirmée avec succès. Il apparaît désormais dans la file d'attente.",
+      presenceErreur: "Impossible de confirmer la présence.",
+      secretaire: {
+        patients: "Patients enregistrés", nouveauxPatients: "Nouveaux aujourd'hui", rdvJour: "RDV du jour",
+        salleAttente: "En salle d'attente", rdvConfirmer: "À confirmer", consultationsJour: "Consultations du jour",
+        facturesEmises: "Factures émises", encaisseJour: "Encaissé aujourd'hui",
+      },
+      medecin: {
+        rdvJour: "RDV du jour", enAttente: "En attente", consultesJour: "Consultés aujourd'hui",
+        totalActes: "Total actes", suivisRecommandes: "Suivis recommandés", suivisAVenir: "Suivis à venir",
+      },
+      admin: {
+        patients: "Patients inscrits", consultations: "Total consultations", recettes: "Recettes encaissées",
+        resteRecouvrer: "Reste à recouvrer", tauxRecouvrement: "Taux de recouvrement", totalRdv: "Total RDV",
+        facturesImpayees: "Factures impayées", medecinsPresents: "Médecins présents aujourd'hui",
+      },
+    },
+    stocks: {
+      titre: "Pharmacie & stocks", sousTitre: "Le stock diminue à l'encaissement des factures de médicaments.",
+      nouveauMedicament: "Nouveau médicament", recherchePlaceholder: "Rechercher un médicament…", commander: "À commander",
+      actif: "Actif", modifie: "Médicament modifié.", ajoute: "Médicament ajouté au stock.",
+      erreurEnregistrer: "Impossible d'enregistrer le médicament.", entreeEnregistree: "Réception enregistrée.",
+      inventaireEnregistre: "Inventaire enregistré.", erreurMouvement: "Impossible d'enregistrer le mouvement.",
+      medicament: "Médicament", prixUnitaire: "Prix unitaire", enStock: "En stock", seuil: "Seuil", actions: "Actions",
+      chargement: "Chargement du stock…", aucunMedicament: "Aucun médicament trouvé.", desactive: "désactivé",
+      rupture: "rupture", aCommander: "à commander", reception: "Réception (entrée)", ajustement: "Inventaire / ajustement",
+      historique: "Historique des mouvements", nouveau: "Nouveau médicament", modifierMedicament: "Modifier le médicament",
+      nom: "Nom", placeholderNom: "Ex : Amoxicilline", dosage: "Dosage", placeholderDosage: "Ex : 500 mg", forme: "Forme", unite: "Unité", placeholderUnite: "boîte, flacon, tube…", seuilAlerte: "Seuil d'alerte", stockInitial: "Stock initial",
+      proposeMedecins: "Proposé aux médecins", stockExplainer: "La quantité en stock ne se modifie pas ici : utilisez « Réception » ou « Inventaire » pour qu'elle reste tracée.",
+      annuler: "Annuler", enregistrer: "Enregistrer", enregistrerEnCours: "Enregistrement…", receptionTitre: "Réception de stock",
+      inventaireTitre: "Inventaire / ajustement", quantiteRecue: "Quantité reçue", quantiteComptee: "Quantité comptée en rayon",
+      motif: "Motif", motifLivraison: "Ex : Livraison du grossiste", motifInventaire: "Ex : Inventaire mensuel, boîtes périmées",
+      valider: "Valider", historiqueTitre: "Historique", aucunMouvement: "Aucun mouvement enregistré.", date: "Date", type: "Type",
+      variation: "Variation", stock: "Stock", motifAuteur: "Motif / auteur", par: "par", entree: "Entrée", sortie: "Sortie",
+    },
+    consultations: {
+      titre: "Consultations médicales", dossiers: "dossiers", sousTitre: "Registre médical, constantes vitales, diagnostics et suivi des patients",
+      recherchePlaceholder: "Rechercher par nom de patient, motif, diagnostic...", du: "Du :", au: "Au :", reinitialiserFiltres: "Réinitialiser les filtres",
+      registre: "Registre des consultations", page: "Page", sur: "sur", resultat: "résultat", resultats: "résultats",
+      chargement: "Chargement des dossiers médicaux…", patienter: "Veuillez patienter quelques instants", aucune: "Aucune consultation trouvée",
+      aucunResultat: "Aucun dossier médical ne correspond à vos critères de recherche.", aucunResultatDescription: "Essayez de réinitialiser les filtres.",
+      effacerFiltres: "Effacer les filtres", dateHeure: "Date & heure", patient: "Patient", medecin: "Médecin",
+      motifDiagnostic: "Motif & diagnostic", indicateurs: "Indicateurs", paiement: "Paiement", action: "Action", sansContact: "Sans contact renseigné",
+      motifNonPrecise: "Motif non précisé", diagnostic: "Diag :", enAttente: "En attente", constantes: "Constantes", sansConstantes: "Sans constantes",
+      suiviPrevu: "Suivi prévu", paye: "Payé", impaye: "Impayé", gratuit: "Gratuit", consulter: "Consulter", consultation: "consultation",
+      consultations: "consultations", precedent: "Précédent", suivant: "Suivant", suiviGratuit: "Suivi gratuit", ans: "ans", neLe: "Né le",
+      modifierConsultation: "Modifier cette consultation", fermerDossier: "Fermer le dossier", modificationReglementee: "Modification réglementée du dossier médical",
+      motifConsultation: "Motif de consultation", diagnosticLabel: "Diagnostic", observationsCliniques: "Observations cliniques", compteRenduMedical: "Compte-rendu médical",
+    },
+    facturation: {
+      titre: "Facturation & règlements", sousTitre: "Suivi des paiements, encaissement et impression des reçus officiels",
+      nouvelleFacture: "Nouvelle facture", factureEnregistree: "Facture enregistrée avec succès.", erreurCreation: "Erreur lors de la création de la facture.",
+      factureEncaissee: "Facture encaissée avec succès.", erreurEncaissement: "Impossible d'encaisser cette facture.", rendezVousConfirme: "Le rendez-vous associé est confirmé.",
+      recherchePlaceholder: "Rechercher par patient, libellé...", type: "Type :", tousTypes: "Tous les types", consultation: "Consultation",
+      medicaments: "Médicaments", statut: "Statut :", tousStatuts: "Tous les statuts", impayee: "Impayée", payee: "Payée", annulee: "Annulée",
+      registre: "Registre des factures", chargement: "Chargement des factures...", aucune: "Aucune facture trouvée.", modifierFiltres: "Modifiez vos filtres de recherche.",
+      referenceDate: "Réf. & date", patient: "Patient", designation: "Désignation", montant: "Montant", action: "Action", encaisser: "Encaisser", recu: "Reçu",
+      patientSelectionner: "Sélectionner un patient", attacherRdv: "Rattacher à un rendez-vous planifié", liaisonAutomatique: "Liaison automatique lors de l'encaissement",
+      rdvConfirmePaiement: "Le rendez-vous sélectionné sera automatiquement confirmé lors du règlement de cette facture.", typePrestation: "Type de prestation",
+      consultationMedicale: "Consultation médicale", designationConsultationDefaut: "Frais de consultation", designationMotif: "Désignation / motif", placeholderDesignation: "Ex : Frais de consultation, acte médical...",
+      montantTotal: "Montant total (Ar)", tarifStandard: "Tarif standard : 20 000 Ar", annulerAction: "Annuler", creation: "Création...", creerFacture: "Créer la facture",
+    },
+    pages: {
+      dashboardTitre: "Tableau de bord",
+      consultationsTitre: "Consultations",
+      ordonnancesTitre: "Ordonnances",
+      examensTitre: "Examens médicaux",
+      facturationTitre: "Facturation",
+      stocksTitre: "Pharmacie & stocks",
+      planningTitre: "Planning des médecins",
+      utilisateursTitre: "Utilisateurs",
+      auditTitre: "Journal d'audit",
+    },
+  },
+  mg: {
+    commun: {
+      langue: "Fiteny",
+      rechercher: "Hitady",
+      reinitialiser: "Averina",
+      filtresAvances: "Sivana lalina",
+      ajouter: "Hanampy",
+      modifier: "Hanova",
+      supprimer: "Hamafa",
+      annuler: "Hanafoana",
+      enregistrer: "Tehirizo",
+      fermer: "Hidio",
+      actions: "Hetsika",
+      chargement: "Eo am-pikarohana...",
+      precedent: "Teo aloha",
+      suivant: "Manaraka",
+      exporterPdf: "Avoaka PDF",
+      copier: "Adika",
+      copie: "Voakopy",
+      envoyer: "Alefa",
+      statut: "Sata",
+      date: "Daty",
+      heure: "Ora",
+      patient: "Marary",
+      medecin: "Dokotera",
+      tous: "Rehetra",
+      aucunResultat: "Tsy misy valiny hita",
+    },
+    nav: {
+      appNom: "Fitantanana Marary",
+      tableauBord: "Tabilao fanaraha-maso",
+      patients: "Ireo marary",
+      rendezVous: "Fotoana (RDV)",
+      teleconsultations: "Fifandraisana lavitra",
+      planning: "Fandaharam-potoana",
+      consultations: "Fizahana",
+      ordonnances: "Taratasim-panafody",
+      examens: "Fitiliana ara-pitsaboana",
+      facturation: "Faktiora",
+      stocks: "Tahiry fanafody",
+      utilisateurs: "Mpampiasa",
+      journalAudit: "Firaketana (Audit)",
+      deconnexion: "Hivoaka",
+      monProfil: "Hijery ny mombamomba ahy",
+      roles: {
+        ADMIN: "Mpitantana",
+        MEDECIN: "Dokotera",
+        SECRETAIRE: "Sekretera",
+        PATIENT: "Marary",
+      },
+    },
+    auth: {
+      titreConnexionPrefix: "Tongasoa",
+      titreConnexionAccent: "indray",
+      sousTitreConnexion: "Midira mba hitantanana ireo antontan-taratasin'ny marary.",
+      nomUtilisateur: "Anaran'ny mpampiasa",
+      placeholderUtilisateur: "Ampidiro ny anaran'ny mpampiasa",
+      motDePasse: "Teny miafina",
+      placeholderMotDePasse: "Ampidiro ny teny miafina",
+      motDePasseOublie: "Hadino ny teny miafina ?",
+      seConnecter: "Hiditra",
+      connexionEnCours: "Eo am-pidirana...",
+      erreurReseau: "Tsy afaka mifandray amin'ny mpizara (backend).",
+      erreurIdentifiants: "Diso ny solonanarana na ny teny miafina.",
+      erreurGenerique: "Nisy olana teo am-pidirana.",
+    },
+    profil: {
+      titre: "Mombamomba ahy",
+      sousTitre: "Halalaho ny mombamomba anao sy ny firafitry ny kaontinao",
+      chargement: "Eo am-pamakiana ny mombamomba...",
+      erreurChargement: "Tsy afaka nakana ny mombamomba anao. Midira indray azafady.",
+      carteLangueTitre: "Fitenin'ny rindranasa",
+      carteLangueDesc: "Safidio ny fiteny ampiasaina (Frantsay, Malagasy na Anglisy).",
+      langueEnregistree: "Voatahiry ny fiteny nofidina.",
+    },
+    patients: {
+      titre: "Fitantanana ny Marary",
+      sousTitre: "Jereo, soraty ary havaozy ny antontan-taratasin'ny marary",
+      nouveau: "Marary vaovao",
+      placeholderRecherche: "Hitady araka ny anarana, fanampin'anarana, finday, mailaka...",
+      pathologie: "Aretina / Tantara ara-pahasalamana",
+      medecinTraitant: "Dokotera mpitsabo",
+      sexe: "Lahy / Vavy",
+      groupeSanguin: "Sokajin-dra",
+      periodeDu: "Daty nanomboka",
+      periodeAu: "Hatramin'ny",
+      dossierMedical: "Antontan-taratasy ara-pitsaboana",
+    },
+    rendezVous: {
+      titre: "Fotoana & Fandaharam-potoana",
+      sousTitre: "Tantano ny fotoanan'ny marary sy ny fandaharan'ny dokotera",
+      nouveau: "Fotoana vaovao",
+      rappels24h: "Fampahatsiahivana 24h",
+      envoiEnCours: "Mandefa...",
+      liste: "Lisitra",
+      calendrier: "Kalandrie",
+      rappel: "Hampahatsiahy",
+      rappele: "Voa-rappel",
+      teleconsultation: "Lavitra (Visio)",
+      cabinet: "Eto amin'ny toeram-pitsaboana",
+    },
+    teleconsultations: {
+      titre: "Fizahana lavitra (Visio)",
+      sousTitre: "Fifandraisana ara-pitsaboana lavitra amin'ny alalan'ny horonan-tsary",
+      nouvelleSeance: "Fizahana lavitra vaovao",
+      rejoindreSalle: "Hanokatra ny efitrano",
+      demarrer: "Hanomboka",
+      terminer: "Hamita",
+      annuler: "Hanafoana",
+      copierLienPatient: "Adika ny rohy ho an'ny marary",
+      lienCopie: "Voakopy ny rohy",
+      envoyerInvitation: "Handefa rohy amin'ny mailaka",
+      ouvrirOnglet: "Sokafy amin'ny pejy vaovao",
+      quitterSalle: "Hidio ny efitrano",
+      notesSeance: "Fanamarihana mandritra ny fizahana",
+      enregistrerNotes: "Tehirizo ny fanamarihana",
+      aucuneSeance: "Tsy misy fizahana lavitra voasoratra",
+      statuts: {
+        PLANIFIEE: "Voalahatra",
+        EN_COURS: "Mandeha",
+        TERMINEE: "Vita",
+        ANNULEE: "Nofoanana",
+      },
+      publicTitre: "Efitrano fizahana lavitra",
+      publicSousTitre: "Hiditra amin'ny fifandraisana horonan-tsary miaraka amin'ny dokotera ianao.",
+      publicRejoindreBouton: "Hiditra amin'ny visio",
+      publicInvalide: "Tsy hita na lany daty ny rohy.",
+      publicTerminee: "Efa vita na nofoanana ity fizahana lavitra ity.",
+      selectionnerRdv: "Misafidiana fotoana", aucunRdvEligible: "Tsy misy fotoana azo anaovana fizahana lavitra.",
+      chargement: "Eo am-pamakiana ny fizahana…", erreurChargement: "Tsy voavaky ny fizahana lavitra.",
+      erreurCreation: "Tsy voalahatra ny fizahana lavitra.", creationReussie: "Voalahatra ny fizahana lavitra.",
+      demarrageErreur: "Tsy natomboka ny fizahana.", finErreur: "Tsy vita ny fizahana.",
+      annulationConfirmee: "Nofoanana ny fizahana lavitra.", notesEnregistrees: "Voatahiry ny fanamarihana.",
+      patient: "Marary", medecin: "Dokotera", date: "Daty sy ora", enAttenteActivation: "Hiseho ny efitrano rehefa atomboky ny dokotera ny fizahana.", actualiser: "Havaozy", videoError: "Tsy misy ny efitrano vidéo. Andramo indray na antsoy ny toeram-pitsaboana.",
+    },
+    dashboard: {
+      chargement: "Eo am-pamohana ny tabilao...",
+      salutation: "Manao ahoana",
+      titreAdmin: "Tabilao ho an'ny mpitantana",
+      roleMedecin: "Dokotera mpitsabo",
+      actualiser: "Havaozy",
+      actualiserTitle: "Havaozy ny angona",
+      presenceConfirmee: "Voamarina ny fahatongavan'ny marary ary tafiditra ao amin'ny filaharana izy.",
+      presenceErreur: "Tsy voamarina ny fahatongavana.",
+      secretaire: {
+        patients: "Marary voasoratra", nouveauxPatients: "Marary vaovao androany", rdvJour: "Fotoana androany",
+        salleAttente: "Miandry fizahana", rdvConfirmer: "Hamarina", consultationsJour: "Fizahana androany",
+        facturesEmises: "Faktiora navoaka", encaisseJour: "Vola voaray androany",
+      },
+      medecin: {
+        rdvJour: "Fotoana androany", enAttente: "Miandry", consultesJour: "Nojerena androany",
+        totalActes: "Fizahana rehetra", suivisRecommandes: "Fanaraha-maso ilaina", suivisAVenir: "Fanaraha-maso ho avy",
+      },
+      admin: {
+        patients: "Marary voasoratra", consultations: "Fizahana rehetra", recettes: "Vola voaray",
+        resteRecouvrer: "Vola mbola horaisina", tauxRecouvrement: "Tahan'ny vola voaray", totalRdv: "Fotoana rehetra",
+        facturesImpayees: "Faktiora tsy voaloa", medecinsPresents: "Dokotera tonga androany",
+      },
+    },
+    stocks: {
+      titre: "Fivarotana fanafody sy tahiry", sousTitre: "Mihena ny tahiry rehefa voaloa ny faktioran'ny fanafody.",
+      nouveauMedicament: "Fanafody vaovao", recherchePlaceholder: "Mitady fanafody…", commander: "Hanafatra",
+      actif: "Miasa", modifie: "Novana ny fanafody.", ajoute: "Nampidirina tao amin'ny tahiry ny fanafody.",
+      erreurEnregistrer: "Tsy voatahiry ny fanafody.", entreeEnregistree: "Voaray ny entana.", inventaireEnregistre: "Voatahiry ny fanisana.",
+      erreurMouvement: "Tsy voatahiry ny hetsika.", medicament: "Fanafody", prixUnitaire: "Vidiny isanisany", enStock: "Ao anaty tahiry",
+      seuil: "Fetra", actions: "Hetsika", chargement: "Eo am-pamakiana ny tahiry…", aucunMedicament: "Tsy nahitana fanafody.",
+      desactive: "tsy miasa", rupture: "lany", aCommander: "hanafatra", reception: "Fandraisana entana", ajustement: "Fanisana / fanitsiana",
+      historique: "Tantaran'ny hetsika", nouveau: "Fanafody vaovao", modifierMedicament: "Hanova fanafody", nom: "Anarana",
+      placeholderNom: "Ohatra: Amoxicilline", dosage: "Fatra", placeholderDosage: "Ohatra: 500 mg", forme: "Endrika", unite: "Fandrefesana", placeholderUnite: "boaty, tavoahangy, fantsona…", seuilAlerte: "Fetra fampitandremana", stockInitial: "Tahiry voalohany",
+      proposeMedecins: "Aseho amin'ny dokotera", stockExplainer: "Tsy ovaina eto ny habetsahan'ny tahiry: ampiasao ny fandraisana na fanisana mba hitahirizana ny tantara.",
+      annuler: "Hanafoana", enregistrer: "Tehirizo", enregistrerEnCours: "Eo am-pitahirizana…", receptionTitre: "Fandraisana entana",
+      inventaireTitre: "Fanisana / fanitsiana", quantiteRecue: "Habetsahana voaray", quantiteComptee: "Habetsahana voaisa",
+      motif: "Antony", motifLivraison: "Ohatra: Entana avy amin'ny mpamatsy", motifInventaire: "Ohatra: Fanisana isam-bolana, fanafody lany daty",
+      valider: "Hamarino", historiqueTitre: "Tantara", aucunMouvement: "Tsy mbola misy hetsika.", date: "Daty", type: "Karazana",
+      variation: "Fiovana", stock: "Tahiry", motifAuteur: "Antony / mpanoratra", par: "nataon'i", entree: "Fidirana", sortie: "Fivoahana",
+    },
+    consultations: {
+      titre: "Fizahana ara-pitsaboana", dossiers: "rakitra", sousTitre: "Firaketana ara-pitsaboana, mari-pahasalamana, fitiliana ary fanaraha-maso",
+      recherchePlaceholder: "Mitady araka ny anaran'ny marary, antony, na fitiliana...", du: "Manomboka:", au: "Hatramin'ny:", reinitialiserFiltres: "Averina ny sivana",
+      registre: "Firaketana ny fizahana", page: "Pejy", sur: "amin'ny", resultat: "valiny", resultats: "valiny",
+      chargement: "Eo am-pamakiana ny rakitra ara-pitsaboana…", patienter: "Miandrasa kely azafady", aucune: "Tsy nahitana fizahana",
+      aucunResultat: "Tsy misy rakitra mifanaraka amin'ny fikarohana.", aucunResultatDescription: "Andramo averina ny sivana.",
+      effacerFiltres: "Fafao ny sivana", dateHeure: "Daty sy ora", patient: "Marary", medecin: "Dokotera", motifDiagnostic: "Antony sy fitiliana",
+      indicateurs: "Mari-pahasalamana", paiement: "Fandoavana", action: "Hetsika", sansContact: "Tsy misy laharana na mailaka",
+      motifNonPrecise: "Tsy voalaza ny antony", diagnostic: "Fitiliana:", enAttente: "Miandry", constantes: "Mari-pahasalamana",
+      sansConstantes: "Tsy misy mari-pahasalamana", suiviPrevu: "Fanaraha-maso voalahatra", paye: "Voaloa", impaye: "Tsy voaloa",
+      gratuit: "Maimaim-poana", consulter: "Hijery", consultation: "fizahana", consultations: "fizahana", precedent: "Teo aloha", suivant: "Manaraka",
+      suiviGratuit: "Fanaraha-maso maimaim-poana", ans: "taona", neLe: "Teraka ny", modifierConsultation: "Hanova ity fizahana ity",
+      fermerDossier: "Hidio ny rakitra", modificationReglementee: "Fanovana voafehy ny rakitra ara-pitsaboana", motifConsultation: "Antony nanaovana fizahana",
+      diagnosticLabel: "Fitiliana", observationsCliniques: "Fanamarihana ara-pahasalamana", compteRenduMedical: "Tatitra ara-pitsaboana",
+    },
+    facturation: {
+      titre: "Faktiora sy fandoavana", sousTitre: "Fanaraha-maso ny fandoavana, fandraisana vola ary fanontana tapakila",
+      nouvelleFacture: "Faktiora vaovao", factureEnregistree: "Voatahiry ny faktiora.", erreurCreation: "Nisy olana tamin'ny famoronana faktiora.",
+      factureEncaissee: "Voaray ny vola.", erreurEncaissement: "Tsy voaray ny vola.", rendezVousConfirme: "Voamarina ny fotoana mifandray amin'ity faktiora ity.",
+      recherchePlaceholder: "Mitady araka ny marary na fanazavana...", type: "Karazana:", tousTypes: "Karazana rehetra", consultation: "Fizahana",
+      medicaments: "Fanafody", statut: "Sata:", tousStatuts: "Sata rehetra", impayee: "Tsy voaloa", payee: "Voaloa", annulee: "Nofoanana",
+      registre: "Firaketana faktiora", chargement: "Eo am-pamakiana ny faktiora...", aucune: "Tsy nahitana faktiora.", modifierFiltres: "Ovay ny sivana fikarohana.",
+      referenceDate: "Laharana sy daty", patient: "Marary", designation: "Fanazavana", montant: "Vola", action: "Hetsika", encaisser: "Handray vola", recu: "Tapakila",
+      patientSelectionner: "Misafidiana marary", attacherRdv: "Ampifandraiso amin'ny fotoana voalahatra", liaisonAutomatique: "Ampifandraisina ho azy rehefa voaloa",
+      rdvConfirmePaiement: "Ho hamarinina ho azy rehefa voaloa ity faktiora ity ny fotoana voafidy.", typePrestation: "Karazana tolotra",
+      consultationMedicale: "Fizahana ara-pitsaboana", designationConsultationDefaut: "Saram-pizahana", designationMotif: "Fanazavana / antony", placeholderDesignation: "Ohatra: Saram-pizahana, asa ara-pitsaboana...",
+      montantTotal: "Vola rehetra (Ar)", tarifStandard: "Saram-pizahana mahazatra: 20 000 Ar", annulerAction: "Hanafoana", creation: "Eo am-pamoronana...", creerFacture: "Hamorona faktiora",
+    },
+    pages: {
+      dashboardTitre: "Tabilao fanaraha-maso",
+      consultationsTitre: "Fizahana",
+      ordonnancesTitre: "Taratasim-panafody",
+      examensTitre: "Fitiliana ara-pitsaboana",
+      facturationTitre: "Faktiora",
+      stocksTitre: "Tahiry fanafody",
+      planningTitre: "Fandaharam-potoana",
+      utilisateursTitre: "Mpampiasa",
+      auditTitre: "Firaketana (Audit)",
+    },
+  },
+  en: {
+    commun: {
+      langue: "Language",
+      rechercher: "Search",
+      reinitialiser: "Reset",
+      filtresAvances: "Advanced filters",
+      ajouter: "Add",
+      modifier: "Edit",
+      supprimer: "Delete",
+      annuler: "Cancel",
+      enregistrer: "Save",
+      fermer: "Close",
+      actions: "Actions",
+      chargement: "Loading...",
+      precedent: "Previous",
+      suivant: "Next",
+      exporterPdf: "Export PDF",
+      copier: "Copy",
+      copie: "Copied",
+      envoyer: "Send",
+      statut: "Status",
+      date: "Date",
+      heure: "Time",
+      patient: "Patient",
+      medecin: "Doctor",
+      tous: "All",
+      aucunResultat: "No results found",
+    },
+    nav: {
+      appNom: "Patient Care",
+      tableauBord: "Dashboard",
+      patients: "Patients",
+      rendezVous: "Appointments",
+      teleconsultations: "Teleconsultation",
+      planning: "Doctor schedules",
+      consultations: "Consultations",
+      ordonnances: "Prescriptions",
+      examens: "Medical exams",
+      facturation: "Billing",
+      stocks: "Pharmacy & stock",
+      utilisateurs: "Users",
+      journalAudit: "Audit log",
+      deconnexion: "Sign out",
+      monProfil: "Open my profile",
+      roles: {
+        ADMIN: "Admin",
+        MEDECIN: "Doctor",
+        SECRETAIRE: "Secretary",
+        PATIENT: "Patient",
+      },
+    },
+    auth: {
+      titreConnexionPrefix: "Welcome",
+      titreConnexionAccent: "back",
+      sousTitreConnexion: "Sign in to access your patient management workspace.",
+      nomUtilisateur: "Username",
+      placeholderUtilisateur: "Enter your username",
+      motDePasse: "Password",
+      placeholderMotDePasse: "Enter your password",
+      motDePasseOublie: "Forgot password?",
+      seConnecter: "Sign in",
+      connexionEnCours: "Signing in...",
+      erreurReseau: "Unable to reach the server. Please verify the backend is running.",
+      erreurIdentifiants: "Invalid credentials or inactive account. Please try again.",
+      erreurGenerique: "An unexpected error occurred during sign in.",
+    },
+    profil: {
+      titre: "My profile",
+      sousTitre: "Manage your personal details and account settings",
+      chargement: "Loading profile...",
+      erreurChargement: "Unable to load your profile. Please sign in again.",
+      carteLangueTitre: "Interface language",
+      carteLangueDesc: "Select your preferred display language (Français, Malagasy, or English).",
+      langueEnregistree: "Language preference saved.",
+    },
+    patients: {
+      titre: "Patient Management",
+      sousTitre: "View, register, and update complete patient medical records",
+      nouveau: "New Patient",
+      placeholderRecherche: "Search by last name, first name, phone, email...",
+      pathologie: "Condition / History",
+      medecinTraitant: "Attending doctor",
+      sexe: "Sex",
+      groupeSanguin: "Blood group",
+      periodeDu: "Visit / record from",
+      periodeAu: "To",
+      dossierMedical: "Medical record",
+    },
+    rendezVous: {
+      titre: "Schedule & Appointments",
+      sousTitre: "Manage patient appointments and medical availability in real time",
+      nouveau: "New Appointment",
+      rappels24h: "24h Reminders",
+      envoiEnCours: "Sending...",
+      liste: "List",
+      calendrier: "Calendar",
+      rappel: "Remind",
+      rappele: "Reminded",
+      teleconsultation: "Teleconsultation",
+      cabinet: "In-person",
+    },
+    teleconsultations: {
+      titre: "Teleconsultation",
+      sousTitre: "Remote medical video consultations between practitioner and patient",
+      nouvelleSeance: "New teleconsultation",
+      rejoindreSalle: "Open video room",
+      demarrer: "Start session",
+      terminer: "End session",
+      annuler: "Cancel",
+      copierLienPatient: "Copy patient link",
+      lienCopie: "Link copied",
+      envoyerInvitation: "Email link to patient",
+      ouvrirOnglet: "Open in new tab",
+      quitterSalle: "Close room",
+      notesSeance: "Session notes",
+      enregistrerNotes: "Save notes",
+      aucuneSeance: "No teleconsultation sessions scheduled",
+      statuts: {
+        PLANIFIEE: "Scheduled",
+        EN_COURS: "In progress",
+        TERMINEE: "Completed",
+        ANNULEE: "Cancelled",
+      },
+      publicTitre: "Teleconsultation Room",
+      publicSousTitre: "You are about to join your video consultation with your doctor.",
+      publicRejoindreBouton: "Join video call",
+      publicInvalide: "Teleconsultation link not found or expired.",
+      publicTerminee: "This teleconsultation session has ended or been cancelled.",
+      selectionnerRdv: "Select an appointment", aucunRdvEligible: "No appointment is available for teleconsultation.",
+      chargement: "Loading sessions…", erreurChargement: "Could not load teleconsultations.",
+      erreurCreation: "Could not schedule this teleconsultation.", creationReussie: "Teleconsultation scheduled.",
+      demarrageErreur: "Could not start the session.", finErreur: "Could not end the session.",
+      annulationConfirmee: "Teleconsultation cancelled.", notesEnregistrees: "Notes saved.",
+      patient: "Patient", medecin: "Doctor", date: "Date and time", enAttenteActivation: "The video room will be available when the doctor starts the session.", actualiser: "Refresh", videoError: "The video room is unavailable. Try again or contact the clinic.",
+    },
+    dashboard: {
+      chargement: "Loading your dashboard...",
+      salutation: "Hello",
+      titreAdmin: "Administrator Dashboard",
+      roleMedecin: "Practicing Physician",
+      actualiser: "Refresh",
+      actualiserTitle: "Refresh data",
+      presenceConfirmee: "Patient arrival confirmed. They are now in the waiting queue.",
+      presenceErreur: "Could not confirm the patient's arrival.",
+      secretaire: {
+        patients: "Registered patients", nouveauxPatients: "New today", rdvJour: "Appointments today",
+        salleAttente: "In the waiting room", rdvConfirmer: "To confirm", consultationsJour: "Consultations today",
+        facturesEmises: "Invoices issued", encaisseJour: "Collected today",
+      },
+      medecin: {
+        rdvJour: "Appointments today", enAttente: "Waiting", consultesJour: "Seen today",
+        totalActes: "Total visits", suivisRecommandes: "Recommended follow-ups", suivisAVenir: "Upcoming follow-ups",
+      },
+      admin: {
+        patients: "Registered patients", consultations: "Total consultations", recettes: "Payments collected",
+        resteRecouvrer: "Outstanding balance", tauxRecouvrement: "Collection rate", totalRdv: "Total appointments",
+        facturesImpayees: "Unpaid invoices", medecinsPresents: "Doctors present today",
+      },
+    },
+    stocks: {
+      titre: "Pharmacy & stock", sousTitre: "Stock is reduced when medication invoices are paid.",
+      nouveauMedicament: "New medication", recherchePlaceholder: "Search medication…", commander: "Reorder",
+      actif: "Active", modifie: "Medication updated.", ajoute: "Medication added to stock.",
+      erreurEnregistrer: "Could not save the medication.", entreeEnregistree: "Stock delivery recorded.",
+      inventaireEnregistre: "Stock count recorded.", erreurMouvement: "Could not record the stock movement.",
+      medicament: "Medication", prixUnitaire: "Unit price", enStock: "In stock", seuil: "Threshold", actions: "Actions",
+      chargement: "Loading stock…", aucunMedicament: "No medication found.", desactive: "inactive", rupture: "out of stock",
+      aCommander: "reorder", reception: "Receive stock", ajustement: "Stock count / adjustment", historique: "Movement history",
+      nouveau: "New medication", modifierMedicament: "Edit medication", nom: "Name", placeholderNom: "E.g. Amoxicillin", dosage: "Dosage", placeholderDosage: "E.g. 500 mg", forme: "Form",
+      unite: "Unit", placeholderUnite: "box, bottle, tube…", seuilAlerte: "Alert threshold", stockInitial: "Initial stock", proposeMedecins: "Available to doctors",
+      stockExplainer: "Stock quantity cannot be changed here. Use Receive stock or Stock count to keep a movement history.",
+      annuler: "Cancel", enregistrer: "Save", enregistrerEnCours: "Saving…", receptionTitre: "Receive stock",
+      inventaireTitre: "Stock count / adjustment", quantiteRecue: "Quantity received", quantiteComptee: "Counted shelf quantity",
+      motif: "Reason", motifLivraison: "E.g. Supplier delivery", motifInventaire: "E.g. Monthly count, expired boxes", valider: "Submit",
+      historiqueTitre: "Movement history", aucunMouvement: "No movements recorded.", date: "Date", type: "Type", variation: "Change",
+      stock: "Stock", motifAuteur: "Reason / author", par: "by", entree: "Receipt", sortie: "Issue",
+    },
+    consultations: {
+      titre: "Medical consultations", dossiers: "records", sousTitre: "Medical records, vital signs, diagnoses, and patient follow-up",
+      recherchePlaceholder: "Search by patient, reason, or diagnosis...", du: "From:", au: "To:", reinitialiserFiltres: "Reset filters",
+      registre: "Consultation register", page: "Page", sur: "of", resultat: "result", resultats: "results",
+      chargement: "Loading medical records…", patienter: "Please wait a moment", aucune: "No consultations found",
+      aucunResultat: "No medical record matches your search criteria.", aucunResultatDescription: "Try resetting the filters.",
+      effacerFiltres: "Clear filters", dateHeure: "Date & time", patient: "Patient", medecin: "Doctor", motifDiagnostic: "Reason & diagnosis",
+      indicateurs: "Vitals", paiement: "Payment", action: "Action", sansContact: "No contact details", motifNonPrecise: "Reason not specified",
+      diagnostic: "Diagnosis:", enAttente: "Pending", constantes: "Vitals recorded", sansConstantes: "No vitals recorded", suiviPrevu: "Follow-up planned",
+      paye: "Paid", impaye: "Unpaid", gratuit: "Free", consulter: "View", consultation: "consultation", consultations: "consultations",
+      precedent: "Previous", suivant: "Next", suiviGratuit: "Free follow-up", ans: "years", neLe: "Born",
+      modifierConsultation: "Edit this consultation", fermerDossier: "Close record", modificationReglementee: "Regulated medical record update",
+      motifConsultation: "Consultation reason", diagnosticLabel: "Diagnosis", observationsCliniques: "Clinical observations", compteRenduMedical: "Medical report",
+    },
+    facturation: {
+      titre: "Billing & payments", sousTitre: "Track payments, collect fees, and print official receipts",
+      nouvelleFacture: "New invoice", factureEnregistree: "Invoice saved successfully.", erreurCreation: "Could not create the invoice.",
+      factureEncaissee: "Payment received successfully.", erreurEncaissement: "Could not collect payment.", rendezVousConfirme: "The linked appointment is confirmed.",
+      recherchePlaceholder: "Search by patient or description...", type: "Type:", tousTypes: "All types", consultation: "Consultation",
+      medicaments: "Medication", statut: "Status:", tousStatuts: "All statuses", impayee: "Unpaid", payee: "Paid", annulee: "Cancelled",
+      registre: "Invoice register", chargement: "Loading invoices...", aucune: "No invoices found.", modifierFiltres: "Change your search filters.",
+      referenceDate: "Ref. & date", patient: "Patient", designation: "Description", montant: "Amount", action: "Action", encaisser: "Collect payment", recu: "Receipt",
+      patientSelectionner: "Select a patient", attacherRdv: "Link to a scheduled appointment", liaisonAutomatique: "Link automatically when payment is collected",
+      rdvConfirmePaiement: "The selected appointment will be confirmed automatically when this invoice is paid.", typePrestation: "Service type",
+      consultationMedicale: "Medical consultation", designationConsultationDefaut: "Consultation fee", designationMotif: "Description / reason", placeholderDesignation: "E.g. Consultation fee, medical procedure...",
+      montantTotal: "Total amount (Ar)", tarifStandard: "Standard fee: 20,000 Ar", annulerAction: "Cancel", creation: "Creating...", creerFacture: "Create invoice",
+    },
+    pages: {
+      dashboardTitre: "Dashboard",
+      consultationsTitre: "Consultations",
+      ordonnancesTitre: "Prescriptions",
+      examensTitre: "Medical exams",
+      facturationTitre: "Billing",
+      stocksTitre: "Pharmacy & stock",
+      planningTitre: "Doctor schedules",
+      utilisateursTitre: "Users",
+      auditTitre: "Audit log",
+    },
+  },
+}

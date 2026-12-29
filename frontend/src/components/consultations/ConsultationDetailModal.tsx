@@ -18,6 +18,7 @@ import { ConsultationVitalsSection } from "./ConsultationVitalsSection"
 import { ConsultationOrdonnancesBlock } from "./ConsultationOrdonnancesBlock"
 import { ConsultationExamensBlock } from "./ConsultationExamensBlock"
 import { ConsultationAuditSection } from "./ConsultationAuditSection"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 interface ConsultationDetailModalProps {
   consultation: Consultation | null
@@ -54,6 +55,8 @@ export function ConsultationDetailModal({
   onOpenFactureMedModal,
   onStartEditing,
 }: ConsultationDetailModalProps) {
+  const { langue, t } = useI18n()
+  const locale = langue === "mg" ? "mg-MG" : langue === "en" ? "en-US" : "fr-FR"
   if (!consultation) return null
 
   const isAuthor =
@@ -77,18 +80,18 @@ export function ConsultationDetailModal({
                 </h3>
                 {consultation.statut_paiement === "PAYE" && (
                   <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700 ring-1 ring-inset ring-emerald-600/20 dark:bg-emerald-950/40 dark:text-emerald-400">
-                    <CheckCircle2 className="size-3" /> Payé
+                    <CheckCircle2 className="size-3" /> {t.consultations.paye}
                   </span>
                 )}
                 {consultation.statut_paiement === "IMPAYE" && (
                   <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-bold text-rose-700 ring-1 ring-inset ring-rose-600/20 dark:bg-rose-950/40 dark:text-rose-400">
-                    Impayé
+                    {t.consultations.impaye}
                   </span>
                 )}
                 {(!consultation.statut_paiement ||
                   consultation.statut_paiement === "GRATUIT") && (
                   <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700 ring-1 ring-inset ring-slate-600/20 dark:bg-slate-800 dark:text-slate-300">
-                    Suivi gratuit
+                    {t.consultations.suiviGratuit}
                   </span>
                 )}
               </div>
@@ -100,7 +103,7 @@ export function ConsultationDetailModal({
                 <span>•</span>
                 <span className="flex items-center gap-1">
                   <Calendar className="size-3.5 text-primary" />
-                  {new Date(consultation.date_consultation).toLocaleString("fr-FR", {
+                  {new Date(consultation.date_consultation).toLocaleString(locale, {
                     day: "2-digit",
                     month: "long",
                     year: "numeric",
@@ -112,10 +115,10 @@ export function ConsultationDetailModal({
                   <>
                     <span>•</span>
                     <span>
-                      {computeAge(consultation.patient_date_naissance)} ans • Né le{" "}
+                      {computeAge(consultation.patient_date_naissance)} {t.consultations.ans} • {t.consultations.neLe}{" "}
                       {new Date(
                         consultation.patient_date_naissance
-                      ).toLocaleDateString("fr-FR")}
+                      ).toLocaleDateString(locale)}
                     </span>
                   </>
                 )}
@@ -168,7 +171,7 @@ export function ConsultationDetailModal({
                     onClick={onStartEditing}
                     className="flex items-center gap-1.5 rounded-xl text-xs font-semibold"
                   >
-                    <Edit className="size-3.5" /> Modifier cette consultation
+                    <Edit className="size-3.5" /> {t.consultations.modifierConsultation}
                   </Button>
                 )}
               </div>
@@ -179,7 +182,7 @@ export function ConsultationDetailModal({
                   onClick={onClose}
                   className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl text-xs font-semibold px-4"
                 >
-                  Fermer le dossier
+                  {t.consultations.fermerDossier}
                 </Button>
               </div>
             </div>

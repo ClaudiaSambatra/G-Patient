@@ -1,6 +1,8 @@
 import { Button } from "@/components/ui/button"
-import { Eye, XCircle, FileText, Stethoscope, RefreshCw } from "lucide-react"
+import { Eye, XCircle, FileText, Stethoscope, RefreshCw, Printer } from "lucide-react"
 import { Patient, Consultation, computeAgeFallback } from "./types"
+import { imprimerDossierPatient } from "@/lib/impressions"
+import { PatientDocumentsPanel } from "./PatientDocumentsPanel"
 
 interface PatientDetailModalProps {
   patient: Patient | null
@@ -71,6 +73,11 @@ export function PatientDetailModal({
               <span className="font-semibold text-sm text-foreground truncate block">
                 {patient.contact || "Non renseigné"}
               </span>
+              {patient.email && (
+                <span className="text-xs text-muted-foreground truncate block mt-0.5">
+                  {patient.email}
+                </span>
+              )}
             </div>
             <div>
               <span className="block text-[11px] font-semibold uppercase text-muted-foreground">Groupe sanguin</span>
@@ -172,13 +179,23 @@ export function PatientDetailModal({
             </div>
           </div>
 
+          <PatientDocumentsPanel patientId={patient.id} />
+
           <div className="flex justify-between items-center text-xs text-muted-foreground border-t border-border/60 pt-4">
             <span>Créé le: {new Date(patient.date_creation).toLocaleString("fr-FR")}</span>
             <span>Dernière maj: {new Date(patient.date_modification).toLocaleString("fr-FR")}</span>
           </div>
         </div>
 
-        <div className="mt-6 flex justify-end">
+        <div className="mt-6 flex justify-end gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => imprimerDossierPatient(patient.id)}
+          >
+            <Printer className="size-4 mr-1.5" />
+            Exporter PDF
+          </Button>
           <Button onClick={onClose}>Fermer</Button>
         </div>
       </div>

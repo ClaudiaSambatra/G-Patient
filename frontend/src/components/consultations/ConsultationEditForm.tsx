@@ -4,6 +4,7 @@ import { Label } from "@/components/ui/label"
 import { RotateCcw, ShieldAlert } from "lucide-react"
 import { EditConsultationFormState } from "./types"
 import { ConsultationVitalsEditFields } from "./ConsultationVitalsEditFields"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 interface ConsultationEditFormProps {
   editForm: EditConsultationFormState
@@ -20,13 +21,14 @@ export function ConsultationEditForm({
   onCancel,
   isPending,
 }: ConsultationEditFormProps) {
+  const { t } = useI18n()
   return (
     <form onSubmit={onSubmit} className="mt-6 space-y-5 text-sm">
       {/* Avertissement Traçabilité Médicale */}
       <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-4 space-y-2">
         <div className="flex items-center gap-2 text-amber-900 dark:text-amber-300 font-bold">
           <ShieldAlert className="size-5 text-amber-600 shrink-0" />
-          <span>Modification réglementée du dossier médical</span>
+          <span>{t.consultations.modificationReglementee}</span>
         </div>
         <p className="text-xs text-amber-800/90 dark:text-amber-300/90 leading-relaxed">
           Conformément aux exigences de traçabilité médico-légale, toute modification
@@ -59,7 +61,7 @@ export function ConsultationEditForm({
       {/* Motif & Diagnostic */}
       <div className="space-y-4">
         <div>
-          <Label htmlFor="edit-motif">Motif de consultation *</Label>
+          <Label htmlFor="edit-motif">{t.consultations.motifConsultation} *</Label>
           <Input
             id="edit-motif"
             required
@@ -72,7 +74,7 @@ export function ConsultationEditForm({
         </div>
 
         <div>
-          <Label htmlFor="edit-diag">Diagnostic *</Label>
+          <Label htmlFor="edit-diag">{t.consultations.diagnosticLabel} *</Label>
           <textarea
             id="edit-diag"
             required
@@ -95,7 +97,7 @@ export function ConsultationEditForm({
       {/* Observations & Compte-rendu */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <Label htmlFor="edit-obs">Observations cliniques</Label>
+          <Label htmlFor="edit-obs">{t.consultations.observationsCliniques}</Label>
           <textarea
             id="edit-obs"
             rows={3}
@@ -110,7 +112,7 @@ export function ConsultationEditForm({
           />
         </div>
         <div>
-          <Label htmlFor="edit-cr">Compte-rendu médical</Label>
+          <Label htmlFor="edit-cr">{t.consultations.compteRenduMedical}</Label>
           <textarea
             id="edit-cr"
             rows={3}

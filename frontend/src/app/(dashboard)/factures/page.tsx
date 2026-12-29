@@ -10,8 +10,10 @@ import { Facture, Patient, RdvOption } from "@/components/factures/types"
 import { FacturesFilters } from "@/components/factures/FacturesFilters"
 import { FacturesTable } from "@/components/factures/FacturesTable"
 import { FactureCreateModal } from "@/components/factures/FactureCreateModal"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 export default function FacturesPage() {
+  const { t } = useI18n()
   const queryClient = useQueryClient()
   const [search, setSearch] = useState("")
   const [typeFilter, setTypeFilter] = useState<string>("ALL")
@@ -23,7 +25,7 @@ export default function FacturesPage() {
     patient: "",
     rendez_vous: "",
     type: "CONSULTATION",
-    designation: "Frais de consultation",
+    designation: t.facturation.designationConsultationDefaut,
     montant: "20000",
   })
 
@@ -95,8 +97,8 @@ export default function FacturesPage() {
       const payload: Record<string, unknown> = {
         patient: Number(form.patient),
         type: form.type,
-        designation: form.designation.trim() || "Frais de consultation",
-        actes: form.designation.trim() || "Frais de consultation",
+        designation: form.designation.trim() || t.facturation.designationConsultationDefaut,
+        actes: form.designation.trim() || t.facturation.designationConsultationDefaut,
         montant: Number(form.montant) || 20000,
       }
       if (form.rendez_vous) {
@@ -110,16 +112,16 @@ export default function FacturesPage() {
         patient: "",
         rendez_vous: "",
         type: "CONSULTATION",
-        designation: "Frais de consultation",
+        designation: t.facturation.designationConsultationDefaut,
         montant: "20000",
       })
       queryClient.invalidateQueries({ queryKey: ["factures"] })
       queryClient.invalidateQueries({ queryKey: ["rendezvous"] })
       queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] })
-      showNotification("success", "Facture enregistrée avec succès.")
+      showNotification("success", t.facturation.factureEnregistree)
     },
     onError: (err) => {
-      const msg = extractErrorMessage(err, "Erreur lors de la création de la facture.")
+      const msg = extractErrorMessage(err, t.facturation.erreurCreation)
       showNotification("error", msg)
     },
   })
@@ -138,11 +140,11 @@ export default function FacturesPage() {
       queryClient.invalidateQueries({ queryKey: ["rendezvous"] })
       queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] })
       refetch()
-      showNotification("success", "Facture encaissée avec succès. Le rendez-vous associé est confirmé.")
+      showNotification("success", `${t.facturation.factureEncaissee} ${t.facturation.rendezVousConfirme}`)
       void imprimerRecu(id)
     },
     onError: (err) => {
-      const msg = extractErrorMessage(err, "Impossible d'encaisser cette facture.")
+      const msg = extractErrorMessage(err, t.facturation.erreurEncaissement)
       showNotification("error", msg)
     },
   })
@@ -153,7 +155,7 @@ export default function FacturesPage() {
       patient: "",
       rendez_vous: "",
       type: "CONSULTATION",
-      designation: "Frais de consultation",
+      designation: t.facturation.designationConsultationDefaut,
       montant: "20000",
     })
     setIsCreateOpen(true)
@@ -187,10 +189,10 @@ export default function FacturesPage() {
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl flex items-center gap-2.5">
               <CreditCard className="size-7 text-primary" />
-              Facturation &amp; Règlements
+              {t.facturation.titre}
             </h1>
             <p className="text-sm text-muted-foreground mt-1">
-              Suivi des paiements, encaissement et impression des reçus officiels
+              {t.facturation.sousTitre}
             </p>
           </div>
 
@@ -201,7 +203,7 @@ export default function FacturesPage() {
                 className="flex items-center gap-2 rounded-xl bg-primary hover:bg-primary/90 px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-all active:scale-[0.99]"
               >
                 <Plus className="size-4.5" />
-                <span>Nouvelle Facture</span>
+                <span>{t.facturation.nouvelleFacture}</span>
               </button>
             )}
           </div>

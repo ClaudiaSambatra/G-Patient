@@ -14,6 +14,7 @@ export interface Patient {
   date_naissance: string
   age?: number
   contact: string
+  email?: string
   adresse: string
   antecedents: string
   allergies: string

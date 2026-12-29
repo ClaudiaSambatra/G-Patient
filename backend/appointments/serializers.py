@@ -7,6 +7,7 @@ class RendezVousSerializer(serializers.ModelSerializer):
     patient_nom = serializers.SerializerMethodField()
     medecin_nom = serializers.SerializerMethodField()
     patient_contact = serializers.CharField(source='patient.contact', read_only=True)
+    patient_email = serializers.SerializerMethodField()
     patient_allergies = serializers.CharField(source='patient.allergies', read_only=True)
     patient_antecedents = serializers.CharField(source='patient.antecedents', read_only=True)
     medecin_absent_aujourdhui = serializers.SerializerMethodField()
@@ -17,9 +18,13 @@ class RendezVousSerializer(serializers.ModelSerializer):
     class Meta:
         model = RendezVous
         fields = '__all__'
+        read_only_fields = ('rappel_envoye_le',)
 
     def get_patient_nom(self, obj):
         return f"{obj.patient.nom} {obj.patient.prenom}"
+
+    def get_patient_email(self, obj):
+        return obj.patient.courriel_destinataire()
 
     def get_medecin_nom(self, obj):
         return f"Dr. {obj.medecin.utilisateur.last_name} {obj.medecin.utilisateur.first_name}"

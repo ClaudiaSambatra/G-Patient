@@ -8,19 +8,21 @@ import {
   CalendarCheck,
 } from "@phosphor-icons/react"
 import { MedecinDashboardData } from "./types"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 interface MedecinStatsCardsProps {
   stats: MedecinDashboardData
 }
 
 export function MedecinStatsCards({ stats }: MedecinStatsCardsProps) {
+  const { t } = useI18n()
   return (
     <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-6">
       {/* Mes RDV du jour */}
       <Card className="border-border/80 shadow-xs hover:border-blue-500/40 transition-colors">
         <CardContent className="p-4 sm:p-5 flex flex-col justify-between">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-medium text-muted-foreground">RDV du jour</span>
+            <span className="text-xs font-medium text-muted-foreground">{t.dashboard.medecin.rdvJour}</span>
             <div className="size-9 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-600 shadow-xs">
               <CalendarDots size={20} weight="duotone" />
             </div>
@@ -42,7 +44,7 @@ export function MedecinStatsCards({ stats }: MedecinStatsCardsProps) {
         <CardContent className="p-4 sm:p-5 flex flex-col justify-between">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-medium text-muted-foreground flex items-center gap-1">
-              En attente
+              {t.dashboard.medecin.enAttente}
               {stats.patients_en_attente > 0 && (
                 <span className="size-2 rounded-full bg-amber-500 animate-ping inline-block" />
               )}
@@ -61,7 +63,7 @@ export function MedecinStatsCards({ stats }: MedecinStatsCardsProps) {
       <Card className="border-border/80 shadow-xs hover:border-emerald-500/40 transition-colors">
         <CardContent className="p-4 sm:p-5 flex flex-col justify-between">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-medium text-muted-foreground">Consultés ajd.</span>
+            <span className="text-xs font-medium text-muted-foreground">{t.dashboard.medecin.consultesJour}</span>
             <div className="size-9 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-600 shadow-xs">
               <Stethoscope size={20} weight="duotone" />
             </div>
@@ -76,7 +78,7 @@ export function MedecinStatsCards({ stats }: MedecinStatsCardsProps) {
       <Card className="border-border/80 shadow-xs hover:border-indigo-500/40 transition-colors">
         <CardContent className="p-4 sm:p-5 flex flex-col justify-between">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-medium text-muted-foreground">Total actes</span>
+            <span className="text-xs font-medium text-muted-foreground">{t.dashboard.medecin.totalActes}</span>
             <div className="size-9 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-600 shadow-xs">
               <ClipboardText size={20} weight="duotone" />
             </div>
@@ -93,9 +95,9 @@ export function MedecinStatsCards({ stats }: MedecinStatsCardsProps) {
           <div className="flex items-center justify-between mb-2">
             <span
               className="text-xs font-medium text-muted-foreground"
-              title="Recommandations de suivi en attente de retour patient"
+              title={t.dashboard.medecin.suivisRecommandes}
             >
-              Suivis recommandés
+              {t.dashboard.medecin.suivisRecommandes}
             </span>
             <div className="size-9 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-600 shadow-xs">
               <Heartbeat size={20} weight="duotone" />
@@ -113,9 +115,9 @@ export function MedecinStatsCards({ stats }: MedecinStatsCardsProps) {
           <div className="flex items-center justify-between mb-2">
             <span
               className="text-xs font-medium text-muted-foreground"
-              title="Visites de suivi déjà planifiées dans l'agenda"
+              title={t.dashboard.medecin.suivisAVenir}
             >
-              Suivis à venir
+              {t.dashboard.medecin.suivisAVenir}
             </span>
             <div className="size-9 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-600 shadow-xs">
               <CalendarCheck size={20} weight="duotone" />

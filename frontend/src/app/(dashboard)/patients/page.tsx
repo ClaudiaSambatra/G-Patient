@@ -7,14 +7,16 @@ import { apiClient } from "@/lib/api-client"
 import { CurrentUser } from "@/components/sidebar"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { Users, UserPlus, Search, CheckCircle2, AlertCircle } from "lucide-react"
+import { Users, UserPlus, CheckCircle2, AlertCircle } from "lucide-react"
 
 import { Patient, PatientListResponse } from "@/components/patients/types"
 import { PatientsTable } from "@/components/patients/PatientsTable"
+import { PatientFilters, MedecinOption } from "@/components/patients/PatientFilters"
 import { PatientFormModal } from "@/components/patients/PatientFormModal"
 import { PatientDetailModal } from "@/components/patients/PatientDetailModal"
 import { PatientDeleteModal } from "@/components/patients/PatientDeleteModal"
 import { usePatientMutations } from "@/components/patients/usePatientMutations"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 export default function PatientsPage() {
   // useSearchParams impose une frontière Suspense (sinon le build Next échoue)
@@ -27,9 +29,17 @@ export default function PatientsPage() {
 
 function PatientsContent() {
   const router = useRouter()
+  const { t } = useI18n()
   // Dossier ouvert directement depuis un tableau de bord : /patients?dossier=<id>
   const dossierId = Number(useSearchParams().get("dossier")) || null
   const [search, setSearch] = useState("")
+  const [pathologie, setPathologie] = useState("")
+  const [medecinId, setMedecinId] = useState("")
+  const [sexe, setSexe] = useState("")
+  const [groupeSanguin, setGroupeSanguin] = useState("")
+  const [dateDebut, setDateDebut] = useState("")
+  const [dateFin, setDateFin] = useState("")
+  const [showAdvancedFilters, setShowAdvancedFilters] = useState(false)
   const [page, setPage] = useState(1)
 
   const [notification, setNotification] = useState<{ type: "success" | "error"; message: string } | null>(null)
@@ -68,11 +78,26 @@ function PatientsContent() {
     retry: false,
   })
 
+  const { data: medecinsData = [] } = useQuery<MedecinOption[]>({
+    queryKey: ["medecins"],
+    queryFn: async () => {
+      const { data } = await apiClient.get<{ results: MedecinOption[] } | MedecinOption[]>("/medecins/")
+      return Array.isArray(data) ? data : data.results || []
+    },
+    retry: false,
+  })
+
   const { data, isLoading, isError } = useQuery({
-    queryKey: ["patients", search, page],
+    queryKey: ["patients", search, pathologie, medecinId, sexe, groupeSanguin, dateDebut, dateFin, page],
     queryFn: async () => {
       const params = new URLSearchParams()
       if (search) params.append("search", search)
+      if (pathologie) params.append("pathologie", pathologie)
+      if (medecinId) params.append("medecin", medecinId)
+      if (sexe) params.append("sexe", sexe)
+      if (groupeSanguin) params.append("groupe_sanguin", groupeSanguin)
+      if (dateDebut) params.append("date_debut", dateDebut)
+      if (dateFin) params.append("date_fin", dateFin)
       params.append("page", page.toString())
       const { data } = await apiClient.get<PatientListResponse>(`/patients/?${params.toString()}`)
       return data
@@ -141,10 +166,10 @@ function PatientsContent() {
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl flex items-center gap-2.5">
               <Users className="size-7 text-primary" />
-              Gestion des Patients
+              {t.patients.titre}
             </h1>
             <p className="text-sm text-muted-foreground mt-1">
-              Consultez, enregistrez et mettez à jour les dossiers médicaux complets
+              {t.patients.sousTitre}
             </p>
           </div>
 
@@ -154,27 +179,42 @@ function PatientsContent() {
               className="flex items-center gap-2 rounded-xl bg-primary hover:bg-primary/90 px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-all active:scale-[0.99] cursor-pointer"
             >
               <UserPlus className="size-4.5" />
-              <span>Nouveau Patient</span>
+              <span>{t.patients.nouveau}</span>
             </button>
           </div>
         </div>
 
-        {/* Barre de recherche */}
-        <Card className="border-border/80 shadow-xs rounded-lg p-4 bg-card/60 backdrop-blur-xs">
-          <div className="relative flex-1 max-w-md">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
-            <input
-              type="text"
-              placeholder="Rechercher par nom, prénom, téléphone..."
-              value={search}
-              onChange={(e) => {
-                setSearch(e.target.value)
-                setPage(1)
-              }}
-              className="h-10 w-full rounded-xl border border-border bg-background pl-9 pr-3 text-sm placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/30"
-            />
-          </div>
-        </Card>
+        {/* Barre de recherche et filtres multicritères (Module 14) */}
+        <PatientFilters
+          search={search}
+          setSearch={setSearch}
+          pathologie={pathologie}
+          setPathologie={setPathologie}
+          medecinId={medecinId}
+          setMedecinId={setMedecinId}
+          sexe={sexe}
+          setSexe={setSexe}
+          groupeSanguin={groupeSanguin}
+          setGroupeSanguin={setGroupeSanguin}
+          dateDebut={dateDebut}
+          setDateDebut={setDateDebut}
+          dateFin={dateFin}
+          setDateFin={setDateFin}
+          medecins={medecinsData}
+          showAdvanced={showAdvancedFilters}
+          setShowAdvanced={setShowAdvancedFilters}
+          onResetPage={() => setPage(1)}
+          onResetAll={() => {
+            setSearch("")
+            setPathologie("")
+            setMedecinId("")
+            setSexe("")
+            setGroupeSanguin("")
+            setDateDebut("")
+            setDateFin("")
+            setPage(1)
+          }}
+        />
 
         {/* Tableau Répertoire */}
         <PatientsTable

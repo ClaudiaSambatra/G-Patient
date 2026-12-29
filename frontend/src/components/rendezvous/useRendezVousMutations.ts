@@ -233,6 +233,44 @@ export function useRendezVousMutations({
     },
   })
 
+  const sendReminderMutation = useMutation({
+    mutationFn: async (id: number) => {
+      const { data } = await apiClient.post<{ detail: string }>(`/rendezvous/${id}/envoyer-rappel/`)
+      return data
+    },
+    onSuccess: (data) => {
+      queryClient.invalidateQueries({ queryKey: ["rendezvous"] })
+      showNotification("success", data.detail || "Rappel envoyé par courriel.")
+    },
+    onError: (err) => {
+      const msg = extractErrorMessage(err, "Impossible d'envoyer le rappel.")
+      showNotification("error", msg)
+    },
+  })
+
+  const sendBatchRemindersMutation = useMutation({
+    mutationFn: async (heures: number) => {
+      const { data } = await apiClient.post<{
+        eligibles: number
+        envoyes: number
+        sans_email: number
+        erreurs: number
+      }>(`/rendezvous/envoyer-rappels/`, { heures })
+      return data
+    },
+    onSuccess: (data) => {
+      queryClient.invalidateQueries({ queryKey: ["rendezvous"] })
+      showNotification(
+        "success",
+        `Rappels 24h : ${data.envoyes} envoyé(s) sur ${data.eligibles} éligible(s)${data.sans_email ? ` (${data.sans_email} sans e-mail)` : ""}.`
+      )
+    },
+    onError: (err) => {
+      const msg = extractErrorMessage(err, "Erreur lors de l'envoi groupé des rappels.")
+      showNotification("error", msg)
+    },
+  })
+
   return {
     updatePresenceMutation,
     encaisserModalMutation,
@@ -242,5 +280,7 @@ export function useRendezVousMutations({
     updateStatusMutation,
     cancelMutation,
     deleteMutation,
+    sendReminderMutation,
+    sendBatchRemindersMutation,
   }
 }
