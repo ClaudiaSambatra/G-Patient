@@ -15,7 +15,13 @@ class Utilisateur(AbstractUser):
         MEDECIN = 'MEDECIN', 'Médecin'
         SECRETAIRE = 'SECRETAIRE', 'Secrétaire / Réceptionniste'
 
+    class Langue(models.TextChoices):
+        FR = 'fr', 'Français'
+        MG = 'mg', 'Malagasy'
+        EN = 'en', 'English'
+
     role = models.CharField(max_length=20, choices=Role.choices, default=Role.SECRETAIRE)
+    langue = models.CharField(max_length=5, choices=Langue.choices, default=Langue.FR)
     telephone = models.CharField(max_length=20, blank=True)
     photo = models.ImageField(upload_to="profils/", null=True, blank=True)
 

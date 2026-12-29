@@ -73,6 +73,7 @@ INSTALLED_APPS = [
     'examinations',
     'pharmacie',
     'planning',
+    'teleconsultations',
     'audit',
 ]
 
@@ -185,9 +186,17 @@ AUTH_PASSWORD_VALIDATORS = [
 
 # --- Internationalisation (FR / MG / EN prévus au cahier des charges) ------
 LANGUAGE_CODE = 'fr-fr'
+LANGUAGES = [
+    ('fr', 'Français'),
+    ('mg', 'Malagasy'),
+    ('en', 'English'),
+]
 TIME_ZONE = 'Indian/Antananarivo'
 USE_I18N = True
 USE_TZ = True
+
+# --- Téléconsultation (Module 12) -------------------------------------------
+JITSI_BASE_URL = config('JITSI_BASE_URL', default='https://meet.jit.si')
 
 STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'

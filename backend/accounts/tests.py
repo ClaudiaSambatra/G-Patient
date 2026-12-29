@@ -1047,3 +1047,24 @@ class TestChargerDemo:
         call_command('charger_demo')
         with pytest.raises(CommandError):
             call_command('charger_demo')
+
+
+@pytest.mark.django_db
+def test_preference_langue_utilisateur_me():
+    client = APIClient()
+    user = Utilisateur.objects.create_user(
+        username='lang_user', password='motdepasse123', role=Utilisateur.Role.ADMIN
+    )
+    client.force_authenticate(user=user)
+
+    res_get = client.get('/api/accounts/me/')
+    assert res_get.status_code == status.HTTP_200_OK
+    assert res_get.data['langue'] == 'fr'
+
+    for code in ('mg', 'en', 'fr'):
+        res_patch = client.patch('/api/accounts/me/', {'langue': code}, format='json')
+        assert res_patch.status_code == status.HTTP_200_OK
+        assert res_patch.data['langue'] == code
+
+    res_invalid = client.patch('/api/accounts/me/', {'langue': 'es'}, format='json')
+    assert res_invalid.status_code == status.HTTP_400_BAD_REQUEST

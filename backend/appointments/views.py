@@ -200,3 +200,54 @@ class RendezVousViewSet(viewsets.ModelViewSet):
             'eligibilite_globale': eligibilite_globale,
             'consultations': consultations_suivi
         })
+
+    @action(detail=True, methods=['post'], url_path='envoyer-rappel')
+    def envoyer_rappel(self, request, pk=None):
+        """Envoie (ou renvoie) immédiatement un courriel de rappel pour ce rendez-vous."""
+        from .rappels import envoyer_rappel_rendezvous
+
+        instance = self.get_object()
+        try:
+            ok, code = envoyer_rappel_rendezvous(instance, force=True, raise_on_error=True)
+        except Exception:
+            return Response(
+                {"detail": "L'envoi du courriel de rappel a échoué (vérifiez la configuration SMTP)."},
+                status=status.HTTP_502_BAD_GATEWAY,
+            )
+
+        if not ok:
+            messages_erreur = {
+                'statut_ineligible': "Seul un rendez-vous « Planifié » ou « Confirmé » peut recevoir un rappel.",
+                'rdv_passe': "Impossible d'envoyer un rappel pour un rendez-vous déjà passé.",
+                'sans_email': "Ce patient n'a pas d'adresse e-mail renseignée.",
+            }
+            return Response(
+                {"detail": messages_erreur.get(code, "Rappel impossible pour ce rendez-vous.")},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        serializer = self.get_serializer(instance)
+        return Response(
+            {
+                "detail": f"Rappel envoyé à {instance.patient.courriel_destinataire()}.",
+                "rendez_vous": serializer.data,
+            },
+            status=status.HTTP_200_OK,
+        )
+
+    @action(detail=False, methods=['post'], url_path='envoyer-rappels')
+    def envoyer_rappels(self, request):
+        """Déclenche l'envoi groupé des rappels pour les rendez-vous à venir (par défaut 24h)."""
+        from .rappels import envoyer_rappels_a_venir
+
+        brut = request.data.get('heures') or request.query_params.get('heures') or 24
+        try:
+            heures = max(1, min(168, int(brut)))
+        except (TypeError, ValueError):
+            return Response(
+                {"detail": "Le paramètre 'heures' doit être un entier entre 1 et 168."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        bilan = envoyer_rappels_a_venir(heures=heures)
+        return Response(bilan, status=status.HTTP_200_OK)

@@ -873,3 +873,148 @@ def test_accueil_suivi_identifiant_invalide_renvoie_400(api_client, setup_data, 
     })
     assert res.status_code == status.HTTP_400_BAD_REQUEST
     assert set(res.data) == {'patient', 'consultation_origine'}
+
+
+# ============================================================================
+# Module 9 — Rappels automatiques de rendez-vous par courriel
+# ============================================================================
+
+@pytest.mark.django_db
+def test_patient_courriel_destinataire_dedie_et_contact():
+    p_dedie = Patient.objects.create(
+        nom='A', prenom='B', date_naissance='1990-01-01',
+        contact='034 00 000 00 / autre@example.com', email='dedie@example.com',
+    )
+    p_contact = Patient.objects.create(
+        nom='C', prenom='D', date_naissance='1991-01-01',
+        contact='034 11 111 11 - extrait@example.mg',
+    )
+    p_vide = Patient.objects.create(
+        nom='E', prenom='F', date_naissance='1992-01-01', contact='034 22 222 22',
+    )
+    assert p_dedie.courriel_destinataire() == 'dedie@example.com'
+    assert p_contact.courriel_destinataire() == 'extrait@example.mg'
+    assert p_vide.courriel_destinataire() == ''
+
+
+@pytest.mark.django_db
+def test_envoyer_rappels_a_venir_filtre_et_idempotence(settings, mailoutbox, setup_data):
+    from django.utils import timezone
+    from appointments.rappels import envoyer_rappels_a_venir
+
+    settings.EMAIL_BACKEND = 'django.core.mail.backends.locmem.EmailBackend'
+    now = timezone.now()
+
+    p_email = Patient.objects.create(
+        nom='Rakoto', prenom='Hery', date_naissance='1988-04-10', email='hery@example.com'
+    )
+    p_sans_email = setup_data['patient']  # contact sans adresse e-mail
+
+    rdv_ok = RendezVous.objects.create(
+        patient=p_email, medecin=setup_data['medecin1_profile'],
+        date_heure=now + timedelta(hours=6), statut=RendezVous.Statut.CONFIRME, motif='Contrôle tension',
+    )
+    # Déjà annulé : ignoré
+    RendezVous.objects.create(
+        patient=p_email, medecin=setup_data['medecin1_profile'],
+        date_heure=now + timedelta(hours=8), statut=RendezVous.Statut.ANNULE,
+    )
+    # Au-delà de la fenêtre 24h : ignoré
+    RendezVous.objects.create(
+        patient=p_email, medecin=setup_data['medecin1_profile'],
+        date_heure=now + timedelta(hours=40), statut=RendezVous.Statut.PLANIFIE,
+    )
+    # Sans e-mail : comptabilisé en sans_email
+    RendezVous.objects.create(
+        patient=p_sans_email, medecin=setup_data['medecin1_profile'],
+        date_heure=now + timedelta(hours=10), statut=RendezVous.Statut.PLANIFIE,
+    )
+
+    bilan_sim = envoyer_rappels_a_venir(heures=24, dry_run=True, maintenant=now)
+    assert bilan_sim['eligibles'] == 2
+    assert bilan_sim['envoyes'] == 1
+    assert bilan_sim['sans_email'] == 1
+    assert len(mailoutbox) == 0
+
+    bilan = envoyer_rappels_a_venir(heures=24, maintenant=now)
+    assert bilan['eligibles'] == 2
+    assert bilan['envoyes'] == 1
+    assert bilan['sans_email'] == 1
+    assert len(mailoutbox) == 1
+    assert mailoutbox[0].to == ['hery@example.com']
+    assert 'Contrôle tension' in mailoutbox[0].body
+
+    rdv_ok.refresh_from_db()
+    assert rdv_ok.rappel_envoye_le is not None
+
+    # 2e exécution immédiate : aucun doublon envoyé
+    bilan2 = envoyer_rappels_a_venir(heures=24, maintenant=now)
+    assert bilan2['eligibles'] == 1  # uniquement celui sans_email
+    assert bilan2['envoyes'] == 0
+    assert len(mailoutbox) == 1
+
+    # Déplacer la date du RDV réinitialise rappel_envoye_le
+    rdv_ok.date_heure = now + timedelta(hours=12)
+    rdv_ok.save()
+    rdv_ok.refresh_from_db()
+    assert rdv_ok.rappel_envoye_le is None
+
+
+@pytest.mark.django_db
+def test_commande_envoyer_rappels_rdv(settings, mailoutbox, setup_data):
+    from io import StringIO
+    from django.core.management import call_command
+    from django.utils import timezone
+
+    settings.EMAIL_BACKEND = 'django.core.mail.backends.locmem.EmailBackend'
+    p_email = Patient.objects.create(
+        nom='Rabe', prenom='Solo', date_naissance='1990-01-01', email='solo@example.com'
+    )
+    RendezVous.objects.create(
+        patient=p_email, medecin=setup_data['medecin1_profile'],
+        date_heure=timezone.now() + timedelta(hours=5), statut=RendezVous.Statut.PLANIFIE,
+    )
+
+    out = StringIO()
+    call_command('envoyer_rappels_rdv', '--heures', '24', stdout=out)
+    assert '1 envoyé(s)' in out.getvalue()
+    assert len(mailoutbox) == 1
+
+
+@pytest.mark.django_db
+def test_api_envoyer_rappel_individuel_et_groupe(api_client, settings, mailoutbox, setup_data):
+    from django.utils import timezone
+
+    settings.EMAIL_BACKEND = 'django.core.mail.backends.locmem.EmailBackend'
+    p_email = Patient.objects.create(
+        nom='Rasoa', prenom='Lala', date_naissance='1992-07-07', email='lala@example.com'
+    )
+    rdv_email = RendezVous.objects.create(
+        patient=p_email, medecin=setup_data['medecin1_profile'],
+        date_heure=timezone.now() + timedelta(hours=4), statut=RendezVous.Statut.CONFIRME,
+    )
+    rdv_sans_email = RendezVous.objects.create(
+        patient=setup_data['patient'], medecin=setup_data['medecin1_profile'],
+        date_heure=timezone.now() + timedelta(hours=7), statut=RendezVous.Statut.PLANIFIE,
+    )
+
+    # Un médecin ne peut pas déclencher l'envoi des rappels
+    api_client.force_authenticate(user=setup_data['medecin1'])
+    res_med = api_client.post(reverse('rendezvous-envoyer-rappel', args=[rdv_email.id]))
+    assert res_med.status_code == status.HTTP_403_FORBIDDEN
+
+    # La secrétaire peut envoyer le rappel individuel
+    api_client.force_authenticate(user=setup_data['secretaire'])
+    res_ok = api_client.post(reverse('rendezvous-envoyer-rappel', args=[rdv_email.id]))
+    assert res_ok.status_code == status.HTTP_200_OK
+    assert len(mailoutbox) == 1
+    assert res_ok.data['rendez_vous']['rappel_envoye_le'] is not None
+
+    # Patient sans e-mail -> 400 explicite
+    res_no_mail = api_client.post(reverse('rendezvous-envoyer-rappel', args=[rdv_sans_email.id]))
+    assert res_no_mail.status_code == status.HTTP_400_BAD_REQUEST
+
+    # Envoi groupé
+    res_batch = api_client.post(reverse('rendezvous-envoyer-rappels'), {'heures': 24})
+    assert res_batch.status_code == status.HTTP_200_OK
+    assert res_batch.data['sans_email'] == 1
