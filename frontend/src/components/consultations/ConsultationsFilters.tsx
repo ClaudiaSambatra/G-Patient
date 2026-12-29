@@ -1,6 +1,7 @@
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Search, Calendar, FilterX } from "lucide-react"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 interface ConsultationsFiltersProps {
   search: string
@@ -21,6 +22,7 @@ export function ConsultationsFilters({
   onDateFinChange,
   onResetFilters,
 }: ConsultationsFiltersProps) {
+  const { t } = useI18n()
   const hasActiveFilters = Boolean(search || dateDebut || dateFin)
 
   return (
@@ -31,7 +33,7 @@ export function ConsultationsFilters({
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
           <input
             type="text"
-            placeholder="Rechercher par nom de patient, motif, diagnostic..."
+            placeholder={t.consultations.recherchePlaceholder}
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
             className="h-10 w-full rounded-xl border border-border bg-background pl-10 pr-3 text-sm placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/30"
@@ -42,7 +44,7 @@ export function ConsultationsFilters({
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex items-center gap-1.5 text-xs text-muted-foreground font-medium">
             <Calendar className="size-3.5 text-primary" />
-            <span>Du :</span>
+            <span>{t.consultations.du}</span>
           </div>
           <input
             type="date"
@@ -52,7 +54,7 @@ export function ConsultationsFilters({
           />
 
           <div className="flex items-center gap-1.5 text-xs text-muted-foreground font-medium ml-1">
-            <span>Au :</span>
+            <span>{t.consultations.au}</span>
           </div>
           <input
             type="date"
@@ -68,7 +70,7 @@ export function ConsultationsFilters({
               onClick={onResetFilters}
               className="h-10 rounded-xl text-xs gap-1.5 text-muted-foreground hover:text-foreground border-dashed"
             >
-              <FilterX className="size-3.5" /> Réinitialiser filtres
+              <FilterX className="size-3.5" /> {t.consultations.reinitialiserFiltres}
             </Button>
           )}
         </div>

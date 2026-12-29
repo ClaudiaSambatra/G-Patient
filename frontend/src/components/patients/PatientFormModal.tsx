@@ -11,6 +11,7 @@ interface PatientFormData {
   sexe: string
   date_naissance: string
   contact: string
+  email: string
   adresse: string
   antecedents: string
   allergies: string
@@ -121,14 +122,26 @@ export function PatientFormModal({
                 </div>
               </div>
 
-              <div className="space-y-1">
-                <Label className="text-xs">Contact</Label>
-                <Input
-                  value={form.contact}
-                  onChange={(e) => setForm({ ...form, contact: e.target.value })}
-                  placeholder="Ex: 034 00 000 00"
-                  className="h-9 text-sm"
-                />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="space-y-1">
+                  <Label className="text-xs">Téléphone / Contact</Label>
+                  <Input
+                    value={form.contact}
+                    onChange={(e) => setForm({ ...form, contact: e.target.value })}
+                    placeholder="Ex: 034 00 000 00"
+                    className="h-9 text-sm"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <Label className="text-xs">Courriel (rappels RDV)</Label>
+                  <Input
+                    type="email"
+                    value={form.email}
+                    onChange={(e) => setForm({ ...form, email: e.target.value })}
+                    placeholder="patient@exemple.mg"
+                    className="h-9 text-sm"
+                  />
+                </div>
               </div>
 
               <div className="space-y-1">

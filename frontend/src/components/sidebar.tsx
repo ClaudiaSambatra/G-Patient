@@ -1,9 +1,14 @@
 "use client"
 
 import Link from "next/link"
+import { useEffect } from "react"
 import { usePathname, useRouter } from "next/navigation"
 import { useQuery } from "@tanstack/react-query"
 import { apiClient } from "@/lib/api-client"
+import { Video } from "lucide-react"
+import { useI18n } from "@/lib/i18n/I18nProvider"
+import { Langue } from "@/lib/i18n/dictionaries"
+import { LanguageSwitcher } from "@/components/LanguageSwitcher"
 import {
   SquaresFour,
   Users,
@@ -31,6 +36,7 @@ export interface CurrentUser {
   full_name: string
   role: "ADMIN" | "MEDECIN" | "SECRETAIRE" | "PATIENT"
   role_display: string
+  langue?: Langue
   telephone: string
   photo: string | null
   is_superuser: boolean
@@ -42,6 +48,7 @@ export interface CurrentUser {
 export function Sidebar() {
   const pathname = usePathname()
   const router = useRouter()
+  const { setLangue, t } = useI18n()
 
   const { data: user } = useQuery<CurrentUser>({
     queryKey: ["me"],
@@ -51,6 +58,13 @@ export function Sidebar() {
     },
     retry: false,
   })
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !user?.langue) return
+    if (!window.localStorage.getItem("app_langue")) {
+      setLangue(user.langue, { synchroniserBackend: false })
+    }
+  }, [user?.langue, setLangue])
 
   function handleLogout() {
     if (typeof window !== "undefined") {
@@ -94,7 +108,7 @@ export function Sidebar() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/ej-icon.png" alt="EJ Logiciel" className="size-9 shrink-0 rounded-md" />
           <div className="flex flex-col leading-tight">
-            <span className="text-sm font-semibold text-foreground">Gestion Patients</span>
+            <span className="text-sm font-semibold text-foreground">{t.nav.appNom}</span>
             <span className="text-[11px] text-muted-foreground">EJ Logiciel</span>
           </div>
         </Link>
@@ -111,7 +125,7 @@ export function Sidebar() {
           }`}
         >
           <SquaresFour size={20} weight="duotone" />
-          Tableau de bord
+          {t.nav.tableauBord}
         </Link>
 
         <Link
@@ -124,7 +138,7 @@ export function Sidebar() {
           }`}
         >
           <Users size={20} weight="duotone" />
-          Patients
+          {t.nav.patients}
         </Link>
 
         <Link
@@ -137,7 +151,20 @@ export function Sidebar() {
           }`}
         >
           <CalendarDots size={20} weight="duotone" />
-          Rendez-vous
+          {t.nav.rendezVous}
+        </Link>
+
+        <Link
+          href="/teleconsultations"
+          id="nav-link-teleconsultations"
+          className={`flex items-center gap-3 rounded-lg px-3.5 py-2.5 text-sm font-medium transition-all ${
+            pathname === "/teleconsultations"
+              ? "bg-primary text-primary-foreground shadow-sm"
+              : "text-muted-foreground hover:bg-muted hover:text-foreground"
+          }`}
+        >
+          <Video className="size-5 shrink-0" />
+          {t.nav.teleconsultations}
         </Link>
 
         <Link
@@ -150,7 +177,7 @@ export function Sidebar() {
           }`}
         >
           <CalendarCheck size={20} weight="duotone" />
-          Planning des médecins
+          {t.nav.planning}
           {gereLeStock && nbRdvAReaffecter > 0 && (
             <span
               title={`${nbRdvAReaffecter} rendez-vous à réaffecter`}
@@ -171,7 +198,7 @@ export function Sidebar() {
           }`}
         >
           <ClipboardText size={20} weight="duotone" />
-          Consultations
+          {t.nav.consultations}
         </Link>
 
         <Link
@@ -184,7 +211,7 @@ export function Sidebar() {
           }`}
         >
           <Pill size={20} weight="duotone" />
-          Ordonnances
+          {t.nav.ordonnances}
         </Link>
 
         <Link
@@ -197,7 +224,7 @@ export function Sidebar() {
           }`}
         >
           <Flask size={20} weight="duotone" />
-          Examens médicaux
+          {t.nav.examens}
         </Link>
 
         <Link
@@ -210,7 +237,7 @@ export function Sidebar() {
           }`}
         >
           <CreditCard size={20} weight="duotone" />
-          Facturation
+          {t.nav.facturation}
         </Link>
 
         <Link
@@ -223,7 +250,7 @@ export function Sidebar() {
           }`}
         >
           <Package size={20} weight="duotone" />
-          Pharmacie &amp; stocks
+          {t.nav.stocks}
           {gereLeStock && nbAlertesStock > 0 && (
             <span
               title={`${nbAlertesStock} médicament(s) à commander`}
@@ -245,7 +272,7 @@ export function Sidebar() {
             }`}
           >
             <UserGear size={20} weight="duotone" />
-            <span className="flex-1">Utilisateurs</span>
+            <span className="flex-1">{t.nav.utilisateurs}</span>
             <span
               className={`rounded-md px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider ${
                 pathname === "/utilisateurs"
@@ -269,7 +296,7 @@ export function Sidebar() {
             }`}
           >
             <ListMagnifyingGlass size={20} weight="duotone" />
-            <span className="flex-1">Journal d&apos;audit</span>
+            <span className="flex-1">{t.nav.journalAudit}</span>
             <span
               className={`rounded-md px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider ${
                 pathname === "/journal-audit"
@@ -283,13 +310,17 @@ export function Sidebar() {
         )}
       </nav>
 
-      <div className="p-4 border-t border-border/60">
+      <div className="p-4 border-t border-border/60 space-y-3">
+        <div className="flex items-center justify-between">
+          <span className="text-[11px] font-medium text-muted-foreground">{t.commun.langue}</span>
+          <LanguageSwitcher compact />
+        </div>
         {user && (
           <Link
             href="/profil"
             className="flex items-center gap-3 mb-4 px-2 py-1.5 rounded-lg hover:bg-muted/70 transition-colors group cursor-pointer"
             id="nav-user-badge"
-            title="Accéder à mon profil"
+            title={t.nav.monProfil}
           >
             {user.photo ? (
               /* eslint-disable-next-line @next/next/no-img-element */
@@ -311,20 +342,20 @@ export function Sidebar() {
               <span className="flex items-center gap-1 text-[10px] leading-tight font-medium text-muted-foreground mt-0.5">
                 {user.role === "ADMIN" && (
                   <span className="text-primary dark:text-primary/80 flex items-center gap-0.5">
-                    <ShieldCheck size={14} weight="duotone" /> Admin
+                    <ShieldCheck size={14} weight="duotone" /> {t.nav.roles.ADMIN}
                   </span>
                 )}
                 {user.role === "MEDECIN" && (
                   <span className="text-emerald-600 dark:text-emerald-400 flex items-center gap-0.5">
-                    <Stethoscope size={14} weight="duotone" /> Médecin
+                    <Stethoscope size={14} weight="duotone" /> {t.nav.roles.MEDECIN}
                   </span>
                 )}
                 {user.role === "SECRETAIRE" && (
                   <span className="text-amber-600 dark:text-amber-400 flex items-center gap-0.5">
-                    <UserCheck size={14} weight="duotone" /> Secrétaire
+                    <UserCheck size={14} weight="duotone" /> {t.nav.roles.SECRETAIRE}
                   </span>
                 )}
-                {user.role === "PATIENT" && <span>Patient</span>}
+                {user.role === "PATIENT" && <span>{t.nav.roles.PATIENT}</span>}
               </span>
             </div>
           </Link>
@@ -333,11 +364,11 @@ export function Sidebar() {
         <button
           onClick={handleLogout}
           id="nav-btn-logout"
-          title="Se déconnecter"
+          title={t.nav.deconnexion}
           className="flex w-full items-center justify-center gap-2 rounded-lg border border-border/80 bg-background px-3 py-2 text-sm font-medium text-muted-foreground shadow-xs transition-colors hover:border-destructive/40 hover:bg-destructive/10 hover:text-destructive"
         >
           <SignOut size={18} weight="duotone" />
-          <span>Déconnexion</span>
+          <span>{t.nav.deconnexion}</span>
         </button>
       </div>
     </aside>

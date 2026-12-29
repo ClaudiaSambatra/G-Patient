@@ -1,8 +1,9 @@
 "use client"
 
-import { Calendar as CalendarIcon, Check, Ban, List, CalendarDays, Plus } from "lucide-react"
+import { Calendar as CalendarIcon, Check, Ban, List, CalendarDays, Plus, Mail } from "lucide-react"
 import { CurrentUser } from "@/components/sidebar"
 import { Medecin } from "./types"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 interface RendezVousHeaderProps {
   totalCount: number
@@ -13,6 +14,8 @@ interface RendezVousHeaderProps {
   viewMode: "list" | "calendar"
   onSetViewMode: (mode: "list" | "calendar") => void
   onOpenCreate: () => void
+  onSendBatchReminders: () => void
+  isSendingBatchReminders?: boolean
 }
 
 export function RendezVousHeader({
@@ -24,7 +27,10 @@ export function RendezVousHeader({
   viewMode,
   onSetViewMode,
   onOpenCreate,
+  onSendBatchReminders,
+  isSendingBatchReminders = false,
 }: RendezVousHeaderProps) {
+  const { t } = useI18n()
   const canCreate = currentUser?.role === "ADMIN" || currentUser?.role === "SECRETAIRE"
 
   return (
@@ -32,13 +38,13 @@ export function RendezVousHeader({
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl flex items-center gap-2.5">
           <CalendarIcon className="size-7 text-primary" />
-          Agenda &amp; Rendez-vous
+          {t.rendezVous.titre}
           <span className="rounded-full bg-primary/10 px-3 py-0.5 text-xs font-semibold text-primary dark:bg-primary/20 dark:text-primary-foreground">
             {totalCount}
           </span>
         </h1>
         <p className="text-sm text-muted-foreground mt-1">
-          Gérez les rendez-vous des patients et le planning médical en temps réel
+          {t.rendezVous.sousTitre}
         </p>
       </div>
 
@@ -87,7 +93,7 @@ export function RendezVousHeader({
             }`}
           >
             <List className="size-3.5" />
-            Liste
+            {t.rendezVous.liste}
           </button>
           <button
             type="button"
@@ -99,18 +105,30 @@ export function RendezVousHeader({
             }`}
           >
             <CalendarDays className="size-3.5" />
-            Calendrier
+            {t.rendezVous.calendrier}
           </button>
         </div>
 
         {canCreate && (
-          <button
-            onClick={onOpenCreate}
-            className="flex items-center gap-2 rounded-xl bg-primary hover:bg-primary/90 px-4 py-2 text-sm font-semibold text-primary-foreground transition-all active:scale-[0.99]"
-          >
-            <Plus className="size-4" />
-            <span>Nouveau RDV</span>
-          </button>
+          <>
+            <button
+              type="button"
+              disabled={isSendingBatchReminders}
+              onClick={onSendBatchReminders}
+              title="Envoyer les rappels par courriel pour les rendez-vous des prochaines 24h"
+              className="flex items-center gap-1.5 rounded-xl border border-border bg-card hover:bg-muted px-3 py-2 text-xs font-semibold text-foreground transition-colors disabled:opacity-50 cursor-pointer"
+            >
+              <Mail className="size-3.5 text-primary" />
+              <span>{isSendingBatchReminders ? t.rendezVous.envoiEnCours : t.rendezVous.rappels24h}</span>
+            </button>
+            <button
+              onClick={onOpenCreate}
+              className="flex items-center gap-2 rounded-xl bg-primary hover:bg-primary/90 px-4 py-2 text-sm font-semibold text-primary-foreground transition-all active:scale-[0.99]"
+            >
+              <Plus className="size-4" />
+              <span>{t.rendezVous.nouveau}</span>
+            </button>
+          </>
         )}
       </div>
     </div>

@@ -1,7 +1,8 @@
 import { Button } from "@/components/ui/button"
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
-import { Users, Calendar, Phone, RefreshCw, Eye, Edit3, Trash2 } from "lucide-react"
+import { Users, Calendar, Phone, RefreshCw, Eye, Edit3, Trash2, Printer } from "lucide-react"
 import { Patient, PatientListResponse, computeAgeFallback } from "./types"
+import { imprimerDossierPatient } from "@/lib/impressions"
 
 interface PatientsTableProps {
   data?: PatientListResponse
@@ -117,6 +118,14 @@ export function PatientsTable({
                             className="rounded-lg p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground cursor-pointer"
                           >
                             <Eye className="size-4" />
+                          </button>
+
+                          <button
+                            onClick={() => imprimerDossierPatient(p.id)}
+                            title="Exporter le dossier en PDF"
+                            className="rounded-lg p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground cursor-pointer"
+                          >
+                            <Printer className="size-4" />
                           </button>
 
                           <button

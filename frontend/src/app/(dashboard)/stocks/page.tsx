@@ -15,6 +15,7 @@ import {
   MouvementMode,
   StockMedicament,
 } from "@/components/stocks/types"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 function messageErreur(err: unknown, defaut: string): string {
   const data = (err as { response?: { data?: Record<string, unknown> } })?.response?.data
@@ -25,6 +26,7 @@ function messageErreur(err: unknown, defaut: string): string {
 }
 
 export default function StocksPage() {
+  const { t } = useI18n()
   const queryClient = useQueryClient()
   const [search, setSearch] = useState("")
   const [alerteSeulement, setAlerteSeulement] = useState(false)
@@ -86,11 +88,11 @@ export default function StocksPage() {
       return apiClient.post("/stocks/medicaments/", { ...payload, quantite_initiale: Number(form.quantite_initiale) || 0 })
     },
     onSuccess: () => {
-      notifier("success", formMode === "edit" ? "Médicament modifié." : "Médicament ajouté au stock.")
+      notifier("success", formMode === "edit" ? t.stocks.modifie : t.stocks.ajoute)
       setFormMode(null)
       rafraichir()
     },
-    onError: (err) => notifier("error", messageErreur(err, "Impossible d'enregistrer le médicament.")),
+    onError: (err) => notifier("error", messageErreur(err, t.stocks.erreurEnregistrer)),
   })
 
   const enregistrerMouvement = useMutation({
@@ -106,11 +108,11 @@ export default function StocksPage() {
       })
     },
     onSuccess: () => {
-      notifier("success", mouvement?.mode === "ENTREE" ? "Réception enregistrée." : "Inventaire enregistré.")
+      notifier("success", mouvement?.mode === "ENTREE" ? t.stocks.entreeEnregistree : t.stocks.inventaireEnregistre)
       setMouvement(null)
       rafraichir()
     },
-    onError: (err) => notifier("error", messageErreur(err, "Impossible d'enregistrer le mouvement.")),
+    onError: (err) => notifier("error", messageErreur(err, t.stocks.erreurMouvement)),
   })
 
   const ouvrirCreation = () => {
@@ -160,11 +162,10 @@ export default function StocksPage() {
           <div>
             <h1 className="flex items-center gap-2.5 text-2xl font-bold text-foreground sm:text-3xl">
               <Package className="size-7 text-primary" />
-              Pharmacie &amp; stocks
+              {t.stocks.titre}
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">
-              Médicaments délivrés par le cabinet : le stock baisse automatiquement à l&apos;encaissement des factures
-              médicaments.
+              {t.stocks.sousTitre}
             </p>
           </div>
           {canManage && (
@@ -173,7 +174,7 @@ export default function StocksPage() {
               className="flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
             >
               <Plus className="size-4" />
-              Nouveau médicament
+              {t.stocks.nouveauMedicament}
             </button>
           )}
         </div>
@@ -184,7 +185,7 @@ export default function StocksPage() {
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Rechercher un médicament…"
+              placeholder={t.stocks.recherchePlaceholder}
               className="h-10 w-full rounded-lg border border-border bg-background pl-9 pr-3 text-sm focus:border-primary focus:outline-none"
             />
           </div>
@@ -197,7 +198,7 @@ export default function StocksPage() {
                 : "border-border text-muted-foreground hover:bg-muted"
             }`}
           >
-            À commander{!alerteSeulement && nbAlertes > 0 ? ` (${nbAlertes})` : ""}
+            {t.stocks.commander}{!alerteSeulement && nbAlertes > 0 ? ` (${nbAlertes})` : ""}
           </button>
         </div>
 

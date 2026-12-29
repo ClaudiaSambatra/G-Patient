@@ -51,3 +51,7 @@ export function imprimerOrdonnance(ordonnance: { id: number }) {
 export function imprimerDemandeExamen(demande: { id: number }) {
   return ouvrirPdf(`/examinations/${demande.id}/pdf/`)
 }
+
+export function imprimerDossierPatient(patientId: number) {
+  return ouvrirPdf(`/patients/${patientId}/pdf/`)
+}

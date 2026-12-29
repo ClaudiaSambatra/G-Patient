@@ -88,6 +88,8 @@ function RendezVousContent() {
     updateStatusMutation,
     cancelMutation,
     deleteMutation,
+    sendReminderMutation,
+    sendBatchRemindersMutation,
   } = useRendezVousMutations({
     form: modalState.form,
     setForm: modalState.setForm,
@@ -163,6 +165,8 @@ function RendezVousContent() {
           onOpenCreate={() =>
             modalState.handleOpenCreate(medecinsData[0]?.id.toString() || "", todayStr)
           }
+          onSendBatchReminders={() => sendBatchRemindersMutation.mutate(24)}
+          isSendingBatchReminders={sendBatchRemindersMutation.isPending}
         />
 
         <RendezVousFilters
@@ -203,6 +207,8 @@ function RendezVousContent() {
             onOpenEdit={modalState.handleOpenEdit}
             onCancelRdv={(id) => cancelMutation.mutate(id)}
             onDeleteRdv={(id) => deleteMutation.mutate(id)}
+            onSendReminder={(id) => sendReminderMutation.mutate(id)}
+            isSendingReminder={sendReminderMutation.isPending}
           />
         ) : (
           <RendezVousCalendarView

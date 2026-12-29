@@ -14,6 +14,7 @@ import {
   ChevronRight,
 } from "lucide-react"
 import { Consultation, getInitials } from "./types"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 interface ConsultationsTableProps {
   consultations: Consultation[]
@@ -38,18 +39,19 @@ export function ConsultationsTable({
   onResetFilters,
   onSelectConsultation,
 }: ConsultationsTableProps) {
+  const { langue, t } = useI18n()
+  const locale = langue === "mg" ? "mg-MG" : langue === "en" ? "en-US" : "fr-FR"
   return (
     <Card className="border-border/80 shadow-xs rounded-lg overflow-hidden">
       <CardHeader className="border-b border-border/60 bg-muted/20 py-3.5 px-6 flex flex-row items-center justify-between">
         <div className="flex items-center gap-2">
           <FileText className="size-4 text-primary" />
           <CardTitle className="text-base font-semibold">
-            Registre des consultations
+            {t.consultations.registre}
           </CardTitle>
         </div>
         <span className="text-xs text-muted-foreground">
-          Page {page} sur {totalPages} ({totalCount} résultat
-          {totalCount > 1 ? "s" : ""})
+          {t.consultations.page} {page} {t.consultations.sur} {totalPages} ({totalCount} {totalCount === 1 ? t.consultations.resultat : t.consultations.resultats})
         </span>
       </CardHeader>
       <CardContent className="p-0">
@@ -57,10 +59,10 @@ export function ConsultationsTable({
           <div className="py-16 text-center text-sm text-muted-foreground">
             <RefreshCw className="mx-auto size-6 animate-spin mb-3 text-primary" />
             <p className="font-medium text-foreground">
-              Chargement des dossiers médicaux…
+              {t.consultations.chargement}
             </p>
             <p className="text-xs text-muted-foreground mt-0.5">
-              Veuillez patienter quelques instants
+              {t.consultations.patienter}
             </p>
           </div>
         ) : consultations.length === 0 ? (
@@ -69,11 +71,10 @@ export function ConsultationsTable({
               <FileText className="size-7" />
             </div>
             <p className="font-semibold text-foreground text-base">
-              Aucune consultation trouvée
+              {t.consultations.aucune}
             </p>
             <p className="text-xs text-muted-foreground mt-1 max-w-sm mx-auto">
-              Aucun dossier médical ne correspond à vos critères de recherche.
-              Essayez de réinitialiser les filtres.
+              {t.consultations.aucunResultat} {t.consultations.aucunResultatDescription}
             </p>
             {hasActiveFilters && (
               <Button
@@ -82,7 +83,7 @@ export function ConsultationsTable({
                 onClick={onResetFilters}
                 className="mt-4 rounded-xl text-xs"
               >
-                Effacer les filtres
+                {t.consultations.effacerFiltres}
               </Button>
             )}
           </div>
@@ -91,13 +92,13 @@ export function ConsultationsTable({
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="border-b border-border/60 bg-muted/30 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  <th className="py-3 px-6">Date & Heure</th>
-                  <th className="py-3 px-4">Patient</th>
-                  <th className="py-3 px-4">Médecin</th>
-                  <th className="py-3 px-4">Motif &amp; Diagnostic</th>
-                  <th className="py-3 px-4">Indicateurs</th>
-                  <th className="py-3 px-4">Paiement</th>
-                  <th className="py-3 px-6 text-right">Action</th>
+                  <th className="py-3 px-6">{t.consultations.dateHeure}</th>
+                  <th className="py-3 px-4">{t.consultations.patient}</th>
+                  <th className="py-3 px-4">{t.consultations.medecin}</th>
+                  <th className="py-3 px-4">{t.consultations.motifDiagnostic}</th>
+                  <th className="py-3 px-4">{t.consultations.indicateurs}</th>
+                  <th className="py-3 px-4">{t.consultations.paiement}</th>
+                  <th className="py-3 px-6 text-right">{t.consultations.action}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/40">
@@ -127,7 +128,7 @@ export function ConsultationsTable({
                           </div>
                           <div>
                             <span className="font-semibold text-foreground block">
-                              {new Date(c.date_consultation).toLocaleDateString("fr-FR", {
+                              {new Date(c.date_consultation).toLocaleDateString(locale, {
                                 day: "2-digit",
                                 month: "short",
                                 year: "numeric",
@@ -135,7 +136,7 @@ export function ConsultationsTable({
                             </span>
                             <span className="text-[11px] text-muted-foreground flex items-center gap-1">
                               <Clock className="size-3" />
-                              {new Date(c.date_consultation).toLocaleTimeString("fr-FR", {
+                              {new Date(c.date_consultation).toLocaleTimeString(locale, {
                                 hour: "2-digit",
                                 minute: "2-digit",
                               })}
@@ -157,7 +158,7 @@ export function ConsultationsTable({
                             <span className="text-[11px] text-muted-foreground block">
                               {c.patient_contact
                                 ? c.patient_contact
-                                : "Sans contact renseigné"}
+                                : t.consultations.sansContact}
                             </span>
                           </div>
                         </div>
@@ -177,16 +178,16 @@ export function ConsultationsTable({
                           className="truncate font-medium text-foreground text-xs"
                           title={c.motif}
                         >
-                          {c.motif || "Motif non précisé"}
+                          {c.motif || t.consultations.motifNonPrecise}
                         </div>
                         <div
                           className="truncate text-[11px] text-muted-foreground mt-0.5"
                           title={c.diagnostic}
                         >
                           <span className="font-medium text-slate-700 dark:text-slate-300">
-                            Diag :{" "}
+                            {t.consultations.diagnostic}{" "}
                           </span>
-                          {c.diagnostic || "En attente"}
+                          {c.diagnostic || t.consultations.enAttente}
                         </div>
                       </td>
 
@@ -195,17 +196,17 @@ export function ConsultationsTable({
                         <div className="flex flex-col gap-1 items-start">
                           {hasVitals ? (
                             <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2 py-0.5 text-[10px] font-medium text-emerald-700 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-400 dark:border-emerald-800">
-                              <Activity className="size-3" /> Constantes
+                              <Activity className="size-3" /> {t.consultations.constantes}
                             </span>
                           ) : (
                             <span className="text-[10px] text-muted-foreground/60 italic">
-                              Sans constantes
+                              {t.consultations.sansConstantes}
                             </span>
                           )}
 
                           {hasControl && (
                             <span className="inline-flex items-center gap-1 rounded-md bg-blue-50 px-2 py-0.5 text-[10px] font-medium text-blue-700 border border-blue-200 dark:bg-blue-950/40 dark:text-blue-400 dark:border-blue-800">
-                              <Calendar className="size-3" /> Suivi prévu
+                              <Calendar className="size-3" /> {t.consultations.suiviPrevu}
                             </span>
                           )}
                         </div>
@@ -215,18 +216,18 @@ export function ConsultationsTable({
                       <td className="py-3.5 px-4 whitespace-nowrap">
                         {c.statut_paiement === "PAYE" && (
                           <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-600/20 dark:bg-emerald-950/40 dark:text-emerald-400">
-                            <CheckCircle2 className="size-3" /> Payé
+                            <CheckCircle2 className="size-3" /> {t.consultations.paye}
                           </span>
                         )}
                         {c.statut_paiement === "IMPAYE" && (
                           <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-700 ring-1 ring-inset ring-rose-600/20 dark:bg-rose-950/40 dark:text-rose-400">
-                            <AlertCircle className="size-3" /> Impayé
+                            <AlertCircle className="size-3" /> {t.consultations.impaye}
                           </span>
                         )}
                         {(!c.statut_paiement ||
                           c.statut_paiement === "GRATUIT") && (
                           <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700 ring-1 ring-inset ring-slate-600/20 dark:bg-slate-800 dark:text-slate-300">
-                            Gratuit
+                          {t.consultations.gratuit}
                           </span>
                         )}
                       </td>
@@ -242,7 +243,7 @@ export function ConsultationsTable({
                           onClick={() => onSelectConsultation(c)}
                           className="rounded-xl h-8 px-3 gap-1.5 text-xs font-semibold text-primary hover:bg-primary hover:text-primary-foreground border-primary/30 transition-all shadow-2xs"
                         >
-                          <Eye className="size-3.5" /> Consulter
+                          <Eye className="size-3.5" /> {t.consultations.consulter}
                         </Button>
                       </td>
                     </tr>
@@ -257,9 +258,9 @@ export function ConsultationsTable({
         {totalCount > 0 && (
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-border/60 px-6 py-4 bg-muted/10 text-xs text-muted-foreground">
             <div>
-              Page <strong className="text-foreground">{page}</strong> sur{" "}
+              {t.consultations.page} <strong className="text-foreground">{page}</strong> {t.consultations.sur}{" "}
               <strong className="text-foreground">{totalPages}</strong> (
-              {totalCount} consultation{totalCount > 1 ? "s" : ""})
+              {totalCount} {totalCount === 1 ? t.consultations.consultation : t.consultations.consultations})
             </div>
             <div className="flex items-center gap-2">
               <Button
@@ -269,7 +270,7 @@ export function ConsultationsTable({
                 onClick={() => onPageChange(Math.max(1, page - 1))}
                 className="h-8 gap-1.5 rounded-xl text-xs"
               >
-                <ChevronLeft className="size-3.5" /> Précédent
+                <ChevronLeft className="size-3.5" /> {t.consultations.precedent}
               </Button>
               <Button
                 variant="outline"
@@ -278,7 +279,7 @@ export function ConsultationsTable({
                 onClick={() => onPageChange(Math.min(totalPages, page + 1))}
                 className="h-8 gap-1.5 rounded-xl text-xs"
               >
-                Suivant <ChevronRight className="size-3.5" />
+                {t.consultations.suivant} <ChevronRight className="size-3.5" />
               </Button>
             </div>
           </div>

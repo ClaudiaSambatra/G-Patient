@@ -12,6 +12,7 @@ import {
   Ban,
   RotateCcw,
   Trash2,
+  Mail,
 } from "lucide-react"
 import { CurrentUser } from "@/components/sidebar"
 import { RendezVous } from "./types"
@@ -28,6 +29,8 @@ interface RendezVousTableRowProps {
   onOpenEdit: (rdv: RendezVous) => void
   onCancelRdv: (id: number) => void
   onDeleteRdv: (id: number) => void
+  onSendReminder: (id: number) => void
+  isSendingReminder?: boolean
 }
 
 export function RendezVousTableRow({
@@ -41,9 +44,13 @@ export function RendezVousTableRow({
   onOpenEdit,
   onCancelRdv,
   onDeleteRdv,
+  onSendReminder,
+  isSendingReminder = false,
 }: RendezVousTableRowProps) {
-  const rdvDateStr = new Date(rdv.date_heure).toISOString().slice(0, 10)
+  const rdvDate = new Date(rdv.date_heure)
+  const rdvDateStr = rdvDate.toISOString().slice(0, 10)
   const isToday = rdvDateStr === todayStr
+  const isFutureRdv = rdvDateStr >= todayStr
   const isDoctorAbsentToday = isToday && Boolean(rdv.medecin_absent_aujourdhui)
 
   const isStaff = currentUser?.role === "ADMIN" || currentUser?.role === "SECRETAIRE"
@@ -175,6 +182,28 @@ export function RendezVousTableRow({
 
           {isStaff && (rdv.statut === "PLANIFIE" || rdv.statut === "CONFIRME") && (
             <>
+              {isFutureRdv && (
+                <button
+                  type="button"
+                  disabled={isSendingReminder || !rdv.patient_email}
+                  onClick={() => onSendReminder(rdv.id)}
+                  title={
+                    !rdv.patient_email
+                      ? "Aucun courriel renseigné pour ce patient"
+                      : rdv.rappel_envoye_le
+                        ? `Rappel déjà envoyé le ${new Date(rdv.rappel_envoye_le).toLocaleString("fr-FR")} (cliquer pour renvoyer)`
+                        : `Envoyer un rappel par courriel à ${rdv.patient_email}`
+                  }
+                  className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors disabled:opacity-45 cursor-pointer ${
+                    rdv.rappel_envoye_le
+                      ? "border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:border-emerald-900/40 dark:bg-emerald-950/30 dark:text-emerald-300"
+                      : "border-border bg-card text-foreground hover:bg-muted"
+                  }`}
+                >
+                  <Mail className="size-3.5" />
+                  {rdv.rappel_envoye_le ? "Rappelé" : "Rappel"}
+                </button>
+              )}
               <button
                 onClick={() => onOpenEdit(rdv)}
                 title="Modifier le rendez-vous"

@@ -7,9 +7,12 @@ import axios from "axios"
 import { ArrowRight, Eye, EyeOff, AlertCircle } from "lucide-react"
 import { Label } from "@/components/ui/label"
 import { AuthIllustration } from "@/components/auth/AuthIllustration"
+import { LanguageSwitcher } from "@/components/LanguageSwitcher"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 export default function LoginPage() {
   const router = useRouter()
+  const { t } = useI18n()
   const [username, setUsername] = useState("")
   const [password, setPassword] = useState("")
   const [showPassword, setShowPassword] = useState(false)
@@ -52,14 +55,14 @@ export default function LoginPage() {
     } catch (err: unknown) {
       if (axios.isAxiosError(err)) {
         if (!err.response) {
-          setError("Impossible de contacter le serveur. Veuillez vérifier que le backend est en cours d'exécution.")
+          setError(t.auth.erreurReseau)
         } else if (err.response.status === 401) {
-          setError("Identifiants incorrects ou compte inactif. Veuillez réessayer.")
+          setError(t.auth.erreurIdentifiants)
         } else {
-          setError(err.response.data?.detail || "Une erreur est survenue lors de la connexion.")
+          setError(err.response.data?.detail || t.auth.erreurGenerique)
         }
       } else {
-        setError("Une erreur inattendue est survenue lors de la connexion.")
+        setError(t.auth.erreurGenerique)
       }
     } finally {
       setLoading(false)
@@ -68,6 +71,9 @@ export default function LoginPage() {
 
   return (
     <main className="relative h-screen w-full bg-white overflow-y-auto lg:overflow-hidden font-sans">
+      <div className="absolute top-4 right-4 z-20">
+        <LanguageSwitcher compact />
+      </div>
       <div className="flex min-h-full w-full flex-col lg:flex-row items-center">
         
         {/* Colonne gauche (formulaire centré verticalement) */}
@@ -75,12 +81,13 @@ export default function LoginPage() {
           
           {/* Titre « Bon retour ! » avec « retour » en --accent */}
           <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-center text-[var(--background-dark)] leading-tight">
-            Bon <span className="text-[var(--accent)]">retour</span> !
+            {t.auth.titreConnexionPrefix}{" "}
+            <span className="text-[var(--accent)]">{t.auth.titreConnexionAccent}</span> !
           </h1>
 
-          {/* Sous-titre centré, gris : « Connectez-vous pour accéder à la gestion de vos patients. » */}
+          {/* Sous-titre centré, gris */}
           <p className="mt-1.5 text-xs sm:text-sm text-center text-[var(--text-muted)]">
-            Connectez-vous pour accéder à la gestion de vos patients.
+            {t.auth.sousTitreConnexion}
           </p>
 
           {/* Message d'erreur */}
@@ -97,7 +104,7 @@ export default function LoginPage() {
             {/* Champ « Nom d'utilisateur » : pleine largeur, rounded-full, bordure fine grise */}
             <div className="flex flex-col gap-1">
               <Label htmlFor="username" className="text-xs font-semibold text-[var(--background-dark)] ml-2">
-                Nom d&apos;utilisateur
+                {t.auth.nomUtilisateur}
               </Label>
               <input
                 id="username"
@@ -105,7 +112,7 @@ export default function LoginPage() {
                 type="text"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                placeholder="Entrez votre nom d'utilisateur"
+                placeholder={t.auth.placeholderUtilisateur}
                 required
                 autoComplete="username"
                 className="w-full h-10 sm:h-11 rounded-full bg-[var(--surface)] border border-[#CBD5E1] px-4 sm:px-5 text-sm text-[var(--background-dark)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent transition-all"
@@ -115,7 +122,7 @@ export default function LoginPage() {
             {/* Champ « Mot de passe » : même style, avec icône œil à droite pour afficher/masquer (aria-label) */}
             <div className="flex flex-col gap-1">
               <Label htmlFor="password" className="text-xs font-semibold text-[var(--background-dark)] ml-2">
-                Mot de passe
+                {t.auth.motDePasse}
               </Label>
               <div className="relative">
                 <input
@@ -124,7 +131,7 @@ export default function LoginPage() {
                   type={showPassword ? "text" : "password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Entrez votre mot de passe"
+                  placeholder={t.auth.placeholderMotDePasse}
                   required
                   autoComplete="current-password"
                   className="w-full h-10 sm:h-11 rounded-full bg-[var(--surface)] border border-[#CBD5E1] pl-4 sm:pl-5 pr-11 text-sm text-[var(--background-dark)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent transition-all"
@@ -145,7 +152,7 @@ export default function LoginPage() {
                   href="/forgot-password"
                   className="text-xs text-[var(--accent)] hover:underline font-medium transition-colors"
                 >
-                  Mot de passe oublié ?
+                  {t.auth.motDePasseOublie}
                 </Link>
               </div>
             </div>
@@ -157,7 +164,7 @@ export default function LoginPage() {
               id="btn-login-submit"
               className="w-full h-10 sm:h-11 rounded-full bg-[var(--primary)] hover:opacity-95 active:scale-[0.99] text-[var(--text-light)] font-bold text-sm tracking-wide shadow-md shadow-[#3B38E0]/20 transition-all flex items-center justify-center gap-2 cursor-pointer mt-1 disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              <span>{loading ? "Connexion en cours…" : "Se connecter"}</span>
+              <span>{loading ? t.auth.connexionEnCours : t.auth.seConnecter}</span>
               {!loading && <ArrowRight className="size-4" />}
             </button>
           </form>
