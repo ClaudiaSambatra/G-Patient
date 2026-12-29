@@ -198,6 +198,12 @@ USE_TZ = True
 # --- Téléconsultation (Module 12) -------------------------------------------
 JITSI_BASE_URL = config('JITSI_BASE_URL', default='https://meet.jit.si')
 
+# --- Indicateurs de stock dans /api/metrics/ ---------------------------------
+# Chaque lecture des métriques (toutes les 60 s) interroge la base : sur Neon, la base ne
+# se met alors jamais en veille et le quota gratuit est épuisé en ~17 jours. Désactivé sur
+# la VM (base Neon), conservé pour la pile complète avec PostgreSQL local.
+METRIQUES_STOCK = config('METRIQUES_STOCK', default=True, cast=bool)
+
 STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 MEDIA_URL = '/media/'

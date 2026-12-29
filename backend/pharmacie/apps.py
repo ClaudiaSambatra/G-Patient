@@ -7,5 +7,7 @@ class PharmacieConfig(AppConfig):
 
     def ready(self):
         # Indicateur Prometheus « médicaments sous le seuil » (module 11 + supervision)
-        from . import metrics
-        metrics.enregistrer_collecteur()
+        from django.conf import settings
+        if settings.METRIQUES_STOCK:
+            from . import metrics
+            metrics.enregistrer_collecteur()
