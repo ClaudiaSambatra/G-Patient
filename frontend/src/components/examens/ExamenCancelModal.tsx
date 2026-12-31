@@ -3,6 +3,7 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Prohibit, X } from "@phosphor-icons/react"
 import { DemandeExamen } from "./types"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 interface ExamenCancelModalProps {
   isOpen: boolean
@@ -23,6 +24,7 @@ export function ExamenCancelModal({
   onSubmit,
   isPending,
 }: ExamenCancelModalProps) {
+  const { t } = useI18n()
   if (!isOpen || !demande) return null
 
   return (
@@ -31,7 +33,7 @@ export function ExamenCancelModal({
         <div className="flex items-center justify-between border-b border-border/60 pb-3">
           <h3 className="text-base font-bold flex items-center gap-2 text-red-600 dark:text-red-400">
             <Prohibit size={22} weight="duotone" />
-            Annuler la demande {demande.numero}
+            {t.examens.annulation.titre} {demande.numero}
           </h3>
           <button
             type="button"
@@ -44,8 +46,7 @@ export function ExamenCancelModal({
 
         <form onSubmit={onSubmit} className="space-y-4">
           <p className="text-xs text-muted-foreground leading-relaxed">
-            Une annulation est définitive. Elle préserve l&apos;intégrité
-            médico-légale du dossier patient et enregistre le motif de suppression.
+            {t.examens.annulation.explication}
           </p>
 
           <div>
@@ -53,13 +54,13 @@ export function ExamenCancelModal({
               htmlFor="cancel-motif"
               className="font-semibold text-xs text-foreground"
             >
-              Motif obligatoire de l&apos;annulation *
+              {t.examens.annulation.motif}
             </Label>
             <Textarea
               id="cancel-motif"
               required
               rows={3}
-              placeholder="Ex : Erreur d'orientation, patient hospitalisé, examens réalisés sur place..."
+              placeholder={t.examens.annulation.placeholderMotif}
               value={motif}
               onChange={(e) => setMotif(e.target.value)}
               className="mt-1.5 rounded-xl text-xs"
@@ -73,14 +74,14 @@ export function ExamenCancelModal({
               onClick={onClose}
               className="rounded-xl"
             >
-              Fermer
+              {t.commun.fermer}
             </Button>
             <Button
               type="submit"
               disabled={isPending}
               className="bg-red-600 hover:bg-red-700 text-white font-semibold rounded-xl"
             >
-              {isPending ? "Annulation..." : "Confirmer l'annulation"}
+              {isPending ? t.examens.annulation.enCours : t.examens.annulation.confirmer}
             </Button>
           </div>
         </form>

@@ -4,6 +4,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { Flask, User, Stethoscope, X } from "@phosphor-icons/react"
 import { Consultation, LigneDemandeExamen } from "./types"
 import { ExamenLignesForm } from "./ExamenLignesForm"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 interface ExamenCreateModalProps {
   isOpen: boolean
@@ -40,6 +41,8 @@ export function ExamenCreateModal({
   onUpdateLine,
   onRemoveLine,
 }: ExamenCreateModalProps) {
+  const { t, langue } = useI18n()
+  const locale = langue === "mg" ? "mg-MG" : langue === "en" ? "en-US" : "fr-FR"
   if (!isOpen) return null
 
   const selectedC = consultations?.find(
@@ -57,7 +60,7 @@ export function ExamenCreateModal({
             </div>
             <div>
               <h3 className="text-base font-bold text-foreground">
-                Nouvelle demande d&apos;examens médicaux
+                {t.examens.creation.titre}
               </h3>
             </div>
           </div>
@@ -77,7 +80,7 @@ export function ExamenCreateModal({
               htmlFor="exam-consultation"
               className="font-semibold text-xs text-foreground"
             >
-              Consultation *
+              {t.examens.creation.consultation}
             </Label>
             <select
               id="exam-consultation"
@@ -87,12 +90,12 @@ export function ExamenCreateModal({
               className="flex h-10 w-full rounded-xl border border-input bg-background px-3 py-2 text-xs sm:text-sm shadow-xs focus:outline-none focus:ring-1 focus:ring-ring"
             >
               <option value="">
-                -- Sélectionner une consultation du patient --
+                {t.examens.creation.selectionner}
               </option>
               {(consultations || []).map((c) => (
                 <option key={c.id} value={c.id}>
-                  {c.patient_nom} {c.patient_prenom} — {c.motif || "Consultation"} (
-                  {new Date(c.date_consultation).toLocaleDateString("fr-FR")})
+                  {c.patient_nom} {c.patient_prenom} — {c.motif || t.examens.creation.consultationDefaut} (
+                  {new Date(c.date_consultation).toLocaleDateString(locale)})
                   {c.medecin_nom ? ` [Dr. ${c.medecin_nom}]` : ""}
                 </option>
               ))}
@@ -109,9 +112,9 @@ export function ExamenCreateModal({
                       {selectedC.patient_nom} {selectedC.patient_prenom}
                     </span>
                     <span className="text-muted-foreground ml-2">
-                      • Consultation du{" "}
+                      • {t.examens.creation.consultationDu}{" "}
                       {new Date(selectedC.date_consultation).toLocaleDateString(
-                        "fr-FR"
+                        locale
                       )}
                     </span>
                   </div>
@@ -136,12 +139,12 @@ export function ExamenCreateModal({
               htmlFor="exam-renseignements"
               className="font-semibold text-xs text-foreground"
             >
-              Renseignements cliniques
+              {t.examens.creation.renseignements}
             </Label>
             <Textarea
               id="exam-renseignements"
               rows={2}
-              placeholder="Ex : Bilan préopératoire, suspicion de pneumopathie, fièvre inexpliquée..."
+              placeholder={t.examens.creation.placeholderRenseignements}
               value={formRenseignements}
               onChange={(e) => setFormRenseignements(e.target.value)}
               className="rounded-xl text-xs sm:text-sm min-h-[64px]"
@@ -164,7 +167,7 @@ export function ExamenCreateModal({
               onClick={onClose}
               className="rounded-xl"
             >
-              Annuler
+              {t.commun.annuler}
             </Button>
             <Button
               type="submit"
@@ -172,7 +175,7 @@ export function ExamenCreateModal({
               className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold rounded-xl shadow-xs gap-1.5"
             >
               <Flask size={16} weight="duotone" />
-              {isPending ? "Création en cours..." : "Valider la prescription"}
+              {isPending ? t.examens.creation.enCours : t.examens.creation.valider}
             </Button>
           </div>
         </form>

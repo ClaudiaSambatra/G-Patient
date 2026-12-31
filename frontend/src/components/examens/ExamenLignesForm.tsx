@@ -3,6 +3,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Microscope, Plus, Trash } from "@phosphor-icons/react"
 import { LigneDemandeExamen, CATEGORIES_EXAMEN } from "./types"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 interface ExamenLignesFormProps {
   lignes: LigneDemandeExamen[]
@@ -21,12 +22,13 @@ export function ExamenLignesForm({
   onUpdateLine,
   onRemoveLine,
 }: ExamenLignesFormProps) {
+  const { t } = useI18n()
   return (
     <div className="space-y-3 pt-1">
       <div className="flex items-center justify-between">
         <Label className="font-semibold text-xs flex items-center gap-1.5">
           <Microscope size={16} weight="duotone" className="text-primary" />
-          Examens prescrits ({lignes.length}) *
+          {t.examens.lignes.titre} ({lignes.length}) *
         </Label>
         <Button
           type="button"
@@ -36,7 +38,7 @@ export function ExamenLignesForm({
           className="h-8 text-xs rounded-xl gap-1.5 border-primary/30 text-primary hover:bg-primary/10"
         >
           <Plus size={14} weight="bold" />
-          Ajouter un examen
+          {t.examens.lignes.ajouter}
         </Button>
       </div>
 
@@ -52,7 +54,7 @@ export function ExamenLignesForm({
                   {idx + 1}
                 </span>
                 <span className="text-xs font-bold text-foreground">
-                  Examen n°{idx + 1}
+                  {t.examens.lignes.numero}{idx + 1}
                 </span>
               </div>
               {lignes.length > 1 && (
@@ -60,10 +62,10 @@ export function ExamenLignesForm({
                   type="button"
                   onClick={() => onRemoveLine(idx)}
                   className="text-xs text-red-500 hover:text-red-700 flex items-center gap-1 transition-colors px-2 py-1 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/40"
-                  title="Supprimer cette ligne"
+                  title={t.examens.lignes.supprimerLigne}
                 >
                   <Trash size={14} weight="duotone" />
-                  <span>Supprimer</span>
+                  <span>{t.examens.lignes.supprimer}</span>
                 </button>
               )}
             </div>
@@ -71,11 +73,11 @@ export function ExamenLignesForm({
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="sm:col-span-2 space-y-1">
                 <Label className="text-xs font-medium">
-                  Nom de l&apos;examen *
+                  {t.examens.lignes.nom}
                 </Label>
                 <Input
                   required
-                  placeholder="Ex : NFS + CRP, Radiographie pulmonaire..."
+                  placeholder={t.examens.lignes.placeholderNom}
                   value={ligne.nom_examen}
                   onChange={(e) =>
                     onUpdateLine(idx, "nom_examen", e.target.value)
@@ -85,7 +87,7 @@ export function ExamenLignesForm({
               </div>
 
               <div className="space-y-1">
-                <Label className="text-xs font-medium">Catégorie *</Label>
+                <Label className="text-xs font-medium">{t.examens.lignes.categorie}</Label>
                 <select
                   value={ligne.categorie}
                   onChange={(e) =>
@@ -99,7 +101,7 @@ export function ExamenLignesForm({
                 >
                   {CATEGORIES_EXAMEN.map((cat) => (
                     <option key={cat.value} value={cat.value}>
-                      {cat.icon} {cat.label}
+                      {cat.icon} {t.examens.categoriesLongues[cat.value]}
                     </option>
                   ))}
                 </select>
@@ -108,10 +110,10 @@ export function ExamenLignesForm({
 
             <div className="space-y-1">
               <Label className="text-xs font-medium">
-                Instructions / Précautions
+                {t.examens.lignes.instructions}
               </Label>
               <Input
-                placeholder="Ex : À jeun le matin, vessie pleine, face et profil..."
+                placeholder={t.examens.lignes.placeholderInstructions}
                 value={ligne.instructions || ""}
                 onChange={(e) =>
                   onUpdateLine(idx, "instructions", e.target.value)

@@ -688,6 +688,139 @@ export interface DictionnaireI18n {
       erreurAnnulation: string
     }
   }
+  examens: {
+    titre: string
+    sousTitre: string
+    sansFacturation: string
+    prescrire: string
+    ans: string
+    praticien: string
+    categories: {
+      BIOLOGIE: string
+      IMAGERIE: string
+      AUTRE: string
+    }
+    categoriesLongues: {
+      BIOLOGIE: string
+      IMAGERIE: string
+      AUTRE: string
+    }
+    statuts: {
+      ACTIVE: string
+      MODIFIEE: string
+      ANNULEE: string
+    }
+    filtres: {
+      toutes: string
+      laboratoire: string
+      radiologie: string
+      autres: string
+      reinitialiser: string
+      effacer: string
+      recherche: string
+      tous: string
+      actives: string
+      modifiees: string
+      annulees: string
+    }
+    table: {
+      titreBio: string
+      titreImg: string
+      titreAutre: string
+      titreTous: string
+      aide: string
+      chargement: string
+      aucuneBio: string
+      aucune: string
+      aucunResultatFiltres: string
+      aucunePrescription: string
+      effacerFiltres: string
+      numero: string
+      prescripteur: string
+      analysesPrescrites: string
+      examensPrescrits: string
+      autres: string
+      aucunExamen: string
+      apercu: string
+      imprimer: string
+      audit: string
+      modifier: string
+      annuler: string
+    }
+    detail: {
+      titre: string
+      consultation: string
+      patient: string
+      delivreePar: string
+      le: string
+      apercu: string
+      imprimer: string
+      renseignements: string
+      precautions: string
+      aucuneInstruction: string
+    }
+    lignes: {
+      titre: string
+      ajouter: string
+      numero: string
+      supprimerLigne: string
+      supprimer: string
+      nom: string
+      placeholderNom: string
+      categorie: string
+      instructions: string
+      placeholderInstructions: string
+    }
+    creation: {
+      titre: string
+      consultation: string
+      selectionner: string
+      consultationDefaut: string
+      consultationDu: string
+      renseignements: string
+      placeholderRenseignements: string
+      enCours: string
+      valider: string
+    }
+    modification: {
+      titre: string
+      motif: string
+      placeholderMotif: string
+      enCours: string
+      valider: string
+    }
+    annulation: {
+      titre: string
+      explication: string
+      motif: string
+      placeholderMotif: string
+      enCours: string
+      confirmer: string
+    }
+    historique: {
+      titre: string
+      aucune: string
+      motif: string
+      anciens: string
+    }
+    apercu: {
+      titre: string
+      imprimer: string
+    }
+    messages: {
+      selectionnerConsultation: string
+      auMoinsUnExamen: string
+      creee: string
+      erreurCreation: string
+      motifCorrectionObligatoire: string
+      demandeSansExamen: string
+      modifiee: string
+      erreurModification: string
+      motifAnnulationObligatoire: string
+      annulee: string
+      erreurAnnulation: string
+    }
+  }
   pages: {
     dashboardTitre: string
     consultationsTitre: string
@@ -1247,6 +1380,139 @@ export const DICTIONNAIRES: Record<Langue, DictionnaireI18n> = {
         erreurAnnulation: "Erreur lors de l'annulation de l'ordonnance.",
       },
     },
+    examens: {
+      titre: "Demandes d'examens médicaux & Laboratoire",
+      sousTitre: "Prescription et suivi des analyses biologiques et examens radiologiques.",
+      sansFacturation: "Sans facturation interne",
+      prescrire: "Prescrire un examen",
+      ans: "ans",
+      praticien: "Praticien",
+      categories: {
+        BIOLOGIE: "Biologie",
+        IMAGERIE: "Imagerie",
+        AUTRE: "Exploration",
+      },
+      categoriesLongues: {
+        BIOLOGIE: "Analyse biologique / Laboratoire",
+        IMAGERIE: "Imagerie médicale / Radiologie",
+        AUTRE: "Autre examen / Exploration",
+      },
+      statuts: {
+        ACTIVE: "Active",
+        MODIFIEE: "Modifiée",
+        ANNULEE: "Annulée",
+      },
+      filtres: {
+        toutes: "Toutes",
+        laboratoire: "Laboratoire & Biologie",
+        radiologie: "Radiologie",
+        autres: "Autres",
+        reinitialiser: "Réinitialiser tous les critères",
+        effacer: "Effacer",
+        recherche: "Rechercher par n°, patient, médecin prescripteur, analyse...",
+        tous: "Tous",
+        actives: "Actives",
+        modifiees: "Modifiées",
+        annulees: "Annulées",
+      },
+      table: {
+        titreBio: "Analyses de laboratoire prescrites",
+        titreImg: "Examens radiologiques prescrits",
+        titreAutre: "Autres explorations médicales",
+        titreTous: "Registre des demandes d'examens",
+        aide: "Cliquez sur une ligne pour afficher les détails et instructions",
+        chargement: "Chargement des demandes d'examens...",
+        aucuneBio: "Aucune analyse de laboratoire trouvée",
+        aucune: "Aucune demande d'examens trouvée",
+        aucunResultatFiltres: "Aucun résultat ne correspond à vos filtres de recherche. Essayez d'élargir vos critères.",
+        aucunePrescription: "Aucune prescription d'examen n'a encore été enregistrée.",
+        effacerFiltres: "Effacer les filtres",
+        numero: "Numéro",
+        prescripteur: "Médecin prescripteur",
+        analysesPrescrites: "Analyses prescrites",
+        examensPrescrits: "Examens prescrits",
+        autres: "autre(s)",
+        aucunExamen: "Aucun examen",
+        apercu: "Aperçu officiel de la demande",
+        imprimer: "Imprimer la demande",
+        audit: "Audit médico-légal des modifications",
+        modifier: "Modifier avec motif obligatoire",
+        annuler: "Annuler la demande",
+      },
+      detail: {
+        titre: "Détails de la demande",
+        consultation: "Consultation",
+        patient: "Patient :",
+        delivreePar: "Délivrée par",
+        le: "le",
+        apercu: "Aperçu officiel",
+        imprimer: "Imprimer A4",
+        renseignements: "Renseignements cliniques & Contexte",
+        precautions: "Précautions :",
+        aucuneInstruction: "Aucune instruction particulière",
+      },
+      lignes: {
+        titre: "Examens prescrits",
+        ajouter: "Ajouter un examen",
+        numero: "Examen n°",
+        supprimerLigne: "Supprimer cette ligne",
+        supprimer: "Supprimer",
+        nom: "Nom de l'examen *",
+        placeholderNom: "Ex : NFS + CRP, Radiographie pulmonaire...",
+        categorie: "Catégorie *",
+        instructions: "Instructions / Précautions",
+        placeholderInstructions: "Ex : À jeun le matin, vessie pleine, face et profil...",
+      },
+      creation: {
+        titre: "Nouvelle demande d'examens médicaux",
+        consultation: "Consultation *",
+        selectionner: "-- Sélectionner une consultation du patient --",
+        consultationDefaut: "Consultation",
+        consultationDu: "Consultation du",
+        renseignements: "Renseignements cliniques",
+        placeholderRenseignements: "Ex : Bilan préopératoire, suspicion de pneumopathie, fièvre inexpliquée...",
+        enCours: "Création en cours...",
+        valider: "Valider la prescription",
+      },
+      modification: {
+        titre: "Modifier la demande",
+        motif: "Motif obligatoire de la modification *",
+        placeholderMotif: "Ex : Précision du cliché radiologique, ajout d'un bilan complémentaire...",
+        enCours: "Modification...",
+        valider: "Valider les modifications",
+      },
+      annulation: {
+        titre: "Annuler la demande",
+        explication: "Une annulation est définitive. Elle préserve l'intégrité médico-légale du dossier patient et enregistre le motif de suppression.",
+        motif: "Motif obligatoire de l'annulation *",
+        placeholderMotif: "Ex : Erreur d'orientation, patient hospitalisé, examens réalisés sur place...",
+        enCours: "Annulation...",
+        confirmer: "Confirmer l'annulation",
+      },
+      historique: {
+        titre: "Historique des modifications — Demande",
+        aucune: "Aucune modification enregistrée pour cette demande.",
+        motif: "Motif consigné :",
+        anciens: "Anciens examens prescrits :",
+      },
+      apercu: {
+        titre: "Aperçu officiel — Demande",
+        imprimer: "Imprimer en format A4",
+      },
+      messages: {
+        selectionnerConsultation: "Veuillez sélectionner une consultation.",
+        auMoinsUnExamen: "Veuillez spécifier au moins un examen médical.",
+        creee: "Demande d'examens {numero} créée avec succès.",
+        erreurCreation: "Erreur lors de la création de la demande.",
+        motifCorrectionObligatoire: "Le motif de correction est obligatoire.",
+        demandeSansExamen: "La demande doit comporter au moins un examen.",
+        modifiee: "Demande {numero} modifiée avec succès.",
+        erreurModification: "Erreur lors de la mise à jour.",
+        motifAnnulationObligatoire: "Le motif d'annulation est obligatoire.",
+        annulee: "Demande d'examens {numero} annulée avec succès.",
+        erreurAnnulation: "Erreur lors de l'annulation.",
+      },
+    },
     pages: {
       dashboardTitre: "Tableau de bord",
       consultationsTitre: "Consultations",
@@ -1804,6 +2070,139 @@ export const DICTIONNAIRES: Record<Langue, DictionnaireI18n> = {
         erreurAnnulation: "Nisy olana tamin'ny fanafoanana ny taratasim-panafody.",
       },
     },
+    examens: {
+      titre: "Fangatahana fitiliana ara-pitsaboana sy laboratoara",
+      sousTitre: "Fanoratana sy fanarahana ny fitiliana biolojika sy radiolojika.",
+      sansFacturation: "Tsy misy faktiora anatiny",
+      prescrire: "Hanoratra fitiliana",
+      ans: "taona",
+      praticien: "Mpitsabo",
+      categories: {
+        BIOLOGIE: "Biolojia",
+        IMAGERIE: "Sary ara-pitsaboana",
+        AUTRE: "Fitiliana hafa",
+      },
+      categoriesLongues: {
+        BIOLOGIE: "Fitiliana biolojika / Laboratoara",
+        IMAGERIE: "Sary ara-pitsaboana / Radiolojia",
+        AUTRE: "Fitiliana hafa",
+      },
+      statuts: {
+        ACTIVE: "Manan-kery",
+        MODIFIEE: "Novaina",
+        ANNULEE: "Nofoanana",
+      },
+      filtres: {
+        toutes: "Rehetra",
+        laboratoire: "Laboratoara sy biolojia",
+        radiologie: "Radiolojia",
+        autres: "Hafa",
+        reinitialiser: "Averina daholo ny fepetra",
+        effacer: "Fafana",
+        recherche: "Hikaroka amin'ny laharana, marary, dokotera, fitiliana...",
+        tous: "Rehetra",
+        actives: "Manan-kery",
+        modifiees: "Novaina",
+        annulees: "Nofoanana",
+      },
+      table: {
+        titreBio: "Fitiliana laboratoara voasoratra",
+        titreImg: "Fitiliana radiolojika voasoratra",
+        titreAutre: "Fitiliana ara-pitsaboana hafa",
+        titreTous: "Firaketana ny fangatahana fitiliana",
+        aide: "Tsindrio ny andalana iray hijerena ny antsipiriany sy ny toromarika",
+        chargement: "Mampiditra ny fangatahana fitiliana...",
+        aucuneBio: "Tsy nahitana fitiliana laboratoara",
+        aucune: "Tsy nahitana fangatahana fitiliana",
+        aucunResultatFiltres: "Tsy misy vokatra mifanaraka amin'ny sivana. Andramo halalahina ny fepetra.",
+        aucunePrescription: "Mbola tsy nisy fitiliana voasoratra.",
+        effacerFiltres: "Fafana ny sivana",
+        numero: "Laharana",
+        prescripteur: "Dokotera nanoratra",
+        analysesPrescrites: "Fitiliana voasoratra",
+        examensPrescrits: "Fitiliana voasoratra",
+        autres: "hafa",
+        aucunExamen: "Tsy misy fitiliana",
+        apercu: "Topimaso ofisialin'ny fangatahana",
+        imprimer: "Atontà ny fangatahana",
+        audit: "Tantaran'ny fanovana ara-dalàna",
+        modifier: "Ovay miaraka amin'ny antony tsy maintsy omena",
+        annuler: "Foano ny fangatahana",
+      },
+      detail: {
+        titre: "Antsipirian'ny fangatahana",
+        consultation: "Fizahana",
+        patient: "Marary :",
+        delivreePar: "Navoakan'i",
+        le: "ny",
+        apercu: "Topimaso ofisialy",
+        imprimer: "Atontà A4",
+        renseignements: "Mombamomba ara-pitsaboana sy ny toe-javatra",
+        precautions: "Fitandremana :",
+        aucuneInstruction: "Tsy misy toromarika manokana",
+      },
+      lignes: {
+        titre: "Fitiliana voasoratra",
+        ajouter: "Hampiditra fitiliana",
+        numero: "Fitiliana faha-",
+        supprimerLigne: "Fafao ity andalana ity",
+        supprimer: "Fafana",
+        nom: "Anaran'ny fitiliana *",
+        placeholderNom: "Ohatra : NFS + CRP, Sarin'ny havokavoka...",
+        categorie: "Sokajy *",
+        instructions: "Toromarika / Fitandremana",
+        placeholderInstructions: "Ohatra : Tsy mbola misakafo maraina, feno ny tatavia, avy eo anoloana sy amin'ny ilany...",
+      },
+      creation: {
+        titre: "Fangatahana fitiliana vaovao",
+        consultation: "Fizahana *",
+        selectionner: "-- Mifidiana fizahana nataon'ny marary --",
+        consultationDefaut: "Fizahana",
+        consultationDu: "Fizahana ny",
+        renseignements: "Mombamomba ara-pitsaboana",
+        placeholderRenseignements: "Ohatra : Fitiliana alohan'ny fandidiana, ahiana ho aretin'ny havokavoka, tazo tsy fantatra antony...",
+        enCours: "Eo am-pamoronana...",
+        valider: "Ekeo ny fanoratana",
+      },
+      modification: {
+        titre: "Ovay ny fangatahana",
+        motif: "Antony tsy maintsy omena amin'ny fanovana *",
+        placeholderMotif: "Ohatra : Fanazavana ny sary radiolojika, fanampiana fitiliana fanampiny...",
+        enCours: "Eo am-panovana...",
+        valider: "Ekeo ny fanovana",
+      },
+      annulation: {
+        titre: "Foano ny fangatahana",
+        explication: "Tsy azo averina ny fanafoanana. Miaro ny maha-feno ara-dalàna ny antontan-taratasin'ny marary izy ary mitahiry ny antony.",
+        motif: "Antony tsy maintsy omena amin'ny fanafoanana *",
+        placeholderMotif: "Ohatra : Diso toerana, marary naiditra hopitaly, efa natao teo an-toerana ny fitiliana...",
+        enCours: "Eo am-panafoanana...",
+        confirmer: "Hamafiso ny fanafoanana",
+      },
+      historique: {
+        titre: "Tantaran'ny fanovana — Fangatahana",
+        aucune: "Tsy misy fanovana voasoratra ho an'ity fangatahana ity.",
+        motif: "Antony voasoratra :",
+        anciens: "Fitiliana voasoratra teo aloha :",
+      },
+      apercu: {
+        titre: "Topimaso ofisialy — Fangatahana",
+        imprimer: "Atontà amin'ny endrika A4",
+      },
+      messages: {
+        selectionnerConsultation: "Mifidiana fizahana azafady.",
+        auMoinsUnExamen: "Ampidiro fitiliana iray farafahakeliny azafady.",
+        creee: "Voaforona soa aman-tsara ny fangatahana fitiliana {numero}.",
+        erreurCreation: "Nisy olana tamin'ny famoronana ny fangatahana.",
+        motifCorrectionObligatoire: "Tsy maintsy omena ny antony fanitsiana.",
+        demandeSansExamen: "Tokony hisy fitiliana iray farafahakeliny ny fangatahana.",
+        modifiee: "Voaova soa aman-tsara ny fangatahana {numero}.",
+        erreurModification: "Nisy olana tamin'ny fanavaozana.",
+        motifAnnulationObligatoire: "Tsy maintsy omena ny antony fanafoanana.",
+        annulee: "Nofoanana soa aman-tsara ny fangatahana fitiliana {numero}.",
+        erreurAnnulation: "Nisy olana tamin'ny fanafoanana.",
+      },
+    },
     pages: {
       dashboardTitre: "Tabilao fanaraha-maso",
       consultationsTitre: "Fizahana",
@@ -2359,6 +2758,139 @@ export const DICTIONNAIRES: Record<Langue, DictionnaireI18n> = {
         erreurModification: "Error while editing the prescription.",
         annulee: "Prescription formally cancelled.",
         erreurAnnulation: "Error while cancelling the prescription.",
+      },
+    },
+    examens: {
+      titre: "Medical exam & laboratory requests",
+      sousTitre: "Prescription and follow-up of lab tests and imaging exams.",
+      sansFacturation: "No internal billing",
+      prescrire: "Prescribe an exam",
+      ans: "years",
+      praticien: "Practitioner",
+      categories: {
+        BIOLOGIE: "Biology",
+        IMAGERIE: "Imaging",
+        AUTRE: "Exploration",
+      },
+      categoriesLongues: {
+        BIOLOGIE: "Lab test / Laboratory",
+        IMAGERIE: "Medical imaging / Radiology",
+        AUTRE: "Other exam / Exploration",
+      },
+      statuts: {
+        ACTIVE: "Active",
+        MODIFIEE: "Modified",
+        ANNULEE: "Cancelled",
+      },
+      filtres: {
+        toutes: "All",
+        laboratoire: "Laboratory & Biology",
+        radiologie: "Radiology",
+        autres: "Others",
+        reinitialiser: "Reset all criteria",
+        effacer: "Clear",
+        recherche: "Search by no., patient, prescribing doctor, test...",
+        tous: "All",
+        actives: "Active",
+        modifiees: "Modified",
+        annulees: "Cancelled",
+      },
+      table: {
+        titreBio: "Prescribed lab tests",
+        titreImg: "Prescribed imaging exams",
+        titreAutre: "Other medical explorations",
+        titreTous: "Exam request register",
+        aide: "Click a row to show details and instructions",
+        chargement: "Loading exam requests...",
+        aucuneBio: "No lab test found",
+        aucune: "No exam request found",
+        aucunResultatFiltres: "No result matches your filters. Try broadening your criteria.",
+        aucunePrescription: "No exam prescription has been recorded yet.",
+        effacerFiltres: "Clear filters",
+        numero: "Number",
+        prescripteur: "Prescribing doctor",
+        analysesPrescrites: "Prescribed tests",
+        examensPrescrits: "Prescribed exams",
+        autres: "more",
+        aucunExamen: "No exam",
+        apercu: "Official preview of the request",
+        imprimer: "Print the request",
+        audit: "Medico-legal audit of changes",
+        modifier: "Edit with mandatory reason",
+        annuler: "Cancel the request",
+      },
+      detail: {
+        titre: "Request details",
+        consultation: "Consultation",
+        patient: "Patient:",
+        delivreePar: "Issued by",
+        le: "on",
+        apercu: "Official preview",
+        imprimer: "Print A4",
+        renseignements: "Clinical information & context",
+        precautions: "Precautions:",
+        aucuneInstruction: "No special instructions",
+      },
+      lignes: {
+        titre: "Prescribed exams",
+        ajouter: "Add an exam",
+        numero: "Exam #",
+        supprimerLigne: "Remove this line",
+        supprimer: "Remove",
+        nom: "Exam name *",
+        placeholderNom: "E.g. CBC + CRP, Chest X-ray...",
+        categorie: "Category *",
+        instructions: "Instructions / Precautions",
+        placeholderInstructions: "E.g. Fasting in the morning, full bladder, front and side...",
+      },
+      creation: {
+        titre: "New medical exam request",
+        consultation: "Consultation *",
+        selectionner: "-- Select a patient consultation --",
+        consultationDefaut: "Consultation",
+        consultationDu: "Consultation of",
+        renseignements: "Clinical information",
+        placeholderRenseignements: "E.g. Pre-op check-up, suspected pneumonia, unexplained fever...",
+        enCours: "Creating...",
+        valider: "Confirm prescription",
+      },
+      modification: {
+        titre: "Edit request",
+        motif: "Mandatory reason for the change *",
+        placeholderMotif: "E.g. Clarification of the X-ray view, additional check-up...",
+        enCours: "Saving...",
+        valider: "Save changes",
+      },
+      annulation: {
+        titre: "Cancel request",
+        explication: "Cancellation is final. It preserves the medico-legal integrity of the patient record and records the reason.",
+        motif: "Mandatory reason for cancellation *",
+        placeholderMotif: "E.g. Wrong referral, patient hospitalised, exams done on site...",
+        enCours: "Cancelling...",
+        confirmer: "Confirm cancellation",
+      },
+      historique: {
+        titre: "Change history — Request",
+        aucune: "No change recorded for this request.",
+        motif: "Recorded reason:",
+        anciens: "Previously prescribed exams:",
+      },
+      apercu: {
+        titre: "Official preview — Request",
+        imprimer: "Print in A4 format",
+      },
+      messages: {
+        selectionnerConsultation: "Please select a consultation.",
+        auMoinsUnExamen: "Please specify at least one medical exam.",
+        creee: "Exam request {numero} created successfully.",
+        erreurCreation: "Error while creating the request.",
+        motifCorrectionObligatoire: "The correction reason is required.",
+        demandeSansExamen: "The request must include at least one exam.",
+        modifiee: "Request {numero} updated successfully.",
+        erreurModification: "Error while updating.",
+        motifAnnulationObligatoire: "The cancellation reason is required.",
+        annulee: "Exam request {numero} cancelled successfully.",
+        erreurAnnulation: "Error while cancelling.",
       },
     },
     pages: {

@@ -4,6 +4,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { PencilSimple, WarningCircle, X } from "@phosphor-icons/react"
 import { DemandeExamen, LigneDemandeExamen } from "./types"
 import { ExamenLignesForm } from "./ExamenLignesForm"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 export interface EditModalState {
   isOpen: boolean
@@ -26,6 +27,7 @@ export function ExamenEditModal({
   onSubmit,
   isPending,
 }: ExamenEditModalProps) {
+  const { t } = useI18n()
   if (!editModal.isOpen || !editModal.demande) return null
 
   const handleAddLine = () =>
@@ -73,7 +75,7 @@ export function ExamenEditModal({
             </div>
             <div>
               <h3 className="text-base font-bold text-foreground">
-                Modifier la demande {editModal.demande.numero}
+                {t.examens.modification.titre} {editModal.demande.numero}
               </h3>
             </div>
           </div>
@@ -97,13 +99,13 @@ export function ExamenEditModal({
                 weight="duotone"
                 className="text-amber-600"
               />
-              Motif obligatoire de la modification *
+              {t.examens.modification.motif}
             </Label>
             <Textarea
               id="edit-motif"
               required
               rows={2}
-              placeholder="Ex : Précision du cliché radiologique, ajout d'un bilan complémentaire..."
+              placeholder={t.examens.modification.placeholderMotif}
               value={editModal.motif_correction}
               onChange={(e) =>
                 setEditModal((prev) => ({
@@ -120,7 +122,7 @@ export function ExamenEditModal({
               htmlFor="edit-renseignements"
               className="font-semibold text-xs text-foreground"
             >
-              Renseignements cliniques
+              {t.examens.creation.renseignements}
             </Label>
             <Textarea
               id="edit-renseignements"
@@ -150,7 +152,7 @@ export function ExamenEditModal({
               onClick={handleClose}
               className="rounded-xl"
             >
-              Annuler
+              {t.commun.annuler}
             </Button>
             <Button
               type="submit"
@@ -159,8 +161,8 @@ export function ExamenEditModal({
             >
               <PencilSimple size={16} weight="duotone" />
               {isPending
-                ? "Modification..."
-                : "Valider les modifications"}
+                ? t.examens.modification.enCours
+                : t.examens.modification.valider}
             </Button>
           </div>
         </form>

@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button"
 import { ClockCounterClockwise, User, X } from "@phosphor-icons/react"
 import { DemandeExamen } from "./types"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 interface ExamenHistoryModalProps {
   isOpen: boolean
@@ -13,6 +14,8 @@ export function ExamenHistoryModal({
   demande,
   onClose,
 }: ExamenHistoryModalProps) {
+  const { t, langue } = useI18n()
+  const locale = langue === "mg" ? "mg-MG" : langue === "en" ? "en-US" : "fr-FR"
   if (!isOpen || !demande) return null
 
   return (
@@ -25,7 +28,7 @@ export function ExamenHistoryModal({
               weight="duotone"
               className="text-amber-600"
             />
-            Audit Trail — Demande {demande.numero}
+            {t.examens.historique.titre} {demande.numero}
           </h3>
           <button
             type="button"
@@ -39,7 +42,7 @@ export function ExamenHistoryModal({
         <div className="space-y-4">
           {!demande.historique || demande.historique.length === 0 ? (
             <p className="text-xs text-muted-foreground italic py-4 text-center">
-              Aucune modification enregistrée pour cette demande.
+              {t.examens.historique.aucune}
             </p>
           ) : (
             demande.historique.map((h, i) => (
@@ -50,26 +53,26 @@ export function ExamenHistoryModal({
                 <div className="flex items-center justify-between text-muted-foreground border-b border-border/50 pb-2">
                   <span className="font-semibold text-foreground flex items-center gap-1.5">
                     <User size={15} weight="duotone" />
-                    {h.auteur_nom || "Praticien"}
+                    {h.auteur_nom || t.examens.praticien}
                   </span>
                   <span className="text-[11px] font-mono">
-                    {new Date(h.date_modification).toLocaleString("fr-FR")}
+                    {new Date(h.date_modification).toLocaleString(locale)}
                   </span>
                 </div>
 
                 <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-900 dark:text-amber-200">
-                  <strong>Motif consigné :</strong> {h.motif_correction}
+                  <strong>{t.examens.historique.motif}</strong> {h.motif_correction}
                 </div>
 
                 {h.anciennes_lignes && h.anciennes_lignes.length > 0 && (
                   <div className="text-[11px] text-muted-foreground">
                     <span className="font-semibold text-foreground">
-                      Anciens examens prescrits :
+                      {t.examens.historique.anciens}
                     </span>
                     <ul className="list-disc pl-4 mt-1 space-y-0.5">
                       {h.anciennes_lignes.map((al, idx) => (
                         <li key={idx}>
-                          {al.nom_examen} ({al.categorie})
+                          {al.nom_examen} ({t.examens.categories[al.categorie] ?? al.categorie})
                         </li>
                       ))}
                     </ul>
@@ -87,7 +90,7 @@ export function ExamenHistoryModal({
             onClick={onClose}
             className="rounded-xl"
           >
-            Fermer
+            {t.commun.fermer}
           </Button>
         </div>
       </div>

@@ -51,9 +51,9 @@ export interface Consultation {
 }
 
 export const CATEGORIES_EXAMEN = [
-  { value: "BIOLOGIE", label: "Analyse biologique / Laboratoire", icon: "🔬" },
-  { value: "IMAGERIE", label: "Imagerie médicale / Radiologie", icon: "🩻" },
-  { value: "AUTRE", label: "Autre examen / Exploration", icon: "📋" },
+  { value: "BIOLOGIE", icon: "🔬" },
+  { value: "IMAGERIE", icon: "🩻" },
+  { value: "AUTRE", icon: "📋" },
 ] as const
 
 export const DEFAULT_LIGNE_EXAMEN: LigneDemandeExamen = {
@@ -62,7 +62,7 @@ export const DEFAULT_LIGNE_EXAMEN: LigneDemandeExamen = {
   instructions: "",
 }
 
-export function getAge(dateNaissanceStr?: string): string {
+export function getAge(dateNaissanceStr?: string, ans = "ans"): string {
   if (!dateNaissanceStr) return ""
   const birthDate = new Date(dateNaissanceStr)
   if (isNaN(birthDate.getTime())) return ""
@@ -72,7 +72,7 @@ export function getAge(dateNaissanceStr?: string): string {
   if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
     age--
   }
-  return `${age} ans`
+  return `${age} ${ans}`
 }
 
 export interface ExamenStats {
