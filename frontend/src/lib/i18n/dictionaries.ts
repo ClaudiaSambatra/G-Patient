@@ -347,6 +347,51 @@ export interface DictionnaireI18n {
     creation: string
     creerFacture: string
   }
+  audit: {
+    accesRestreint: string
+    reserveAdmin: string
+    retourPatients: string
+    rubrique: string
+    entrees: string
+    description: string
+    actualiser: string
+    recherchePlaceholder: string
+    du: string
+    au: string
+    echecsSeulement: string
+    filtres: {
+      tous: string
+      CONNEXION: string
+      ECHEC_CONNEXION: string
+      MOT_DE_PASSE: string
+      CONSULTATION: string
+      CREATION: string
+      MODIFICATION: string
+      SUPPRESSION: string
+    }
+    actions: {
+      CONNEXION: string
+      ECHEC_CONNEXION: string
+      MOT_DE_PASSE: string
+      CONSULTATION: string
+      CREATION: string
+      MODIFICATION: string
+      SUPPRESSION: string
+    }
+    colUtilisateur: string
+    colAction: string
+    colRessource: string
+    colResultat: string
+    colIp: string
+    chargement: string
+    erreur: string
+    aucune: string
+    modifierCriteres: string
+    anonyme: string
+    reussie: string
+    refusee: string
+    page: string
+  }
   pages: {
     dashboardTitre: string
     consultationsTitre: string
@@ -565,6 +610,51 @@ export const DICTIONNAIRES: Record<Langue, DictionnaireI18n> = {
       consultationMedicale: "Consultation médicale", designationConsultationDefaut: "Frais de consultation", designationMotif: "Désignation / motif", placeholderDesignation: "Ex : Frais de consultation, acte médical...",
       montantTotal: "Montant total (Ar)", tarifStandard: "Tarif standard : 20 000 Ar", annulerAction: "Annuler", creation: "Création...", creerFacture: "Créer la facture",
     },
+    audit: {
+      accesRestreint: "Accès restreint",
+      reserveAdmin: "Le journal d'audit est strictement réservé aux Administrateurs du système.",
+      retourPatients: "Retourner aux patients",
+      rubrique: "Administration & Sécurité",
+      entrees: "entrées",
+      description: "Qui a consulté, créé, modifié ou supprimé quoi, quand et depuis quelle adresse. Les entrées ne sont pas modifiables.",
+      actualiser: "Actualiser",
+      recherchePlaceholder: "Utilisateur, adresse de l'API, IP...",
+      du: "Du",
+      au: "au",
+      echecsSeulement: "Refus et erreurs seulement",
+      filtres: {
+        tous: "Toutes les actions",
+        CONNEXION: "Connexions",
+        ECHEC_CONNEXION: "Échecs de connexion",
+        MOT_DE_PASSE: "Mot de passe oublié",
+        CONSULTATION: "Consultations de dossiers",
+        CREATION: "Créations",
+        MODIFICATION: "Modifications",
+        SUPPRESSION: "Suppressions",
+      },
+      actions: {
+        CONNEXION: "Connexion",
+        ECHEC_CONNEXION: "Échec de connexion",
+        MOT_DE_PASSE: "Mot de passe oublié",
+        CONSULTATION: "Consultation",
+        CREATION: "Création",
+        MODIFICATION: "Modification",
+        SUPPRESSION: "Suppression",
+      },
+      colUtilisateur: "Utilisateur",
+      colAction: "Action",
+      colRessource: "Ressource",
+      colResultat: "Résultat",
+      colIp: "Adresse IP",
+      chargement: "Chargement du journal…",
+      erreur: "Impossible de charger le journal (vérifiez les dates saisies).",
+      aucune: "Aucune entrée",
+      modifierCriteres: "Modifiez vos critères de recherche.",
+      anonyme: "anonyme",
+      reussie: "Réussie",
+      refusee: "Refusée",
+      page: "Page",
+    },
     pages: {
       dashboardTitre: "Tableau de bord",
       consultationsTitre: "Consultations",
@@ -781,6 +871,51 @@ export const DICTIONNAIRES: Record<Langue, DictionnaireI18n> = {
       consultationMedicale: "Fizahana ara-pitsaboana", designationConsultationDefaut: "Saram-pizahana", designationMotif: "Fanazavana / antony", placeholderDesignation: "Ohatra: Saram-pizahana, asa ara-pitsaboana...",
       montantTotal: "Vola rehetra (Ar)", tarifStandard: "Saram-pizahana mahazatra: 20 000 Ar", annulerAction: "Hanafoana", creation: "Eo am-pamoronana...", creerFacture: "Hamorona faktiora",
     },
+    audit: {
+      accesRestreint: "Fidirana voafetra",
+      reserveAdmin: "Ny mpitantana ny rafitra ihany no afaka mijery ny firaketana.",
+      retourPatients: "Hiverina any amin'ny marary",
+      rubrique: "Fitantanana sy fiarovana",
+      entrees: "firaketana",
+      description: "Iza no nijery, namorona, nanova na namafa inona, oviana ary avy amin'ny adiresy inona. Tsy azo ovaina ireo firaketana.",
+      actualiser: "Havaozina",
+      recherchePlaceholder: "Mpampiasa, adiresin'ny API, IP...",
+      du: "Nanomboka ny",
+      au: "ka hatramin'ny",
+      echecsSeulement: "Ireo nolavina sy diso ihany",
+      filtres: {
+        tous: "Hetsika rehetra",
+        CONNEXION: "Fidirana",
+        ECHEC_CONNEXION: "Fidirana tsy nahomby",
+        MOT_DE_PASSE: "Tenimiafina hadino",
+        CONSULTATION: "Fijerena antontan-taratasy",
+        CREATION: "Famoronana",
+        MODIFICATION: "Fanovana",
+        SUPPRESSION: "Famafana",
+      },
+      actions: {
+        CONNEXION: "Fidirana",
+        ECHEC_CONNEXION: "Fidirana tsy nahomby",
+        MOT_DE_PASSE: "Tenimiafina hadino",
+        CONSULTATION: "Fijerena",
+        CREATION: "Famoronana",
+        MODIFICATION: "Fanovana",
+        SUPPRESSION: "Famafana",
+      },
+      colUtilisateur: "Mpampiasa",
+      colAction: "Hetsika",
+      colRessource: "Loharano",
+      colResultat: "Vokatra",
+      colIp: "Adiresy IP",
+      chargement: "Mampiditra ny firaketana…",
+      erreur: "Tsy voasokatra ny firaketana (hamarino ireo daty nampidirina).",
+      aucune: "Tsy misy firaketana",
+      modifierCriteres: "Ovay ny fepetra fikarohana.",
+      anonyme: "tsy fantatra",
+      reussie: "Nahomby",
+      refusee: "Nolavina",
+      page: "Pejy",
+    },
     pages: {
       dashboardTitre: "Tabilao fanaraha-maso",
       consultationsTitre: "Fizahana",
@@ -996,6 +1131,51 @@ export const DICTIONNAIRES: Record<Langue, DictionnaireI18n> = {
       rdvConfirmePaiement: "The selected appointment will be confirmed automatically when this invoice is paid.", typePrestation: "Service type",
       consultationMedicale: "Medical consultation", designationConsultationDefaut: "Consultation fee", designationMotif: "Description / reason", placeholderDesignation: "E.g. Consultation fee, medical procedure...",
       montantTotal: "Total amount (Ar)", tarifStandard: "Standard fee: 20,000 Ar", annulerAction: "Cancel", creation: "Creating...", creerFacture: "Create invoice",
+    },
+    audit: {
+      accesRestreint: "Restricted access",
+      reserveAdmin: "The audit log is strictly reserved for system administrators.",
+      retourPatients: "Back to patients",
+      rubrique: "Administration & Security",
+      entrees: "entries",
+      description: "Who viewed, created, changed or deleted what, when and from which address. Entries cannot be modified.",
+      actualiser: "Refresh",
+      recherchePlaceholder: "User, API path, IP...",
+      du: "From",
+      au: "to",
+      echecsSeulement: "Refusals and errors only",
+      filtres: {
+        tous: "All actions",
+        CONNEXION: "Logins",
+        ECHEC_CONNEXION: "Failed logins",
+        MOT_DE_PASSE: "Forgotten password",
+        CONSULTATION: "Record views",
+        CREATION: "Creations",
+        MODIFICATION: "Changes",
+        SUPPRESSION: "Deletions",
+      },
+      actions: {
+        CONNEXION: "Login",
+        ECHEC_CONNEXION: "Failed login",
+        MOT_DE_PASSE: "Forgotten password",
+        CONSULTATION: "View",
+        CREATION: "Creation",
+        MODIFICATION: "Change",
+        SUPPRESSION: "Deletion",
+      },
+      colUtilisateur: "User",
+      colAction: "Action",
+      colRessource: "Resource",
+      colResultat: "Result",
+      colIp: "IP address",
+      chargement: "Loading the log…",
+      erreur: "Unable to load the log (check the dates entered).",
+      aucune: "No entries",
+      modifierCriteres: "Change your search criteria.",
+      anonyme: "anonymous",
+      reussie: "Succeeded",
+      refusee: "Refused",
+      page: "Page",
     },
     pages: {
       dashboardTitre: "Dashboard",
