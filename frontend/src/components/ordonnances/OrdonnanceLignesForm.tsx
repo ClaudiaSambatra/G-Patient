@@ -7,6 +7,7 @@ import { Plus, Trash2 } from "lucide-react"
 import { LigneOrdonnance, FORMES_PHARMACEUTIQUES, VOIES_ADMINISTRATION } from "./types"
 import { StockMedicament, formatAriary } from "@/components/stocks/types"
 import { MedicamentCombobox } from "./MedicamentCombobox"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 interface OrdonnanceLignesFormProps {
   lignes: LigneOrdonnance[]
@@ -21,8 +22,10 @@ export function OrdonnanceLignesForm({
   onAddLine,
   onUpdateLine,
   onRemoveLine,
-  title = "Médicaments prescrits",
+  title,
 }: OrdonnanceLignesFormProps) {
+  const { t, langue } = useI18n()
+  const locale = langue === "mg" ? "mg-MG" : langue === "en" ? "en-US" : "fr-FR"
   // Catalogue de la pharmacie du cabinet (médicaments actifs)
   const { data: catalogue = [] } = useQuery({
     queryKey: ["stocks", "catalogue-actif"],
@@ -44,7 +47,7 @@ export function OrdonnanceLignesForm({
     <div className="space-y-3">
       <div className="flex items-center justify-between">
         <Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          {title} ({lignes.length})
+          {title ?? t.ordonnances.lignes.titreDefaut} ({lignes.length})
         </Label>
         <Button
           type="button"
@@ -53,7 +56,7 @@ export function OrdonnanceLignesForm({
           onClick={onAddLine}
           className="h-8 gap-1.5 text-xs text-primary border-primary/30 hover:bg-primary/10 rounded-lg"
         >
-          <Plus className="size-3.5" /> Ajouter un médicament
+          <Plus className="size-3.5" /> {t.ordonnances.lignes.ajouter}
         </Button>
       </div>
 
@@ -65,7 +68,7 @@ export function OrdonnanceLignesForm({
           >
             <div className="flex items-center justify-between border-b border-border/40 pb-2">
               <span className="text-xs font-bold text-foreground">
-                Médicament n°{idx + 1}
+                {t.ordonnances.lignes.numero}{idx + 1}
               </span>
               {lignes.length > 1 && (
                 <button
@@ -73,7 +76,7 @@ export function OrdonnanceLignesForm({
                   onClick={() => onRemoveLine(idx)}
                   className="text-xs text-destructive hover:text-destructive/80 flex items-center gap-1"
                 >
-                  <Trash2 className="size-3.5" /> Supprimer
+                  <Trash2 className="size-3.5" /> {t.ordonnances.lignes.supprimer}
                 </button>
               )}
             </div>
@@ -87,7 +90,7 @@ export function OrdonnanceLignesForm({
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div className="sm:col-span-2 space-y-1">
                       <Label htmlFor={`ligne-${idx}-medicament`} className="text-xs">
-                        Médicament *
+                        {t.ordonnances.lignes.medicament}
                       </Label>
                       <MedicamentCombobox
                         id={`ligne-${idx}-medicament`}
@@ -102,10 +105,10 @@ export function OrdonnanceLignesForm({
                       />
                     </div>
                     <div className="space-y-1">
-                      <Label className="text-xs">Dosage / Concentration</Label>
+                      <Label className="text-xs">{t.ordonnances.lignes.dosage}</Label>
                       <Input
                         readOnly={Boolean(stockId)}
-                        placeholder="Ex : 500 mg, 1 g"
+                        placeholder={t.ordonnances.lignes.placeholderDosage}
                         value={ligne.dosage || ""}
                         onChange={(e) => onUpdateLine(idx, "dosage", e.target.value)}
                         className="rounded-xl h-9 read-only:bg-muted/60 read-only:text-muted-foreground"
@@ -116,7 +119,7 @@ export function OrdonnanceLignesForm({
                   {med && (
                     <div className="flex flex-wrap items-end gap-3 rounded-md border border-primary/20 bg-primary/5 px-3 py-2.5">
                       <div className="space-y-1">
-                        <Label className="text-xs">Quantité à délivrer ({med.unite})</Label>
+                        <Label className="text-xs">{t.ordonnances.lignes.quantite} ({med.unite})</Label>
                         <Input
                           type="number"
                           min="1"
@@ -127,10 +130,10 @@ export function OrdonnanceLignesForm({
                         />
                       </div>
                       <p className="pb-2 text-xs text-muted-foreground">
-                        Délivré par le cabinet · {med.quantite} en stock ·{" "}
-                        {formatAriary(Number(med.prix_unitaire) * quantite)}
+                        {t.ordonnances.lignes.delivreCabinet} · {med.quantite} {t.ordonnances.lignes.enStock} ·{" "}
+                        {formatAriary(Number(med.prix_unitaire) * quantite, locale)}
                         {quantite > med.quantite && (
-                          <span className="ml-1 font-medium text-amber-700">· stock insuffisant</span>
+                          <span className="ml-1 font-medium text-amber-700">· {t.ordonnances.lignes.stockInsuffisant}</span>
                         )}
                       </p>
                     </div>
@@ -141,7 +144,7 @@ export function OrdonnanceLignesForm({
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="space-y-1">
-                <Label className="text-xs">Forme</Label>
+                <Label className="text-xs">{t.ordonnances.lignes.forme}</Label>
                 <select
                   disabled={Boolean(ligne.medicament_stock)}
                   value={ligne.forme || "Comprimé"}
@@ -156,24 +159,24 @@ export function OrdonnanceLignesForm({
                 </select>
               </div>
               <div className="space-y-1">
-                <Label className="text-xs">Dose par prise</Label>
+                <Label className="text-xs">{t.ordonnances.lignes.doseParPrise}</Label>
                 <Input
-                  placeholder="Ex : 1 cp, 1 cuillère"
+                  placeholder={t.ordonnances.lignes.placeholderDose}
                   value={ligne.dose_par_prise || ""}
                   onChange={(e) => onUpdateLine(idx, "dose_par_prise", e.target.value)}
                   className="rounded-xl h-9"
                 />
               </div>
               <div className="space-y-1">
-                <Label className="text-xs">Voie d&apos;administration</Label>
+                <Label className="text-xs">{t.ordonnances.lignes.voie}</Label>
                 <select
                   value={ligne.voie_administration || "ORALE"}
                   onChange={(e) => onUpdateLine(idx, "voie_administration", e.target.value)}
                   className="flex h-9 w-full rounded-xl border border-input bg-background px-3 py-1.5 text-xs shadow-xs focus:outline-none focus:ring-1 focus:ring-ring"
                 >
                   {VOIES_ADMINISTRATION.map((v) => (
-                    <option key={v.value} value={v.value}>
-                      {v.label}
+                    <option key={v} value={v}>
+                      {t.ordonnances.lignes.voies[v]}
                     </option>
                   ))}
                 </select>
@@ -182,20 +185,20 @@ export function OrdonnanceLignesForm({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1">
-                <Label className="text-xs">Fréquence / Prises *</Label>
+                <Label className="text-xs">{t.ordonnances.lignes.frequence}</Label>
                 <Input
                   required
-                  placeholder="Ex : 3 fois par jour, Matin et soir"
+                  placeholder={t.ordonnances.lignes.placeholderFrequence}
                   value={ligne.frequence || ""}
                   onChange={(e) => onUpdateLine(idx, "frequence", e.target.value)}
                   className="rounded-xl h-9"
                 />
               </div>
               <div className="space-y-1">
-                <Label className="text-xs">Durée *</Label>
+                <Label className="text-xs">{t.ordonnances.lignes.duree}</Label>
                 <Input
                   required
-                  placeholder="Ex : 7 jours, 1 mois"
+                  placeholder={t.ordonnances.lignes.placeholderDuree}
                   value={ligne.duree || ""}
                   onChange={(e) => onUpdateLine(idx, "duree", e.target.value)}
                   className="rounded-xl h-9"
@@ -204,9 +207,9 @@ export function OrdonnanceLignesForm({
             </div>
 
             <div className="space-y-1">
-              <Label className="text-xs">Instructions particulières</Label>
+              <Label className="text-xs">{t.ordonnances.lignes.instructions}</Label>
               <Input
-                placeholder="Ex : Prendre au milieu des repas, bien agiter avant emploi"
+                placeholder={t.ordonnances.lignes.placeholderInstructions}
                 value={ligne.instructions || ""}
                 onChange={(e) => onUpdateLine(idx, "instructions", e.target.value)}
                 className="rounded-xl h-9"
@@ -222,7 +225,7 @@ export function OrdonnanceLignesForm({
         onClick={onAddLine}
         className="w-full gap-1.5 border-dashed text-xs text-primary hover:bg-primary/10 rounded-lg"
       >
-        <Plus className="size-3.5" /> Ajouter un autre médicament
+        <Plus className="size-3.5" /> {t.ordonnances.lignes.ajouterAutre}
       </Button>
     </div>
   )

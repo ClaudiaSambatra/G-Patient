@@ -571,6 +571,123 @@ export interface DictionnaireI18n {
       erreurSuppression: string
     }
   }
+  ordonnances: {
+    titre: string
+    sousTitre: string
+    creer: string
+    ans: string
+    recherche: string
+    statutLabel: string
+    statuts: {
+      ALL: string
+      ACTIVE: string
+      MODIFIEE: string
+      ANNULEE: string
+    }
+    table: {
+      registre: string
+      nombre: string
+      chargement: string
+      aucune: string
+      aucuneAide: string
+      numero: string
+      prescripteur: string
+      prescription: string
+      autres: string
+      masquerDetails: string
+      voirLignes: string
+      imprimer: string
+      historique: string
+      corriger: string
+      annuler: string
+    }
+    lignes: {
+      titreDefaut: string
+      titreCorrection: string
+      ajouter: string
+      ajouterAutre: string
+      numero: string
+      supprimer: string
+      medicament: string
+      dosage: string
+      placeholderDosage: string
+      quantite: string
+      delivreCabinet: string
+      enStock: string
+      stockInsuffisant: string
+      forme: string
+      doseParPrise: string
+      placeholderDose: string
+      voie: string
+      frequence: string
+      placeholderFrequence: string
+      duree: string
+      placeholderDuree: string
+      instructions: string
+      placeholderInstructions: string
+      voies: {
+        ORALE: string
+        SUBLINGUALE: string
+        INJECTABLE_IV: string
+        INJECTABLE_IM: string
+        INJECTABLE_SC: string
+        CUTANEE: string
+        INHALATION: string
+        OCULAIRE: string
+        AURICULAIRE: string
+        NASALE: string
+        RECTALE: string
+        AUTRE: string
+      }
+    }
+    combobox: {
+      placeholder: string
+      cabinet: string
+      rupture: string
+      utiliser: string
+    }
+    creation: {
+      consultation: string
+      selectionner: string
+      consultationDefaut: string
+      generation: string
+      valider: string
+    }
+    correction: {
+      titre: string
+      patient: string
+      tracabilite: string
+      explication: string
+      motif: string
+      placeholderMotif: string
+      enregistrement: string
+      enregistrer: string
+    }
+    annulation: {
+      titre: string
+      explication: string
+      motif: string
+      placeholderMotif: string
+      retour: string
+      enCours: string
+      confirmer: string
+    }
+    historique: {
+      titre: string
+      sousTitre: string
+      motif: string
+      initiale: string
+      nouvelle: string
+    }
+    messages: {
+      cree: string
+      erreurCreation: string
+      corrigee: string
+      erreurModification: string
+      annulee: string
+      erreurAnnulation: string
+    }
+  }
   pages: {
     dashboardTitre: string
     consultationsTitre: string
@@ -1013,6 +1130,123 @@ export const DICTIONNAIRES: Record<Langue, DictionnaireI18n> = {
         erreurSuppression: "Impossible de supprimer ce compte.",
       },
     },
+    ordonnances: {
+      titre: "Ordonnances Médicales",
+      sousTitre: "Prescriptions sécurisées, lignes structurées, traçabilité des modifications et impression A4",
+      creer: "Créer une ordonnance",
+      ans: "ans",
+      recherche: "Rechercher par numéro, patient, médicament...",
+      statutLabel: "Statut :",
+      statuts: {
+        ALL: "Toutes",
+        ACTIVE: "Actives",
+        MODIFIEE: "Modifiées",
+        ANNULEE: "Annulées",
+      },
+      table: {
+        registre: "Registre officiel des ordonnances",
+        nombre: "ordonnances",
+        chargement: "Chargement des ordonnances...",
+        aucune: "Aucune ordonnance trouvée",
+        aucuneAide: "Les ordonnances rédigées lors des consultations apparaîtront ici.",
+        numero: "N° Ordonnance",
+        prescripteur: "Médecin Prescripteur",
+        prescription: "Prescription",
+        autres: "autres",
+        masquerDetails: "Masquer détails",
+        voirLignes: "Voir lignes détaillées",
+        imprimer: "Imprimer l'ordonnance A4",
+        historique: "Consulter l'historique d'audit des modifications",
+        corriger: "Corriger l'ordonnance",
+        annuler: "Annuler formellement l'ordonnance",
+      },
+      lignes: {
+        titreDefaut: "Médicaments prescrits",
+        titreCorrection: "Lignes de prescription",
+        ajouter: "Ajouter un médicament",
+        ajouterAutre: "Ajouter un autre médicament",
+        numero: "Médicament n°",
+        supprimer: "Supprimer",
+        medicament: "Médicament *",
+        dosage: "Dosage / Concentration",
+        placeholderDosage: "Ex : 500 mg, 1 g",
+        quantite: "Quantité à délivrer",
+        delivreCabinet: "Délivré par le cabinet",
+        enStock: "en stock",
+        stockInsuffisant: "stock insuffisant",
+        forme: "Forme",
+        doseParPrise: "Dose par prise",
+        placeholderDose: "Ex : 1 cp, 1 cuillère",
+        voie: "Voie d'administration",
+        frequence: "Fréquence / Prises *",
+        placeholderFrequence: "Ex : 3 fois par jour, Matin et soir",
+        duree: "Durée *",
+        placeholderDuree: "Ex : 7 jours, 1 mois",
+        instructions: "Instructions particulières",
+        placeholderInstructions: "Ex : Prendre au milieu des repas, bien agiter avant emploi",
+        voies: {
+          ORALE: "Orale",
+          SUBLINGUALE: "Sublinguale",
+          INJECTABLE_IV: "Intraveineuse",
+          INJECTABLE_IM: "Intramusculaire",
+          INJECTABLE_SC: "Sous-cutanée",
+          CUTANEE: "Cutanée / Locale",
+          INHALATION: "Inhalation",
+          OCULAIRE: "Oculaire",
+          AURICULAIRE: "Auriculaire",
+          NASALE: "Nasale",
+          RECTALE: "Rectale",
+          AUTRE: "Autre",
+        },
+      },
+      combobox: {
+        placeholder: "Tapez le nom, ex : Amoxicilline",
+        cabinet: "Cabinet",
+        rupture: "rupture",
+        utiliser: "Utiliser « {nom} » (pharmacie extérieure)",
+      },
+      creation: {
+        consultation: "Consultation *",
+        selectionner: "Sélectionner une consultation...",
+        consultationDefaut: "Consultation",
+        generation: "Génération...",
+        valider: "Valider l'ordonnance",
+      },
+      correction: {
+        titre: "Correction de l'ordonnance",
+        patient: "Patient :",
+        tracabilite: "Traçabilité réglementaire obligatoire",
+        explication: "Conformément aux exigences médicales, tout changement sur une ordonnance validée doit être justifié et sera consigné dans l'historique d'audit.",
+        motif: "Motif médical de la correction *",
+        placeholderMotif: "Ex : Remplacement pour intolérance digestive, adaptation de la posologie...",
+        enregistrement: "Enregistrement...",
+        enregistrer: "Enregistrer la correction",
+      },
+      annulation: {
+        titre: "Annuler l'ordonnance",
+        explication: "Cette action marquera l'ordonnance comme annulée. Un motif obligatoire doit être consigné.",
+        motif: "Motif d'annulation *",
+        placeholderMotif: "Ex : Erreur de diagnostic, prescription remplacée par un autre protocole...",
+        retour: "Retour",
+        enCours: "Annulation...",
+        confirmer: "Confirmer l'annulation",
+      },
+      historique: {
+        titre: "Historique d'audit",
+        sousTitre: "Traçabilité complète des corrections apportées",
+        motif: "Motif :",
+        initiale: "Prescription initiale :",
+        nouvelle: "Nouvelle prescription :",
+      },
+      messages: {
+        cree: "Ordonnance rédigée et enregistrée avec succès.",
+        erreurCreation: "Erreur lors de la création de l'ordonnance.",
+        corrigee: "Ordonnance corrigée avec succès. L'historique d'audit a été mis à jour.",
+        erreurModification: "Erreur lors de la modification de l'ordonnance.",
+        annulee: "Ordonnance annulée formellement.",
+        erreurAnnulation: "Erreur lors de l'annulation de l'ordonnance.",
+      },
+    },
     pages: {
       dashboardTitre: "Tableau de bord",
       consultationsTitre: "Consultations",
@@ -1453,6 +1687,123 @@ export const DICTIONNAIRES: Record<Langue, DictionnaireI18n> = {
         erreurSuppression: "Tsy voafafa io kaonty io.",
       },
     },
+    ordonnances: {
+      titre: "Taratasim-panafody",
+      sousTitre: "Fanafody voasoratra azo antoka, andalana voalamina, firaketana ny fanovana ary fanontana A4",
+      creer: "Hamorona taratasim-panafody",
+      ans: "taona",
+      recherche: "Hikaroka amin'ny laharana, marary, fanafody...",
+      statutLabel: "Sata :",
+      statuts: {
+        ALL: "Rehetra",
+        ACTIVE: "Mbola manan-kery",
+        MODIFIEE: "Novaina",
+        ANNULEE: "Nofoanana",
+      },
+      table: {
+        registre: "Firaketana ofisialin'ny taratasim-panafody",
+        nombre: "taratasim-panafody",
+        chargement: "Mampiditra ny taratasim-panafody...",
+        aucune: "Tsy nahitana taratasim-panafody",
+        aucuneAide: "Hiseho eto ireo taratasim-panafody nosoratana nandritra ny fizahana.",
+        numero: "Laharana",
+        prescripteur: "Dokotera nanoratra",
+        prescription: "Fanafody",
+        autres: "hafa",
+        masquerDetails: "Afeno ny antsipiriany",
+        voirLignes: "Jereo ny antsipiriany",
+        imprimer: "Atontà ny taratasim-panafody A4",
+        historique: "Jereo ny tantaran'ny fanovana",
+        corriger: "Ahitsio ny taratasim-panafody",
+        annuler: "Foano tanteraka ny taratasim-panafody",
+      },
+      lignes: {
+        titreDefaut: "Fanafody voasoratra",
+        titreCorrection: "Andalana fanafody",
+        ajouter: "Hampiditra fanafody",
+        ajouterAutre: "Hampiditra fanafody hafa",
+        numero: "Fanafody faha-",
+        supprimer: "Fafana",
+        medicament: "Fanafody *",
+        dosage: "Fatra / Hamafiny",
+        placeholderDosage: "Ohatra : 500 mg, 1 g",
+        quantite: "Isa omena",
+        delivreCabinet: "Omen'ny toeram-pitsaboana",
+        enStock: "ao anaty tahiry",
+        stockInsuffisant: "tsy ampy ny tahiry",
+        forme: "Endrika",
+        doseParPrise: "Fatra isaky ny mihinana",
+        placeholderDose: "Ohatra : 1 pilina, 1 sotro",
+        voie: "Fomba fampidirana",
+        frequence: "Impiry / Fihinanana *",
+        placeholderFrequence: "Ohatra : in-telo isan'andro, maraina sy hariva",
+        duree: "Faharetany *",
+        placeholderDuree: "Ohatra : 7 andro, 1 volana",
+        instructions: "Toromarika manokana",
+        placeholderInstructions: "Ohatra : Hanina eo am-pisakafoana, ahetsiketsiho tsara alohan'ny hampiasana",
+        voies: {
+          ORALE: "Atelina",
+          SUBLINGUALE: "Ambanin'ny lela",
+          INJECTABLE_IV: "Tsindrona amin'ny lalan-dra",
+          INJECTABLE_IM: "Tsindrona amin'ny hozatra",
+          INJECTABLE_SC: "Tsindrona ambanin'ny hoditra",
+          CUTANEE: "Hosorana amin'ny hoditra",
+          INHALATION: "Fofonaina",
+          OCULAIRE: "Amin'ny maso",
+          AURICULAIRE: "Amin'ny sofina",
+          NASALE: "Amin'ny orona",
+          RECTALE: "Amin'ny fivalanana",
+          AUTRE: "Hafa",
+        },
+      },
+      combobox: {
+        placeholder: "Soraty ny anarana, ohatra : Amoxicilline",
+        cabinet: "Toeram-pitsaboana",
+        rupture: "lany",
+        utiliser: "Ampiasao « {nom} » (fivarotam-panafody any ivelany)",
+      },
+      creation: {
+        consultation: "Fizahana *",
+        selectionner: "Mifidiana fizahana...",
+        consultationDefaut: "Fizahana",
+        generation: "Eo am-pamoronana...",
+        valider: "Ekeo ny taratasim-panafody",
+      },
+      correction: {
+        titre: "Fanitsiana ny taratasim-panafody",
+        patient: "Marary :",
+        tracabilite: "Firaketana takian'ny lalàna",
+        explication: "Araka ny fepetra ara-pitsaboana, ny fanovana rehetra amin'ny taratasim-panafody voamarina dia tsy maintsy hazavaina ary hosoratana ao amin'ny tantaran'ny fanovana.",
+        motif: "Antony ara-pitsaboana amin'ny fanitsiana *",
+        placeholderMotif: "Ohatra : Fanoloana noho ny tsy fandeferan'ny vavony, fanitsiana ny fatra...",
+        enregistrement: "Eo am-pitahirizana...",
+        enregistrer: "Tehirizo ny fanitsiana",
+      },
+      annulation: {
+        titre: "Foano ny taratasim-panafody",
+        explication: "Ho voamarika ho nofoanana ny taratasim-panafody. Tsy maintsy soratana ny antony.",
+        motif: "Antony anafoanana *",
+        placeholderMotif: "Ohatra : Diso ny fitiliana, nosoloana fitsaboana hafa...",
+        retour: "Hiverina",
+        enCours: "Eo am-panafoanana...",
+        confirmer: "Hamafiso ny fanafoanana",
+      },
+      historique: {
+        titre: "Tantaran'ny fanovana",
+        sousTitre: "Firaketana feno ny fanitsiana natao",
+        motif: "Antony :",
+        initiale: "Fanafody tany am-boalohany :",
+        nouvelle: "Fanafody vaovao :",
+      },
+      messages: {
+        cree: "Voasoratra sy voatahiry soa aman-tsara ny taratasim-panafody.",
+        erreurCreation: "Nisy olana tamin'ny famoronana ny taratasim-panafody.",
+        corrigee: "Voahitsy ny taratasim-panafody. Voavao ny tantaran'ny fanovana.",
+        erreurModification: "Nisy olana tamin'ny fanovana ny taratasim-panafody.",
+        annulee: "Nofoanana tanteraka ny taratasim-panafody.",
+        erreurAnnulation: "Nisy olana tamin'ny fanafoanana ny taratasim-panafody.",
+      },
+    },
     pages: {
       dashboardTitre: "Tabilao fanaraha-maso",
       consultationsTitre: "Fizahana",
@@ -1891,6 +2242,123 @@ export const DICTIONNAIRES: Record<Langue, DictionnaireI18n> = {
         erreurStatut: "Unable to change the status.",
         supprime: "The user account has been deleted.",
         erreurSuppression: "Unable to delete this account.",
+      },
+    },
+    ordonnances: {
+      titre: "Medical prescriptions",
+      sousTitre: "Secure prescriptions, structured lines, change tracking and A4 printing",
+      creer: "Create a prescription",
+      ans: "years",
+      recherche: "Search by number, patient, medicine...",
+      statutLabel: "Status:",
+      statuts: {
+        ALL: "All",
+        ACTIVE: "Active",
+        MODIFIEE: "Modified",
+        ANNULEE: "Cancelled",
+      },
+      table: {
+        registre: "Official prescription register",
+        nombre: "prescriptions",
+        chargement: "Loading prescriptions...",
+        aucune: "No prescription found",
+        aucuneAide: "Prescriptions written during consultations will appear here.",
+        numero: "Prescription no.",
+        prescripteur: "Prescribing doctor",
+        prescription: "Prescription",
+        autres: "more",
+        masquerDetails: "Hide details",
+        voirLignes: "Show detailed lines",
+        imprimer: "Print A4 prescription",
+        historique: "View the change audit history",
+        corriger: "Correct the prescription",
+        annuler: "Formally cancel the prescription",
+      },
+      lignes: {
+        titreDefaut: "Prescribed medicines",
+        titreCorrection: "Prescription lines",
+        ajouter: "Add a medicine",
+        ajouterAutre: "Add another medicine",
+        numero: "Medicine #",
+        supprimer: "Remove",
+        medicament: "Medicine *",
+        dosage: "Dosage / Strength",
+        placeholderDosage: "E.g. 500 mg, 1 g",
+        quantite: "Quantity to dispense",
+        delivreCabinet: "Dispensed by the practice",
+        enStock: "in stock",
+        stockInsuffisant: "insufficient stock",
+        forme: "Form",
+        doseParPrise: "Dose per intake",
+        placeholderDose: "E.g. 1 tablet, 1 spoon",
+        voie: "Route of administration",
+        frequence: "Frequency / Intakes *",
+        placeholderFrequence: "E.g. 3 times a day, morning and evening",
+        duree: "Duration *",
+        placeholderDuree: "E.g. 7 days, 1 month",
+        instructions: "Special instructions",
+        placeholderInstructions: "E.g. Take with meals, shake well before use",
+        voies: {
+          ORALE: "Oral",
+          SUBLINGUALE: "Sublingual",
+          INJECTABLE_IV: "Intravenous",
+          INJECTABLE_IM: "Intramuscular",
+          INJECTABLE_SC: "Subcutaneous",
+          CUTANEE: "Topical / Local",
+          INHALATION: "Inhalation",
+          OCULAIRE: "Ocular",
+          AURICULAIRE: "Otic",
+          NASALE: "Nasal",
+          RECTALE: "Rectal",
+          AUTRE: "Other",
+        },
+      },
+      combobox: {
+        placeholder: "Type the name, e.g. Amoxicillin",
+        cabinet: "Practice",
+        rupture: "out of stock",
+        utiliser: "Use \"{nom}\" (outside pharmacy)",
+      },
+      creation: {
+        consultation: "Consultation *",
+        selectionner: "Select a consultation...",
+        consultationDefaut: "Consultation",
+        generation: "Generating...",
+        valider: "Confirm prescription",
+      },
+      correction: {
+        titre: "Correction of prescription",
+        patient: "Patient:",
+        tracabilite: "Mandatory regulatory traceability",
+        explication: "In line with medical requirements, any change to a validated prescription must be justified and will be recorded in the audit history.",
+        motif: "Medical reason for the correction *",
+        placeholderMotif: "E.g. Replacement due to digestive intolerance, dosage adjustment...",
+        enregistrement: "Saving...",
+        enregistrer: "Save correction",
+      },
+      annulation: {
+        titre: "Cancel prescription",
+        explication: "This will mark the prescription as cancelled. A reason must be recorded.",
+        motif: "Reason for cancellation *",
+        placeholderMotif: "E.g. Diagnostic error, replaced by another protocol...",
+        retour: "Back",
+        enCours: "Cancelling...",
+        confirmer: "Confirm cancellation",
+      },
+      historique: {
+        titre: "Audit history",
+        sousTitre: "Full traceability of corrections made",
+        motif: "Reason:",
+        initiale: "Initial prescription:",
+        nouvelle: "New prescription:",
+      },
+      messages: {
+        cree: "Prescription written and saved successfully.",
+        erreurCreation: "Error while creating the prescription.",
+        corrigee: "Prescription corrected successfully. The audit history has been updated.",
+        erreurModification: "Error while editing the prescription.",
+        annulee: "Prescription formally cancelled.",
+        erreurAnnulation: "Error while cancelling the prescription.",
       },
     },
     pages: {

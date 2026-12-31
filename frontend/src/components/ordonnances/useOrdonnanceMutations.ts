@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { apiClient } from "@/lib/api-client"
 import { LigneOrdonnance, Ordonnance } from "./types"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 interface UseOrdonnanceMutationsProps {
   showNotification: (type: "success" | "error", message: string) => void
@@ -30,6 +31,7 @@ export function useOrdonnanceMutations({
   setCancelModal,
 }: UseOrdonnanceMutationsProps) {
   const queryClient = useQueryClient()
+  const { t } = useI18n()
 
   const createMutation = useMutation({
     mutationFn: async () => {
@@ -44,13 +46,13 @@ export function useOrdonnanceMutations({
       setFormConsultation("")
       setFormLignes([{ ...defaultLigne }])
       queryClient.invalidateQueries({ queryKey: ["ordonnances"] })
-      showNotification("success", "Ordonnance rédigée et enregistrée avec succès.")
+      showNotification("success", t.ordonnances.messages.cree)
     },
     onError: (err: any) => {
       const msg =
         err?.response?.data?.detail ||
         err?.response?.data?.non_field_errors?.[0] ||
-        "Erreur lors de la création de l'ordonnance."
+        t.ordonnances.messages.erreurCreation
       showNotification("error", String(msg))
     },
   })
@@ -69,14 +71,14 @@ export function useOrdonnanceMutations({
       queryClient.invalidateQueries({ queryKey: ["ordonnances"] })
       showNotification(
         "success",
-        "Ordonnance corrigée avec succès. L'historique d'audit a été mis à jour."
+        t.ordonnances.messages.corrigee
       )
     },
     onError: (err: any) => {
       const msg =
         err?.response?.data?.motif_correction?.[0] ||
         err?.response?.data?.detail ||
-        "Erreur lors de la modification de l'ordonnance."
+        t.ordonnances.messages.erreurModification
       showNotification("error", String(msg))
     },
   })
@@ -92,12 +94,12 @@ export function useOrdonnanceMutations({
     onSuccess: () => {
       setCancelModal({ isOpen: false, ordonnance: null, motif: "" })
       queryClient.invalidateQueries({ queryKey: ["ordonnances"] })
-      showNotification("success", "Ordonnance annulée formellement.")
+      showNotification("success", t.ordonnances.messages.annulee)
     },
     onError: (err: any) => {
       const msg =
         err?.response?.data?.detail ||
-        "Erreur lors de l'annulation de l'ordonnance."
+        t.ordonnances.messages.erreurAnnulation
       showNotification("error", String(msg))
     },
   })

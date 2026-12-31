@@ -67,19 +67,19 @@ export interface Consultation {
 }
 
 export const VOIES_ADMINISTRATION = [
-  { value: "ORALE", label: "Orale" },
-  { value: "SUBLINGUALE", label: "Sublinguale" },
-  { value: "INJECTABLE_IV", label: "Intraveineuse" },
-  { value: "INJECTABLE_IM", label: "Intramusculaire" },
-  { value: "INJECTABLE_SC", label: "Sous-cutanée" },
-  { value: "CUTANEE", label: "Cutanée / Locale" },
-  { value: "INHALATION", label: "Inhalation" },
-  { value: "OCULAIRE", label: "Oculaire" },
-  { value: "AURICULAIRE", label: "Auriculaire" },
-  { value: "NASALE", label: "Nasale" },
-  { value: "RECTALE", label: "Rectale" },
-  { value: "AUTRE", label: "Autre" },
-]
+  "ORALE",
+  "SUBLINGUALE",
+  "INJECTABLE_IV",
+  "INJECTABLE_IM",
+  "INJECTABLE_SC",
+  "CUTANEE",
+  "INHALATION",
+  "OCULAIRE",
+  "AURICULAIRE",
+  "NASALE",
+  "RECTALE",
+  "AUTRE",
+] as const
 
 export const FORMES_PHARMACEUTIQUES = [
   "Comprimé",
@@ -108,7 +108,7 @@ export const DEFAULT_LIGNE: LigneOrdonnance = {
   instructions: "",
 }
 
-export function getAge(dateNaissanceStr?: string): string {
+export function getAge(dateNaissanceStr?: string, ans = "ans"): string {
   if (!dateNaissanceStr) return ""
   try {
     const birth = new Date(dateNaissanceStr)
@@ -118,7 +118,7 @@ export function getAge(dateNaissanceStr?: string): string {
     if (m < 0 || (m === 0 && now.getDate() < birth.getDate())) {
       age--
     }
-    return age >= 0 ? `${age} ans` : ""
+    return age >= 0 ? `${age} ${ans}` : ""
   } catch {
     return ""
   }
