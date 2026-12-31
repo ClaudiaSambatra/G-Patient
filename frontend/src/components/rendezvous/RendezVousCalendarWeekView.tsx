@@ -3,6 +3,7 @@
 import { AlertTriangle } from "lucide-react"
 import { CurrentUser } from "@/components/sidebar"
 import { RendezVous, TIME_SLOTS_30MIN } from "./types"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 interface RendezVousCalendarWeekViewProps {
   calendarDate: Date
@@ -21,6 +22,8 @@ export function RendezVousCalendarWeekView({
   onSlotClick,
   onOpenConsultation,
 }: RendezVousCalendarWeekViewProps) {
+  const { t, langue } = useI18n()
+  const locale = langue === "mg" ? "mg-MG" : langue === "en" ? "en-US" : "fr-FR"
   const weekDays = [0, 1, 2, 3, 4, 5, 6].map((dayOffset) => {
     const curr = new Date(calendarDate)
     const first = curr.getDate() - (curr.getDay() === 0 ? 6 : curr.getDay() - 1)
@@ -32,7 +35,7 @@ export function RendezVousCalendarWeekView({
   return (
     <div className="min-w-[800px]">
       <div className="grid grid-cols-[80px_repeat(7,1fr)] border-b border-border/60 pb-2">
-        <div className="text-xs font-bold text-muted-foreground text-center">Créneau</div>
+        <div className="text-xs font-bold text-muted-foreground text-center">{t.agenda.calendrier.creneau}</div>
         {weekDays.map(({ dayOffset, date, isCurrentDay }) => (
           <div
             key={dayOffset}
@@ -40,13 +43,13 @@ export function RendezVousCalendarWeekView({
               isCurrentDay ? "text-primary" : "text-foreground"
             }`}
           >
-            <div>{date.toLocaleDateString("fr-FR", { weekday: "short" })}</div>
+            <div>{date.toLocaleDateString(locale, { weekday: "short" })}</div>
             <div
               className={`text-[11px] font-semibold mt-0.5 inline-block px-1.5 rounded-full ${
                 isCurrentDay ? "bg-primary text-primary-foreground" : "text-muted-foreground"
               }`}
             >
-              {date.getDate()} {date.toLocaleDateString("fr-FR", { month: "short" })}
+              {date.getDate()} {date.toLocaleDateString(locale, { month: "short" })}
             </div>
           </div>
         ))}
@@ -91,7 +94,7 @@ export function RendezVousCalendarWeekView({
                   {hasConflict && (
                     <div className="mb-1 rounded bg-rose-600 px-1 py-0.5 text-[9px] font-bold text-white flex items-center gap-1 shadow-xs animate-pulse">
                       <AlertTriangle className="size-2.5 shrink-0" />
-                      Conflit heure !
+                      {t.agenda.calendrier.conflitCourt}
                     </div>
                   )}
 
@@ -127,7 +130,7 @@ export function RendezVousCalendarWeekView({
                       >
                         <div className="font-bold flex items-center justify-between">
                           <span>
-                            {new Date(rdv.date_heure).toLocaleTimeString("fr-FR", {
+                            {new Date(rdv.date_heure).toLocaleTimeString(locale, {
                               hour: "2-digit",
                               minute: "2-digit",
                             })}

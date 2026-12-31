@@ -821,6 +821,96 @@ export interface DictionnaireI18n {
       erreurAnnulation: string
     }
   }
+  agenda: {
+    statuts: {
+      PLANIFIE: string
+      CONFIRME: string
+      ANNULE: string
+      NON_VENU: string
+      TERMINE: string
+    }
+    statutSelect: {
+      annulerRdv: string
+      patientNonVenu: string
+      corrigerConfirme: string
+      retablirPlanifie: string
+      confirmAnnuler: string
+      confirmNonVenu: string
+    }
+    filtres: {
+      recherche: string
+      statut: string
+      tousStatuts: string
+      medecin: string
+      tousMedecins: string
+      absent: string
+      toutesDates: string
+      datePrecise: string
+      intervalle: string
+      debut: string
+      fin: string
+      a: string
+    }
+    liste: {
+      titre: string
+      pagination: string
+      affichagePage: string
+      chargement: string
+      aucun: string
+      aucunAide: string
+      colDateHeure: string
+      colType: string
+      colPaiement: string
+      colMotif: string
+    }
+    ligne: {
+      aucunContact: string
+      medecinAbsent: string
+      suivi: string
+      consultation: string
+      voirOrigine: string
+      origine: string
+      paye: string
+      impaye: string
+      gratuit: string
+      encaisser: string
+      voirConsultation: string
+      consulter: string
+      aucunCourriel: string
+      rappelDejaEnvoye: string
+      envoyerRappel: string
+      modifierRdv: string
+      editer: string
+      confirmAnnuler: string
+      annulerRdv: string
+      annuler: string
+      retablirTitre: string
+      retablir: string
+      confirmSupprimer: string
+      supprimer: string
+    }
+    calendrier: {
+      aujourdhui: string
+      vueJour: string
+      vueSemaine: string
+      creneauFixe: string
+      deuxRdvImpossible: string
+      creneau: string
+      absentAujourdhui: string
+      conflit: string
+      conflitCourt: string
+      creneauOccupe: string
+    }
+    creneaux: {
+      choisir: string
+      recherche: string
+      absent: string
+      aucun: string
+      journeeComplete: string
+      libres: string
+      horairesNonRenseignes: string
+    }
+  }
   pages: {
     dashboardTitre: string
     consultationsTitre: string
@@ -1513,6 +1603,96 @@ export const DICTIONNAIRES: Record<Langue, DictionnaireI18n> = {
         erreurAnnulation: "Erreur lors de l'annulation.",
       },
     },
+    agenda: {
+      statuts: {
+        PLANIFIE: "Planifié",
+        CONFIRME: "Confirmé",
+        ANNULE: "Annulé",
+        NON_VENU: "Non venu",
+        TERMINE: "Terminé",
+      },
+      statutSelect: {
+        annulerRdv: "Annuler le RDV",
+        patientNonVenu: "Patient non venu",
+        corrigerConfirme: "Corriger : Confirmé",
+        retablirPlanifie: "Rétablir en Planifié",
+        confirmAnnuler: "Êtes-vous sûr de vouloir annuler ce rendez-vous ?",
+        confirmNonVenu: "Marquer le patient comme non venu ? Sa facture impayée sera annulée.",
+      },
+      filtres: {
+        recherche: "Rechercher par patient, motif...",
+        statut: "Statut :",
+        tousStatuts: "Tous les statuts",
+        medecin: "Médecin :",
+        tousMedecins: "Tous les médecins",
+        absent: "Absent",
+        toutesDates: "Toutes dates",
+        datePrecise: "Date précise",
+        intervalle: "Intervalle",
+        debut: "Début",
+        fin: "Fin",
+        a: "à",
+      },
+      liste: {
+        titre: "Rendez-vous programmés",
+        pagination: "Page {page} sur {total} ({n} résultat(s))",
+        affichagePage: "Affichage page {page} sur {total}",
+        chargement: "Chargement de l'agenda…",
+        aucun: "Aucun rendez-vous trouvé",
+        aucunAide: "Modifiez vos filtres ou planifiez un nouveau créneau.",
+        colDateHeure: "Date & Heure",
+        colType: "Type",
+        colPaiement: "Paiement",
+        colMotif: "Motif",
+      },
+      ligne: {
+        aucunContact: "Aucun contact",
+        medecinAbsent: "Médecin absent",
+        suivi: "Suivi",
+        consultation: "Consultation",
+        voirOrigine: "Consulter les détails et ordonnances de la visite d'origine",
+        origine: "Origine",
+        paye: "Payé",
+        impaye: "Impayé",
+        gratuit: "Gratuit",
+        encaisser: "Encaisser",
+        voirConsultation: "Voir Consultation",
+        consulter: "Consulter",
+        aucunCourriel: "Aucun courriel renseigné pour ce patient",
+        rappelDejaEnvoye: "Rappel déjà envoyé le {date} (cliquer pour renvoyer)",
+        envoyerRappel: "Envoyer un rappel par courriel à {email}",
+        modifierRdv: "Modifier le rendez-vous",
+        editer: "Éditer",
+        confirmAnnuler: "Êtes-vous sûr de vouloir annuler ce rendez-vous ? Le créneau horaire sera libéré.",
+        annulerRdv: "Annuler le rendez-vous",
+        annuler: "Annuler",
+        retablirTitre: "Rétablir le rendez-vous au statut Planifié",
+        retablir: "Rétablir",
+        confirmSupprimer: "Voulez-vous vraiment supprimer définitivement ce rendez-vous ?",
+        supprimer: "Supprimer définitivement",
+      },
+      calendrier: {
+        aujourdhui: "Aujourd'hui",
+        vueJour: "Vue Jour",
+        vueSemaine: "Vue Semaine",
+        creneauFixe: "Créneau d'affichage fixe 30 min :",
+        deuxRdvImpossible: "2 RDV même heure = Impossible",
+        creneau: "Créneau",
+        absentAujourdhui: "Absent aujourd'hui",
+        conflit: "Conflit : 2 RDV à la même heure impossible !",
+        conflitCourt: "Conflit heure !",
+        creneauOccupe: "Ce créneau a déjà un rendez-vous à cette heure exacte. Impossible de planifier deux rendez-vous à la même heure.",
+      },
+      creneaux: {
+        choisir: "Choisissez un médecin et une date pour voir les créneaux libres.",
+        recherche: "Recherche des créneaux libres…",
+        absent: "Médecin absent ce jour-là ({motif}) : choisissez une autre date ou un autre médecin.",
+        aucun: "Aucun créneau libre ce jour-là",
+        journeeComplete: " (journée complète ou pas de consultation)",
+        libres: "{n} créneau(x) libre(s) de {duree} min",
+        horairesNonRenseignes: " (horaires du médecin non renseignés : 8h-17h)",
+      },
+    },
     pages: {
       dashboardTitre: "Tableau de bord",
       consultationsTitre: "Consultations",
@@ -2203,6 +2383,96 @@ export const DICTIONNAIRES: Record<Langue, DictionnaireI18n> = {
         erreurAnnulation: "Nisy olana tamin'ny fanafoanana.",
       },
     },
+    agenda: {
+      statuts: {
+        PLANIFIE: "Voalahatra",
+        CONFIRME: "Voamarina",
+        ANNULE: "Nofoanana",
+        NON_VENU: "Tsy tonga",
+        TERMINE: "Vita",
+      },
+      statutSelect: {
+        annulerRdv: "Foano ny fotoana",
+        patientNonVenu: "Tsy tonga ny marary",
+        corrigerConfirme: "Ahitsio : Voamarina",
+        retablirPlanifie: "Averina ho Voalahatra",
+        confirmAnnuler: "Tena hofoanana ve ity fotoana ity ?",
+        confirmNonVenu: "Hamarihina ho tsy tonga ve ny marary ? Hofoanana ny faktiorany tsy voaloa.",
+      },
+      filtres: {
+        recherche: "Hikaroka amin'ny marary, antony...",
+        statut: "Sata :",
+        tousStatuts: "Sata rehetra",
+        medecin: "Dokotera :",
+        tousMedecins: "Dokotera rehetra",
+        absent: "Tsy eo",
+        toutesDates: "Daty rehetra",
+        datePrecise: "Daty iray",
+        intervalle: "Elanelana",
+        debut: "Fiandohana",
+        fin: "Fiafarana",
+        a: "ka hatramin'ny",
+      },
+      liste: {
+        titre: "Fotoana voalahatra",
+        pagination: "Pejy {page} amin'ny {total} (vokatra {n})",
+        affichagePage: "Pejy {page} amin'ny {total}",
+        chargement: "Mampiditra ny fandaharam-potoana…",
+        aucun: "Tsy nahitana fotoana",
+        aucunAide: "Ovay ny sivana na mandahara fotoana vaovao.",
+        colDateHeure: "Daty sy ora",
+        colType: "Karazany",
+        colPaiement: "Fandoavana",
+        colMotif: "Antony",
+      },
+      ligne: {
+        aucunContact: "Tsy misy fifandraisana",
+        medecinAbsent: "Tsy eo ny dokotera",
+        suivi: "Fanarahana",
+        consultation: "Fizahana",
+        voirOrigine: "Jereo ny antsipiriany sy ny taratasim-panafody tamin'ny fizahana voalohany",
+        origine: "Fiaviana",
+        paye: "Voaloa",
+        impaye: "Tsy voaloa",
+        gratuit: "Maimaimpoana",
+        encaisser: "Handray vola",
+        voirConsultation: "Jereo ny fizahana",
+        consulter: "Hizaha",
+        aucunCourriel: "Tsy misy mailaka voasoratra ho an'ity marary ity",
+        rappelDejaEnvoye: "Efa nalefa ny fampahatsiahivana ny {date} (tsindrio raha handefa indray)",
+        envoyerRappel: "Handefa fampahatsiahivana amin'ny mailaka ho an'i {email}",
+        modifierRdv: "Ovay ny fotoana",
+        editer: "Ovay",
+        confirmAnnuler: "Tena hofoanana ve ity fotoana ity ? Ho afaka indray ilay ora.",
+        annulerRdv: "Foano ny fotoana",
+        annuler: "Foano",
+        retablirTitre: "Averina ho Voalahatra ny fotoana",
+        retablir: "Averina",
+        confirmSupprimer: "Tena hofafana tanteraka ve ity fotoana ity ?",
+        supprimer: "Fafana tanteraka",
+      },
+      calendrier: {
+        aujourdhui: "Anio",
+        vueJour: "Isan'andro",
+        vueSemaine: "Isan-kerinandro",
+        creneauFixe: "Elanelana aseho 30 min :",
+        deuxRdvImpossible: "Fotoana 2 amin'ny ora iray = Tsy azo atao",
+        creneau: "Ora",
+        absentAujourdhui: "Tsy eo anio",
+        conflit: "Fifandonana : tsy azo atao ny fotoana 2 amin'ny ora iray !",
+        conflitCourt: "Fifandonana ora !",
+        creneauOccupe: "Efa misy fotoana amin'io ora io. Tsy azo andaharana fotoana roa amin'ny ora iray.",
+      },
+      creneaux: {
+        choisir: "Mifidiana dokotera sy daty hijerena ny ora malalaka.",
+        recherche: "Mitady ora malalaka…",
+        absent: "Tsy eo ny dokotera amin'io andro io ({motif}) : mifidiana daty na dokotera hafa.",
+        aucun: "Tsy misy ora malalaka amin'io andro io",
+        journeeComplete: " (feno ny andro na tsy misy fizahana)",
+        libres: "Ora malalaka {n} mitentina {duree} min",
+        horairesNonRenseignes: " (tsy voafaritra ny oran'ny dokotera : 8 ora - 17 ora)",
+      },
+    },
     pages: {
       dashboardTitre: "Tabilao fanaraha-maso",
       consultationsTitre: "Fizahana",
@@ -2891,6 +3161,96 @@ export const DICTIONNAIRES: Record<Langue, DictionnaireI18n> = {
         motifAnnulationObligatoire: "The cancellation reason is required.",
         annulee: "Exam request {numero} cancelled successfully.",
         erreurAnnulation: "Error while cancelling.",
+      },
+    },
+    agenda: {
+      statuts: {
+        PLANIFIE: "Scheduled",
+        CONFIRME: "Confirmed",
+        ANNULE: "Cancelled",
+        NON_VENU: "No-show",
+        TERMINE: "Completed",
+      },
+      statutSelect: {
+        annulerRdv: "Cancel appointment",
+        patientNonVenu: "Patient did not show",
+        corrigerConfirme: "Correct: Confirmed",
+        retablirPlanifie: "Restore to Scheduled",
+        confirmAnnuler: "Are you sure you want to cancel this appointment?",
+        confirmNonVenu: "Mark the patient as a no-show? Their unpaid invoice will be cancelled.",
+      },
+      filtres: {
+        recherche: "Search by patient, reason...",
+        statut: "Status:",
+        tousStatuts: "All statuses",
+        medecin: "Doctor:",
+        tousMedecins: "All doctors",
+        absent: "Absent",
+        toutesDates: "All dates",
+        datePrecise: "Specific date",
+        intervalle: "Date range",
+        debut: "Start",
+        fin: "End",
+        a: "to",
+      },
+      liste: {
+        titre: "Scheduled appointments",
+        pagination: "Page {page} of {total} ({n} result(s))",
+        affichagePage: "Showing page {page} of {total}",
+        chargement: "Loading the schedule…",
+        aucun: "No appointment found",
+        aucunAide: "Change your filters or book a new slot.",
+        colDateHeure: "Date & time",
+        colType: "Type",
+        colPaiement: "Payment",
+        colMotif: "Reason",
+      },
+      ligne: {
+        aucunContact: "No contact",
+        medecinAbsent: "Doctor absent",
+        suivi: "Follow-up",
+        consultation: "Consultation",
+        voirOrigine: "View details and prescriptions of the original visit",
+        origine: "Origin",
+        paye: "Paid",
+        impaye: "Unpaid",
+        gratuit: "Free",
+        encaisser: "Collect",
+        voirConsultation: "View consultation",
+        consulter: "Consult",
+        aucunCourriel: "No email on file for this patient",
+        rappelDejaEnvoye: "Reminder already sent on {date} (click to resend)",
+        envoyerRappel: "Send an email reminder to {email}",
+        modifierRdv: "Edit appointment",
+        editer: "Edit",
+        confirmAnnuler: "Are you sure you want to cancel this appointment? The time slot will be freed.",
+        annulerRdv: "Cancel appointment",
+        annuler: "Cancel",
+        retablirTitre: "Restore the appointment to Scheduled",
+        retablir: "Restore",
+        confirmSupprimer: "Do you really want to permanently delete this appointment?",
+        supprimer: "Delete permanently",
+      },
+      calendrier: {
+        aujourdhui: "Today",
+        vueJour: "Day view",
+        vueSemaine: "Week view",
+        creneauFixe: "Fixed 30-min display slot:",
+        deuxRdvImpossible: "2 appointments at the same time = Not allowed",
+        creneau: "Slot",
+        absentAujourdhui: "Absent today",
+        conflit: "Conflict: 2 appointments at the same time is not allowed!",
+        conflitCourt: "Time conflict!",
+        creneauOccupe: "This slot already has an appointment at this exact time. Two appointments cannot be booked at the same time.",
+      },
+      creneaux: {
+        choisir: "Choose a doctor and a date to see free slots.",
+        recherche: "Looking for free slots…",
+        absent: "Doctor absent that day ({motif}): choose another date or doctor.",
+        aucun: "No free slot that day",
+        journeeComplete: " (fully booked or no consultation)",
+        libres: "{n} free slot(s) of {duree} min",
+        horairesNonRenseignes: " (doctor's hours not set: 8am-5pm)",
       },
     },
     pages: {

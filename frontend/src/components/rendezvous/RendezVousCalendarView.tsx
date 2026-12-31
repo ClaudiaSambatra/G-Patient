@@ -6,6 +6,7 @@ import { CurrentUser } from "@/components/sidebar"
 import { Medecin, RendezVous } from "./types"
 import { RendezVousCalendarDayView } from "./RendezVousCalendarDayView"
 import { RendezVousCalendarWeekView } from "./RendezVousCalendarWeekView"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 interface RendezVousCalendarViewProps {
   calendarView: "day" | "week"
@@ -32,6 +33,8 @@ export function RendezVousCalendarView({
   onSlotClick,
   onOpenConsultation,
 }: RendezVousCalendarViewProps) {
+  const { t, langue } = useI18n()
+  const locale = langue === "mg" ? "mg-MG" : langue === "en" ? "en-US" : "fr-FR"
   function handlePrev() {
     const next = new Date(calendarDate)
     if (calendarView === "day") next.setDate(next.getDate() - 1)
@@ -62,7 +65,7 @@ export function RendezVousCalendarView({
             onClick={() => setCalendarDate(new Date())}
             className="px-3 py-1 text-xs font-semibold rounded-lg border border-border bg-card hover:bg-muted text-foreground"
           >
-            Aujourd&apos;hui
+            {t.agenda.calendrier.aujourdhui}
           </button>
           <button
             type="button"
@@ -73,7 +76,7 @@ export function RendezVousCalendarView({
           </button>
 
           <h2 className="text-base font-bold text-foreground capitalize ml-2">
-            {calendarDate.toLocaleDateString("fr-FR", {
+            {calendarDate.toLocaleDateString(locale, {
               weekday: "long",
               day: "numeric",
               month: "long",
@@ -93,7 +96,7 @@ export function RendezVousCalendarView({
                   : "text-muted-foreground"
               }`}
             >
-              Vue Jour
+              {t.agenda.calendrier.vueJour}
             </button>
             <button
               type="button"
@@ -104,28 +107,28 @@ export function RendezVousCalendarView({
                   : "text-muted-foreground"
               }`}
             >
-              Vue Semaine
+              {t.agenda.calendrier.vueSemaine}
             </button>
           </div>
         </div>
       </div>
 
       <div className="flex flex-wrap items-center gap-4 py-3 text-xs text-muted-foreground border-b border-border/40">
-        <span className="font-medium">Créneau d&apos;affichage fixe 30 min :</span>
+        <span className="font-medium">{t.agenda.calendrier.creneauFixe}</span>
         <span className="flex items-center gap-1.5">
-          <span className="size-2.5 rounded-full bg-blue-500" /> Planifié
+          <span className="size-2.5 rounded-full bg-blue-500" /> {t.agenda.statuts.PLANIFIE}
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="size-2.5 rounded-full bg-emerald-500" /> Confirmé
+          <span className="size-2.5 rounded-full bg-emerald-500" /> {t.agenda.statuts.CONFIRME}
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="size-2.5 rounded-full bg-rose-500" /> Annulé
+          <span className="size-2.5 rounded-full bg-rose-500" /> {t.agenda.statuts.ANNULE}
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="size-2.5 rounded-full bg-slate-400" /> Terminé
+          <span className="size-2.5 rounded-full bg-slate-400" /> {t.agenda.statuts.TERMINE}
         </span>
         <span className="flex items-center gap-1.5 text-rose-600 font-bold">
-          <AlertTriangle className="size-3.5" /> 2 RDV même heure = Impossible
+          <AlertTriangle className="size-3.5" /> {t.agenda.calendrier.deuxRdvImpossible}
         </span>
       </div>
 

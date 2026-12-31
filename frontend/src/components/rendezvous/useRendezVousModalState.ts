@@ -12,6 +12,7 @@ import {
   EncaissementModalState,
   ConsultationOrigineModalState,
 } from "./types"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 const INITIAL_RDV_FORM: RdvFormState = {
   patient: "",
@@ -37,6 +38,7 @@ const INITIAL_EDIT_CONSULT_FORM: EditConsultFormState = {
 }
 
 export function useRendezVousModalState() {
+  const { t } = useI18n()
   const [isCreateOpen, setIsCreateOpen] = useState(false)
   const [isEditOpen, setIsEditOpen] = useState(false)
   const [isConsultOpen, setIsConsultOpen] = useState(false)
@@ -100,7 +102,7 @@ export function useRendezVousModalState() {
     if (isSlotBusy) {
       showNotification(
         "error",
-        "Ce créneau a déjà un rendez-vous à cette heure exacte. Impossible de planifier deux rendez-vous à la même heure."
+        t.agenda.calendrier.creneauOccupe
       )
       return
     }
