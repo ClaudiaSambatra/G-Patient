@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { RendezVous, ConsultFormState, computeBMI } from "./types"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 interface RendezVousConsultationCreateModalProps {
   isOpen: boolean
@@ -27,6 +28,8 @@ export function RendezVousConsultationCreateModal({
   setConsultForm,
   todayStr,
 }: RendezVousConsultationCreateModalProps) {
+  const { t, langue } = useI18n()
+  const locale = langue === "mg" ? "mg-MG" : langue === "en" ? "en-US" : "fr-FR"
   if (!isOpen) return null
 
   const bmi = computeBMI(consultForm.constantes.poids, consultForm.constantes.taille)
@@ -37,11 +40,11 @@ export function RendezVousConsultationCreateModal({
         <div className="flex items-center justify-between border-b border-border/60 pb-4">
           <div>
             <h3 className="text-lg font-bold flex items-center gap-2">
-              <FileText className="size-5 text-primary" /> Rédiger la consultation
+              <FileText className="size-5 text-primary" /> {t.agendaConsult.rediger}
             </h3>
             <p className="text-xs text-muted-foreground mt-0.5">
-              Patient : <strong className="text-foreground">{selectedRdv?.patient_nom}</strong> — RDV du{" "}
-              {selectedRdv && new Date(selectedRdv.date_heure).toLocaleString("fr-FR")}
+              {t.agendaConsult.patient} <strong className="text-foreground">{selectedRdv?.patient_nom}</strong> — {t.agendaConsult.rdvDu}{" "}
+              {selectedRdv && new Date(selectedRdv.date_heure).toLocaleString(locale)}
             </p>
           </div>
           <button
@@ -57,26 +60,26 @@ export function RendezVousConsultationCreateModal({
           <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 space-y-1.5">
             <div className="flex items-center gap-2 text-xs font-bold text-amber-800 dark:text-amber-400 uppercase tracking-wide">
               <AlertTriangle className="size-4 shrink-0" />
-              Dossier patient — Données médicales clés
+              {t.agendaConsult.dossierCles}
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
               <div className="bg-background/90 p-2 rounded-lg border border-border/50">
                 <span className="font-semibold text-rose-700 dark:text-rose-400 block mb-0.5">
-                  ⚠️ Allergies connues :
+                  {t.agendaConsult.allergies}
                 </span>
                 <span className="text-foreground">
                   {selectedRdv?.patient_allergies || (
-                    <span className="italic text-muted-foreground">Aucune allergie signalée</span>
+                    <span className="italic text-muted-foreground">{t.agendaConsult.aucuneAllergie}</span>
                   )}
                 </span>
               </div>
               <div className="bg-background/90 p-2 rounded-lg border border-border/50">
                 <span className="font-semibold text-blue-700 dark:text-blue-400 block mb-0.5">
-                  📋 Antécédents médicaux :
+                  {t.agendaConsult.antecedents}
                 </span>
                 <span className="text-foreground">
                   {selectedRdv?.patient_antecedents || (
-                    <span className="italic text-muted-foreground">Aucun antécédent répertorié</span>
+                    <span className="italic text-muted-foreground">{t.agendaConsult.aucunAntecedent}</span>
                   )}
                 </span>
               </div>
@@ -84,31 +87,31 @@ export function RendezVousConsultationCreateModal({
           </div>
 
           <div className="space-y-1">
-            <Label>Motif de consultation *</Label>
+            <Label>{t.agendaConsult.motifConsultation}</Label>
             <Input
               required
               value={consultForm.motif}
               onChange={(e) => setConsultForm({ ...consultForm, motif: e.target.value })}
-              placeholder="Ex: Douleurs abdominales, fièvre..."
+              placeholder={t.agendaConsult.placeholderMotif}
             />
           </div>
 
           <div className="rounded-lg border border-border/70 p-4 bg-muted/20 space-y-3">
             <div className="flex items-center justify-between">
               <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                <Activity className="size-3.5 text-primary" /> Constantes physiologiques
+                <Activity className="size-3.5 text-primary" /> {t.agendaConsult.constantes}
               </Label>
               {bmi && (
                 <span
                   className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold border ${bmi.color}`}
                 >
-                  IMC : {bmi.val} kg/m² — {bmi.label}
+                  {t.agendaConsult.imc} : {bmi.val} kg/m² — {t.agendaConsult.imcCategories[bmi.categorie]}
                 </span>
               )}
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
               <div>
-                <span className="text-[10px] font-medium text-muted-foreground block mb-1">Temp. (°C)</span>
+                <span className="text-[10px] font-medium text-muted-foreground block mb-1">{t.agendaConsult.temp}</span>
                 <Input
                   type="number"
                   step="0.1"
@@ -124,7 +127,7 @@ export function RendezVousConsultationCreateModal({
                 />
               </div>
               <div>
-                <span className="text-[10px] font-medium text-muted-foreground block mb-1">Tension</span>
+                <span className="text-[10px] font-medium text-muted-foreground block mb-1">{t.agendaConsult.tension}</span>
                 <Input
                   placeholder="120/80"
                   value={consultForm.constantes.tension_arterielle}
@@ -138,7 +141,7 @@ export function RendezVousConsultationCreateModal({
                 />
               </div>
               <div>
-                <span className="text-[10px] font-medium text-muted-foreground block mb-1">Pouls (bpm)</span>
+                <span className="text-[10px] font-medium text-muted-foreground block mb-1">{t.agendaConsult.poulsBpm}</span>
                 <Input
                   type="number"
                   placeholder="72"
@@ -153,7 +156,7 @@ export function RendezVousConsultationCreateModal({
                 />
               </div>
               <div>
-                <span className="text-[10px] font-medium text-muted-foreground block mb-1">Poids (kg)</span>
+                <span className="text-[10px] font-medium text-muted-foreground block mb-1">{t.agendaConsult.poidsKg}</span>
                 <Input
                   type="number"
                   step="0.1"
@@ -169,7 +172,7 @@ export function RendezVousConsultationCreateModal({
                 />
               </div>
               <div>
-                <span className="text-[10px] font-medium text-muted-foreground block mb-1">Taille (cm)</span>
+                <span className="text-[10px] font-medium text-muted-foreground block mb-1">{t.agendaConsult.tailleCm}</span>
                 <Input
                   type="number"
                   step="0.5"
@@ -188,38 +191,38 @@ export function RendezVousConsultationCreateModal({
           </div>
 
           <div className="space-y-1">
-            <Label>Observations cliniques</Label>
+            <Label>{t.agendaConsult.observations}</Label>
             <textarea
               value={consultForm.observations}
               onChange={(e) => setConsultForm({ ...consultForm, observations: e.target.value })}
-              placeholder="Auscultation, examen clinique..."
+              placeholder={t.agendaConsult.placeholderObservations}
               className="flex min-h-[70px] w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-ring"
             />
           </div>
 
           <div className="space-y-1">
-            <Label>Diagnostic *</Label>
+            <Label>{t.agendaConsult.diagnostic}</Label>
             <textarea
               required
               value={consultForm.diagnostic}
               onChange={(e) => setConsultForm({ ...consultForm, diagnostic: e.target.value })}
-              placeholder="Hypothèse ou conclusion diagnostique..."
+              placeholder={t.agendaConsult.placeholderDiagnostic}
               className="flex min-h-[70px] w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-ring"
             />
           </div>
 
           <div className="space-y-1">
-            <Label>Compte rendu médical</Label>
+            <Label>{t.agendaConsult.compteRendu}</Label>
             <textarea
               value={consultForm.compte_rendu}
               onChange={(e) => setConsultForm({ ...consultForm, compte_rendu: e.target.value })}
-              placeholder="Compte rendu détaillé, protocole..."
+              placeholder={t.agendaConsult.placeholderCompteRendu}
               className="flex min-h-[70px] w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-ring"
             />
           </div>
 
           <div className="space-y-1">
-            <Label>Date de suivi recommandée</Label>
+            <Label>{t.agendaConsult.dateSuivi}</Label>
             <Input
               type="date"
               min={todayStr}
@@ -230,20 +233,20 @@ export function RendezVousConsultationCreateModal({
               className="max-w-xs"
             />
             <p className="text-[11px] text-muted-foreground">
-              Date indicative pour le suivi. Ne crée pas de rendez-vous et ne bloque aucun créneau.
+              {t.agendaConsult.dateSuiviAide}
             </p>
           </div>
 
           <div className="flex justify-end gap-3 pt-4 border-t border-border/60">
             <Button type="button" variant="outline" onClick={onClose}>
-              Annuler
+              {t.commun.annuler}
             </Button>
             <Button
               type="submit"
               disabled={isPending}
               className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold"
             >
-              {isPending ? "Enregistrement..." : "Valider et Terminer le RDV"}
+              {isPending ? t.agendaConsult.enregistrement : t.agendaConsult.validerTerminer}
             </Button>
           </div>
         </form>

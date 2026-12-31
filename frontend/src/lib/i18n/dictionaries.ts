@@ -822,6 +822,7 @@ export interface DictionnaireI18n {
     }
   }
   agenda: {
+    rappelsTitre: string
     statuts: {
       PLANIFIE: string
       CONFIRME: string
@@ -978,6 +979,106 @@ export interface DictionnaireI18n {
       consultationModifiee: string
       erreurModifConsultation: string
       erreurOrigine: string
+    }
+  }
+  agendaConsult: {
+    rediger: string
+    patient: string
+    patientTitre: string
+    rdvDu: string
+    dossierCles: string
+    allergies: string
+    aucuneAllergie: string
+    antecedents: string
+    aucunAntecedent: string
+    motifConsultation: string
+    placeholderMotif: string
+    constantes: string
+    imc: string
+    imcCategories: {
+      insuffisance: string
+      normal: string
+      surpoids: string
+      obesite: string
+    }
+    temp: string
+    temperature: string
+    tension: string
+    pouls: string
+    poulsBpm: string
+    poids: string
+    poidsKg: string
+    taille: string
+    tailleCm: string
+    observations: string
+    placeholderObservations: string
+    diagnostic: string
+    diagnosticTitre: string
+    placeholderDiagnostic: string
+    compteRendu: string
+    placeholderCompteRendu: string
+    dateSuivi: string
+    dateSuiviAide: string
+    enregistrement: string
+    validerTerminer: string
+    enregistrer: string
+    motifModification: string
+    justification: string
+    placeholderCorrection: string
+    motif: string
+    motifTitre: string
+    detail: {
+      modifierTitre: string
+      titre: string
+      consultationDu: string
+      dateSuivi: string
+      aucuneObservation: string
+      nonRenseigne: string
+      aucunCompteRendu: string
+      historique: string
+      modifiePar: string
+      motif: string
+      champsModifies: string
+      registreOrdonnances: string
+      registreExamens: string
+      modifier: string
+    }
+    origine: {
+      titre: string
+      sousTitre: string
+      chargement: string
+      medecinOrigine: string
+      dateConsultation: string
+      statutPaiement: string
+      paye: string
+      nonRenseigne: string
+      observations: string
+      compteRendu: string
+      ordonnancesDelivrees: string
+      aucuneOrdonnance: string
+      ordonnanceNo: string
+      medicaments: string
+      posologie: string
+      duree: string
+      indisponible: string
+    }
+    prescriptions: {
+      ordonnances: string
+      gererOrdonnances: string
+      ouvrirOrdonnances: string
+      aucuneOrdonnance: string
+      imprimer: string
+      prise: string
+      frequence: string
+      voie: string
+      aucunMedicament: string
+      examens: string
+      gererExamens: string
+      ouvrirExamens: string
+      aucunExamen: string
+      demandeNo: string
+      renseignements: string
+      prestataireExterne: string
     }
   }
   pages: {
@@ -1673,6 +1774,7 @@ export const DICTIONNAIRES: Record<Langue, DictionnaireI18n> = {
       },
     },
     agenda: {
+      rappelsTitre: "Envoyer les rappels par courriel pour les rendez-vous des prochaines 24h",
       statuts: {
         PLANIFIE: "Planifié",
         CONFIRME: "Confirmé",
@@ -1829,6 +1931,106 @@ export const DICTIONNAIRES: Record<Langue, DictionnaireI18n> = {
         consultationModifiee: "Consultation modifiée avec succès.",
         erreurModifConsultation: "Erreur lors de la modification de la consultation.",
         erreurOrigine: "Impossible de charger la consultation d'origine.",
+      },
+    },
+    agendaConsult: {
+      rediger: "Rédiger la consultation",
+      patient: "Patient :",
+      patientTitre: "Patient",
+      rdvDu: "RDV du",
+      dossierCles: "Dossier patient — Données médicales clés",
+      allergies: "⚠️ Allergies connues :",
+      aucuneAllergie: "Aucune allergie signalée",
+      antecedents: "📋 Antécédents médicaux :",
+      aucunAntecedent: "Aucun antécédent répertorié",
+      motifConsultation: "Motif de consultation *",
+      placeholderMotif: "Ex: Douleurs abdominales, fièvre...",
+      constantes: "Constantes physiologiques",
+      imc: "IMC",
+      imcCategories: {
+        insuffisance: "Insuffisance pondérale",
+        normal: "Corpulence normale",
+        surpoids: "Surpoids",
+        obesite: "Obésité",
+      },
+      temp: "Temp. (°C)",
+      temperature: "Température",
+      tension: "Tension",
+      pouls: "Pouls",
+      poulsBpm: "Pouls (bpm)",
+      poids: "Poids",
+      poidsKg: "Poids (kg)",
+      taille: "Taille",
+      tailleCm: "Taille (cm)",
+      observations: "Observations cliniques",
+      placeholderObservations: "Auscultation, examen clinique...",
+      diagnostic: "Diagnostic *",
+      diagnosticTitre: "Diagnostic",
+      placeholderDiagnostic: "Hypothèse ou conclusion diagnostique...",
+      compteRendu: "Compte rendu médical",
+      placeholderCompteRendu: "Compte rendu détaillé, protocole...",
+      dateSuivi: "Date de suivi recommandée",
+      dateSuiviAide: "Date indicative pour le suivi. Ne crée pas de rendez-vous et ne bloque aucun créneau.",
+      enregistrement: "Enregistrement...",
+      validerTerminer: "Valider et Terminer le RDV",
+      enregistrer: "Enregistrer",
+      motifModification: "Motif obligatoire de la modification *",
+      justification: "Une justification obligatoire est requise pour conserver la traçabilité de cette modification dans le dossier médical.",
+      placeholderCorrection: "Ex: Précision diagnostique après bilan radiologique...",
+      motif: "Motif *",
+      motifTitre: "Motif",
+      detail: {
+        modifierTitre: "Modifier la consultation",
+        titre: "Consultation médicale",
+        consultationDu: "Consultation du",
+        dateSuivi: "Date de suivi recommandée :",
+        aucuneObservation: "Aucune observation renseignée",
+        nonRenseigne: "Non renseigné",
+        aucunCompteRendu: "Aucun compte rendu rédigé",
+        historique: "Historique des corrections & Audit",
+        modifiePar: "Modifié par",
+        motif: "Motif :",
+        champsModifies: "Champs modifiés :",
+        registreOrdonnances: "Registre des ordonnances →",
+        registreExamens: "Registre des examens →",
+        modifier: "Modifier",
+      },
+      origine: {
+        titre: "Consultation d'origine",
+        sousTitre: "Dossier de référence pour la visite de suivi gratuite",
+        chargement: "Chargement de la consultation d'origine…",
+        medecinOrigine: "Médecin d'origine :",
+        dateConsultation: "Date consultation :",
+        statutPaiement: "Statut paiement initial :",
+        paye: "Payé",
+        nonRenseigne: "Non renseigné",
+        observations: "Observations",
+        compteRendu: "Compte-rendu",
+        ordonnancesDelivrees: "Ordonnances délivrées lors de la consultation d'origine",
+        aucuneOrdonnance: "Aucune ordonnance rédigée lors de cette consultation.",
+        ordonnanceNo: "Ordonnance n°",
+        medicaments: "Médicaments :",
+        posologie: "Posologie :",
+        duree: "Durée :",
+        indisponible: "Détails de consultation indisponibles.",
+      },
+      prescriptions: {
+        ordonnances: "Ordonnances et Prescriptions",
+        gererOrdonnances: "Gérer dans Ordonnances",
+        ouvrirOrdonnances: "Ouvrir dans Ordonnances →",
+        aucuneOrdonnance: "Aucune ordonnance n'a été délivrée lors de cette consultation.",
+        imprimer: "Imprimer",
+        prise: "Prise :",
+        frequence: "Fréquence :",
+        voie: "Voie :",
+        aucunMedicament: "Aucun médicament spécifié",
+        examens: "Demandes d'examens médicaux",
+        gererExamens: "Gérer dans Examens",
+        ouvrirExamens: "Ouvrir dans Examens →",
+        aucunExamen: "Aucune demande d'examens n'a été prescrite lors de cette consultation.",
+        demandeNo: "Demande n°",
+        renseignements: "Renseignements :",
+        prestataireExterne: "Examens réalisés auprès d'un prestataire externe agréé.",
       },
     },
     pages: {
@@ -2522,6 +2724,7 @@ export const DICTIONNAIRES: Record<Langue, DictionnaireI18n> = {
       },
     },
     agenda: {
+      rappelsTitre: "Handefa fampahatsiahivana amin'ny mailaka ho an'ny fotoana ao anatin'ny 24 ora ho avy",
       statuts: {
         PLANIFIE: "Voalahatra",
         CONFIRME: "Voamarina",
@@ -2678,6 +2881,106 @@ export const DICTIONNAIRES: Record<Langue, DictionnaireI18n> = {
         consultationModifiee: "Voaova soa aman-tsara ny fizahana.",
         erreurModifConsultation: "Nisy olana tamin'ny fanovana ny fizahana.",
         erreurOrigine: "Tsy voasokatra ny fizahana voalohany.",
+      },
+    },
+    agendaConsult: {
+      rediger: "Hanoratra ny fizahana",
+      patient: "Marary :",
+      patientTitre: "Marary",
+      rdvDu: "Fotoana ny",
+      dossierCles: "Antontan-taratasin'ny marary — Mombamomba fototra",
+      allergies: "⚠️ Tsy fahazakana fantatra :",
+      aucuneAllergie: "Tsy misy tsy fahazakana voalaza",
+      antecedents: "📋 Tantaran'aretina :",
+      aucunAntecedent: "Tsy misy tantaran'aretina voasoratra",
+      motifConsultation: "Antony nanatonana *",
+      placeholderMotif: "Ohatra : Fanaintainan-kibo, tazo...",
+      constantes: "Famantarana ara-batana",
+      imc: "IMC",
+      imcCategories: {
+        insuffisance: "Mahia loatra",
+        normal: "Lanja ara-dalàna",
+        surpoids: "Mavesatra loatra",
+        obesite: "Matavy loatra",
+      },
+      temp: "Hafanana (°C)",
+      temperature: "Hafanana",
+      tension: "Tosidra",
+      pouls: "Fitepon'ny fo",
+      poulsBpm: "Fitepon'ny fo (bpm)",
+      poids: "Lanja",
+      poidsKg: "Lanja (kg)",
+      taille: "Haavo",
+      tailleCm: "Haavo (cm)",
+      observations: "Fandinihana ara-pitsaboana",
+      placeholderObservations: "Fihainoana, fizahana ara-batana...",
+      diagnostic: "Fitiliana *",
+      diagnosticTitre: "Fitiliana",
+      placeholderDiagnostic: "Vinavina na famaranana ny fitiliana...",
+      compteRendu: "Tatitra ara-pitsaboana",
+      placeholderCompteRendu: "Tatitra amin'ny antsipiriany, fomba fitsaboana...",
+      dateSuivi: "Daty fanarahana atolotra",
+      dateSuiviAide: "Daty tondroina ho an'ny fanarahana. Tsy mamorona fotoana ary tsy manakana ora.",
+      enregistrement: "Eo am-pitahirizana...",
+      validerTerminer: "Ekeo ary vitao ny fotoana",
+      enregistrer: "Tehirizo",
+      motifModification: "Antony tsy maintsy omena amin'ny fanovana *",
+      justification: "Tsy maintsy hazavaina ny fanovana mba hitahiry ny firaketana ao amin'ny antontan-taratasy ara-pitsaboana.",
+      placeholderCorrection: "Ohatra : Fanazavana ny fitiliana aorian'ny radiolojia...",
+      motif: "Antony *",
+      motifTitre: "Antony",
+      detail: {
+        modifierTitre: "Ovay ny fizahana",
+        titre: "Fizahana ara-pitsaboana",
+        consultationDu: "Fizahana ny",
+        dateSuivi: "Daty fanarahana atolotra :",
+        aucuneObservation: "Tsy misy fandinihana voasoratra",
+        nonRenseigne: "Tsy voafeno",
+        aucunCompteRendu: "Tsy misy tatitra voasoratra",
+        historique: "Tantaran'ny fanitsiana",
+        modifiePar: "Novain'i",
+        motif: "Antony :",
+        champsModifies: "Saha novaina :",
+        registreOrdonnances: "Firaketana ny taratasim-panafody →",
+        registreExamens: "Firaketana ny fitiliana →",
+        modifier: "Ovay",
+      },
+      origine: {
+        titre: "Fizahana voalohany",
+        sousTitre: "Antontan-taratasy fototra ho an'ny fanarahana maimaimpoana",
+        chargement: "Mampiditra ny fizahana voalohany…",
+        medecinOrigine: "Dokotera voalohany :",
+        dateConsultation: "Daty fizahana :",
+        statutPaiement: "Sata fandoavana voalohany :",
+        paye: "Voaloa",
+        nonRenseigne: "Tsy voafeno",
+        observations: "Fandinihana",
+        compteRendu: "Tatitra",
+        ordonnancesDelivrees: "Taratasim-panafody nomena tamin'ny fizahana voalohany",
+        aucuneOrdonnance: "Tsy nisy taratasim-panafody nosoratana tamin'io fizahana io.",
+        ordonnanceNo: "Taratasim-panafody faha-",
+        medicaments: "Fanafody :",
+        posologie: "Fatra :",
+        duree: "Faharetany :",
+        indisponible: "Tsy misy ny antsipirian'ny fizahana.",
+      },
+      prescriptions: {
+        ordonnances: "Taratasim-panafody",
+        gererOrdonnances: "Tantano ao amin'ny Taratasim-panafody",
+        ouvrirOrdonnances: "Sokafy ao amin'ny Taratasim-panafody →",
+        aucuneOrdonnance: "Tsy nisy taratasim-panafody nomena tamin'io fizahana io.",
+        imprimer: "Atonta",
+        prise: "Fihinanana :",
+        frequence: "Impiry :",
+        voie: "Fomba :",
+        aucunMedicament: "Tsy misy fanafody voatondro",
+        examens: "Fangatahana fitiliana",
+        gererExamens: "Tantano ao amin'ny Fitiliana",
+        ouvrirExamens: "Sokafy ao amin'ny Fitiliana →",
+        aucunExamen: "Tsy nisy fitiliana nosoratana tamin'io fizahana io.",
+        demandeNo: "Fangatahana faha-",
+        renseignements: "Mombamomba :",
+        prestataireExterne: "Atao any amin'ny mpanome tolotra ivelany nekena ny fitiliana.",
       },
     },
     pages: {
@@ -3371,6 +3674,7 @@ export const DICTIONNAIRES: Record<Langue, DictionnaireI18n> = {
       },
     },
     agenda: {
+      rappelsTitre: "Send email reminders for appointments in the next 24 hours",
       statuts: {
         PLANIFIE: "Scheduled",
         CONFIRME: "Confirmed",
@@ -3527,6 +3831,106 @@ export const DICTIONNAIRES: Record<Langue, DictionnaireI18n> = {
         consultationModifiee: "Consultation updated successfully.",
         erreurModifConsultation: "Error while updating the consultation.",
         erreurOrigine: "Unable to load the original consultation.",
+      },
+    },
+    agendaConsult: {
+      rediger: "Write the consultation",
+      patient: "Patient:",
+      patientTitre: "Patient",
+      rdvDu: "Appointment on",
+      dossierCles: "Patient record — Key medical data",
+      allergies: "⚠️ Known allergies:",
+      aucuneAllergie: "No allergy reported",
+      antecedents: "📋 Medical history:",
+      aucunAntecedent: "No medical history recorded",
+      motifConsultation: "Reason for visit *",
+      placeholderMotif: "E.g. Abdominal pain, fever...",
+      constantes: "Vital signs",
+      imc: "BMI",
+      imcCategories: {
+        insuffisance: "Underweight",
+        normal: "Normal weight",
+        surpoids: "Overweight",
+        obesite: "Obesity",
+      },
+      temp: "Temp. (°C)",
+      temperature: "Temperature",
+      tension: "Blood pressure",
+      pouls: "Pulse",
+      poulsBpm: "Pulse (bpm)",
+      poids: "Weight",
+      poidsKg: "Weight (kg)",
+      taille: "Height",
+      tailleCm: "Height (cm)",
+      observations: "Clinical observations",
+      placeholderObservations: "Auscultation, physical examination...",
+      diagnostic: "Diagnosis *",
+      diagnosticTitre: "Diagnosis",
+      placeholderDiagnostic: "Diagnostic hypothesis or conclusion...",
+      compteRendu: "Medical report",
+      placeholderCompteRendu: "Detailed report, protocol...",
+      dateSuivi: "Recommended follow-up date",
+      dateSuiviAide: "Indicative follow-up date. Does not create an appointment or block any slot.",
+      enregistrement: "Saving...",
+      validerTerminer: "Confirm and complete the appointment",
+      enregistrer: "Save",
+      motifModification: "Mandatory reason for the change *",
+      justification: "A justification is required to keep this change traceable in the medical record.",
+      placeholderCorrection: "E.g. Diagnostic clarification after imaging...",
+      motif: "Reason *",
+      motifTitre: "Reason",
+      detail: {
+        modifierTitre: "Edit consultation",
+        titre: "Medical consultation",
+        consultationDu: "Consultation of",
+        dateSuivi: "Recommended follow-up date:",
+        aucuneObservation: "No observation recorded",
+        nonRenseigne: "Not provided",
+        aucunCompteRendu: "No report written",
+        historique: "Correction history & audit",
+        modifiePar: "Changed by",
+        motif: "Reason:",
+        champsModifies: "Changed fields:",
+        registreOrdonnances: "Prescription register →",
+        registreExamens: "Exam register →",
+        modifier: "Edit",
+      },
+      origine: {
+        titre: "Original consultation",
+        sousTitre: "Reference record for the free follow-up visit",
+        chargement: "Loading the original consultation…",
+        medecinOrigine: "Original doctor:",
+        dateConsultation: "Consultation date:",
+        statutPaiement: "Initial payment status:",
+        paye: "Paid",
+        nonRenseigne: "Not provided",
+        observations: "Observations",
+        compteRendu: "Report",
+        ordonnancesDelivrees: "Prescriptions issued during the original consultation",
+        aucuneOrdonnance: "No prescription written during this consultation.",
+        ordonnanceNo: "Prescription #",
+        medicaments: "Medicines:",
+        posologie: "Dosage:",
+        duree: "Duration:",
+        indisponible: "Consultation details unavailable.",
+      },
+      prescriptions: {
+        ordonnances: "Prescriptions",
+        gererOrdonnances: "Manage in Prescriptions",
+        ouvrirOrdonnances: "Open in Prescriptions →",
+        aucuneOrdonnance: "No prescription was issued during this consultation.",
+        imprimer: "Print",
+        prise: "Intake:",
+        frequence: "Frequency:",
+        voie: "Route:",
+        aucunMedicament: "No medicine specified",
+        examens: "Medical exam requests",
+        gererExamens: "Manage in Exams",
+        ouvrirExamens: "Open in Exams →",
+        aucunExamen: "No exam request was prescribed during this consultation.",
+        demandeNo: "Request #",
+        renseignements: "Clinical info:",
+        prestataireExterne: "Exams performed by an approved external provider.",
       },
     },
     pages: {

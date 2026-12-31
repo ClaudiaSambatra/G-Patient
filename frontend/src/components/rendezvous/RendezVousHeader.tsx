@@ -115,7 +115,7 @@ export function RendezVousHeader({
               type="button"
               disabled={isSendingBatchReminders}
               onClick={onSendBatchReminders}
-              title="Envoyer les rappels par courriel pour les rendez-vous des prochaines 24h"
+              title={t.agenda.rappelsTitre}
               className="flex items-center gap-1.5 rounded-xl border border-border bg-card hover:bg-muted px-3 py-2 text-xs font-semibold text-foreground transition-colors disabled:opacity-50 cursor-pointer"
             >
               <Mail className="size-3.5 text-primary" />

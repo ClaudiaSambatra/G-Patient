@@ -5,6 +5,7 @@ import { FileSignature, Plus, Printer, FlaskConical } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { ConsultationData } from "./types"
 import { imprimerDemandeExamen, imprimerOrdonnance } from "@/lib/impressions"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 interface RendezVousConsultationPrescriptionsBlockProps {
   existingConsultation: ConsultationData
@@ -13,6 +14,8 @@ interface RendezVousConsultationPrescriptionsBlockProps {
 export function RendezVousConsultationPrescriptionsBlock({
   existingConsultation,
 }: RendezVousConsultationPrescriptionsBlockProps) {
+  const { t, langue } = useI18n()
+  const locale = langue === "mg" ? "mg-MG" : langue === "en" ? "en-US" : "fr-FR"
   const ordonnances = existingConsultation.ordonnances || []
   const examens = existingConsultation.examens || []
 
@@ -22,7 +25,7 @@ export function RendezVousConsultationPrescriptionsBlock({
         <div className="flex items-center justify-between">
           <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
             <FileSignature className="size-4 text-primary" />
-            Ordonnances et Prescriptions ({ordonnances.length})
+            {t.agendaConsult.prescriptions.ordonnances} ({ordonnances.length})
           </h4>
 
           {ordonnances.length === 0 ? (
@@ -30,14 +33,14 @@ export function RendezVousConsultationPrescriptionsBlock({
               href="/ordonnances"
               className="inline-flex items-center gap-1.5 rounded-lg border border-primary/30 bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary hover:bg-primary/20 transition-colors shadow-xs"
             >
-              <FileSignature className="size-3.5" /> Gérer dans Ordonnances →
+              <FileSignature className="size-3.5" /> {t.agendaConsult.prescriptions.gererOrdonnances} →
             </Link>
           ) : (
             <Link
               href="/ordonnances"
               className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary transition-colors"
             >
-              <FileSignature className="size-3.5" /> Ouvrir dans Ordonnances →
+              <FileSignature className="size-3.5" /> {t.agendaConsult.prescriptions.ouvrirOrdonnances}
             </Link>
           )}
         </div>
@@ -46,13 +49,13 @@ export function RendezVousConsultationPrescriptionsBlock({
           <div className="flex flex-col items-center justify-center p-4 rounded-xl border border-dashed border-border/70 bg-muted/10 text-center gap-2">
             <FileSignature className="size-6 text-muted-foreground/40" />
             <p className="text-xs text-muted-foreground">
-              Aucune ordonnance n&apos;a été délivrée lors de cette consultation.
+              {t.agendaConsult.prescriptions.aucuneOrdonnance}
             </p>
             <Link
               href="/ordonnances"
               className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground hover:bg-primary/90 transition-all shadow-xs"
             >
-              <Plus className="size-3.5" /> Gérer dans Ordonnances
+              <Plus className="size-3.5" /> {t.agendaConsult.prescriptions.gererOrdonnances}
             </Link>
           </div>
         ) : (
@@ -62,19 +65,19 @@ export function RendezVousConsultationPrescriptionsBlock({
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/50 pb-1.5">
                   <div className="flex items-center gap-2">
                     <span className="font-mono font-bold text-xs px-2 py-0.5 rounded bg-primary/10 text-primary border border-primary/20">
-                      {ord.numero || `Ordonnance n°${ord.id}`}
+                      {ord.numero || `${t.agendaConsult.origine.ordonnanceNo}${ord.id}`}
                     </span>
                     {ord.statut === "ACTIVE" && (
-                      <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">Active</span>
+                      <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">{t.examens.statuts.ACTIVE}</span>
                     )}
                     {ord.statut === "MODIFIEE" && (
-                      <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">Modifiée</span>
+                      <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">{t.examens.statuts.MODIFIEE}</span>
                     )}
                     {ord.statut === "ANNULEE" && (
-                      <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-red-100 text-red-800 dark:bg-red-950/60 dark:text-red-300">Annulée</span>
+                      <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-red-100 text-red-800 dark:bg-red-950/60 dark:text-red-300">{t.examens.statuts.ANNULEE}</span>
                     )}
                     <span className="text-muted-foreground font-normal text-[11px]">
-                      {ord.date_creation ? new Date(ord.date_creation).toLocaleDateString("fr-FR") : ""}
+                      {ord.date_creation ? new Date(ord.date_creation).toLocaleDateString(locale) : ""}
                     </span>
                   </div>
                   <Button
@@ -84,7 +87,7 @@ export function RendezVousConsultationPrescriptionsBlock({
                     onClick={() => imprimerOrdonnance(ord)}
                     className="h-6 text-[11px] px-2 gap-1 rounded-lg"
                   >
-                    <Printer className="size-3" /> Imprimer
+                    <Printer className="size-3" /> {t.agendaConsult.prescriptions.imprimer}
                   </Button>
                 </div>
 
@@ -103,10 +106,10 @@ export function RendezVousConsultationPrescriptionsBlock({
                           )}
                         </div>
                         <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-muted-foreground">
-                          {l.dose_par_prise && <span>Prise : <strong>{l.dose_par_prise}</strong></span>}
-                          {l.frequence && <span>Fréquence : <strong>{l.frequence}</strong></span>}
-                          {l.duree && <span>Durée : <strong>{l.duree}</strong></span>}
-                          {l.voie_administration && <span>Voie : {l.voie_administration}</span>}
+                          {l.dose_par_prise && <span>{t.agendaConsult.prescriptions.prise} <strong>{l.dose_par_prise}</strong></span>}
+                          {l.frequence && <span>{t.agendaConsult.prescriptions.frequence} <strong>{l.frequence}</strong></span>}
+                          {l.duree && <span>{t.agendaConsult.origine.duree} <strong>{l.duree}</strong></span>}
+                          {l.voie_administration && <span>{t.agendaConsult.prescriptions.voie} {t.ordonnances.lignes.voies[l.voie_administration as keyof typeof t.ordonnances.lignes.voies] ?? l.voie_administration}</span>}
                         </div>
                         {l.instructions && (
                           <div className="text-[10px] italic text-muted-foreground/90 border-t border-border/30 pt-0.5 mt-0.5">
@@ -119,11 +122,11 @@ export function RendezVousConsultationPrescriptionsBlock({
                 ) : (
                   <>
                     <div className="bg-background/80 p-2 rounded-lg border border-border/50 font-mono text-foreground whitespace-pre-wrap">
-                      {ord.medicaments || "Aucun médicament spécifié"}
+                      {ord.medicaments || t.agendaConsult.prescriptions.aucunMedicament}
                     </div>
                     <div className="flex flex-wrap gap-x-4 gap-y-1 text-muted-foreground text-[11px]">
-                      {ord.posologie && <span><strong>Posologie :</strong> {ord.posologie}</span>}
-                      {ord.duree && <span><strong>Durée :</strong> {ord.duree}</span>}
+                      {ord.posologie && <span><strong>{t.agendaConsult.origine.posologie}</strong> {ord.posologie}</span>}
+                      {ord.duree && <span><strong>{t.agendaConsult.origine.duree}</strong> {ord.duree}</span>}
                     </div>
                   </>
                 )}
@@ -137,7 +140,7 @@ export function RendezVousConsultationPrescriptionsBlock({
         <div className="flex items-center justify-between">
           <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
             <FlaskConical className="size-4 text-sky-600 dark:text-sky-400" />
-            Demandes d&apos;examens médicaux ({examens.length})
+            {t.agendaConsult.prescriptions.examens} ({examens.length})
           </h4>
 
           {examens.length === 0 ? (
@@ -145,14 +148,14 @@ export function RendezVousConsultationPrescriptionsBlock({
               href="/examens"
               className="inline-flex items-center gap-1.5 rounded-lg border border-sky-300 bg-sky-50 dark:border-sky-800 dark:bg-sky-950/40 px-2.5 py-1 text-xs font-semibold text-sky-700 dark:text-sky-300 hover:bg-sky-100 transition-colors shadow-xs"
             >
-              <FlaskConical className="size-3.5" /> Gérer dans Examens →
+              <FlaskConical className="size-3.5" /> {t.agendaConsult.prescriptions.gererExamens} →
             </Link>
           ) : (
             <Link
               href="/examens"
               className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
             >
-              <FlaskConical className="size-3.5" /> Ouvrir dans Examens →
+              <FlaskConical className="size-3.5" /> {t.agendaConsult.prescriptions.ouvrirExamens}
             </Link>
           )}
         </div>
@@ -161,13 +164,13 @@ export function RendezVousConsultationPrescriptionsBlock({
           <div className="flex flex-col items-center justify-center p-4 rounded-xl border border-dashed border-sky-200 dark:border-sky-900/60 bg-sky-50/10 text-center gap-2">
             <FlaskConical className="size-6 text-sky-400/40" />
             <p className="text-xs text-muted-foreground">
-              Aucune demande d&apos;examens n&apos;a été prescrite lors de cette consultation.
+              {t.agendaConsult.prescriptions.aucunExamen}
             </p>
             <Link
               href="/examens"
               className="inline-flex items-center gap-1.5 rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-700 transition-all shadow-xs"
             >
-              <Plus className="size-3.5" /> Gérer dans Examens
+              <Plus className="size-3.5" /> {t.agendaConsult.prescriptions.gererExamens}
             </Link>
           </div>
         ) : (
@@ -177,19 +180,19 @@ export function RendezVousConsultationPrescriptionsBlock({
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/50 pb-1.5">
                   <div className="flex items-center gap-2">
                     <span className="font-mono font-bold text-xs px-2 py-0.5 rounded bg-sky-100 text-sky-800 dark:bg-sky-950/70 dark:text-sky-300 border border-sky-200 dark:border-sky-800">
-                      {exam.numero || `Demande n°${exam.id}`}
+                      {exam.numero || `${t.agendaConsult.prescriptions.demandeNo}${exam.id}`}
                     </span>
                     {exam.statut === "ACTIVE" && (
-                      <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">Active</span>
+                      <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">{t.examens.statuts.ACTIVE}</span>
                     )}
                     {exam.statut === "MODIFIEE" && (
-                      <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">Modifiée</span>
+                      <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">{t.examens.statuts.MODIFIEE}</span>
                     )}
                     {exam.statut === "ANNULEE" && (
-                      <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-red-100 text-red-800 dark:bg-red-950/60 dark:text-red-300">Annulée</span>
+                      <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-red-100 text-red-800 dark:bg-red-950/60 dark:text-red-300">{t.examens.statuts.ANNULEE}</span>
                     )}
                     <span className="text-muted-foreground font-normal text-[11px]">
-                      {exam.date_creation ? new Date(exam.date_creation).toLocaleDateString("fr-FR") : ""}
+                      {exam.date_creation ? new Date(exam.date_creation).toLocaleDateString(locale) : ""}
                     </span>
                   </div>
                   <Button
@@ -199,13 +202,13 @@ export function RendezVousConsultationPrescriptionsBlock({
                     onClick={() => imprimerDemandeExamen(exam)}
                     className="h-6 text-[11px] px-2 gap-1 rounded-lg border-sky-300 text-sky-700 hover:bg-sky-50 dark:border-sky-800 dark:text-sky-300"
                   >
-                    <Printer className="size-3" /> Imprimer
+                    <Printer className="size-3" /> {t.agendaConsult.prescriptions.imprimer}
                   </Button>
                 </div>
 
                 {exam.renseignements_cliniques && (
                   <div className="text-[11px] text-muted-foreground bg-background/60 p-2 rounded-lg border border-border/40">
-                    <strong className="text-foreground">Renseignements :</strong> {exam.renseignements_cliniques}
+                    <strong className="text-foreground">{t.agendaConsult.prescriptions.renseignements}</strong> {exam.renseignements_cliniques}
                   </div>
                 )}
 
@@ -226,7 +229,7 @@ export function RendezVousConsultationPrescriptionsBlock({
                 </div>
 
                 <div className="text-[10px] text-muted-foreground italic">
-                  Examens réalisés auprès d&apos;un prestataire externe agréé.
+                  {t.agendaConsult.prescriptions.prestataireExterne}
                 </div>
               </div>
             ))}
