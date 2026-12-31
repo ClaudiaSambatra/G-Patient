@@ -392,6 +392,78 @@ export interface DictionnaireI18n {
     refusee: string
     page: string
   }
+  planning: {
+    sousTitre: string
+    medecin: string
+    absentAujourdhui: string
+    lectureSeule: string
+    aucunMedecin: string
+    chargement: string
+    jours: string[]
+    du: string
+    auInclus: string
+    le: string
+    de: string
+    a: string
+    lendemain: string
+    motifFacultatif: string
+    type: string
+    supprimer: string
+    typesAbsence: {
+      CONGE: string
+      FORMATION: string
+      MALADIE: string
+      AUTRE: string
+    }
+    horaires: {
+      titre: string
+      aucunePlage: string
+      seulementPlages: string
+      pasDeConsultation: string
+      jour: string
+      ajouter: string
+      ajoutee: string
+      erreurAjout: string
+      erreurSuppression: string
+    }
+    absences: {
+      titre: string
+      aucune: string
+      rdvConcernes: string
+      supprimer: string
+      placeholderMotif: string
+      declarer: string
+      enregistree: string
+      enregistreeRdv: string
+      erreurAjout: string
+      erreurSuppression: string
+    }
+    gardes: {
+      titre: string
+      description: string
+      aucune: string
+      supprimer: string
+      placeholderMotif: string
+      ajouter: string
+      enregistree: string
+      erreurAjout: string
+      erreurSuppression: string
+      enCours: string
+    }
+    reaffectation: {
+      titre: string
+      description: string
+      aucun: string
+      colMedecinPrevu: string
+      colRemplacement: string
+      choisir: string
+      aucunDisponible: string
+      reaffecter: string
+      ouDecaler: string
+      confie: string
+      erreur: string
+    }
+  }
   pages: {
     dashboardTitre: string
     consultationsTitre: string
@@ -655,6 +727,78 @@ export const DICTIONNAIRES: Record<Langue, DictionnaireI18n> = {
       refusee: "Refusée",
       page: "Page",
     },
+    planning: {
+      sousTitre: "Horaires de consultation, gardes et absences : la prise de rendez-vous en tient compte automatiquement.",
+      medecin: "Médecin",
+      absentAujourdhui: "absent aujourd'hui",
+      lectureSeule: "(lecture seule : le planning est géré par le secrétariat)",
+      aucunMedecin: "Aucun médecin enregistré.",
+      chargement: "Chargement…",
+      jours: ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"],
+      du: "Du",
+      auInclus: "Au (inclus)",
+      le: "Le",
+      de: "De",
+      a: "À",
+      lendemain: "(lendemain)",
+      motifFacultatif: "Motif (facultatif)",
+      type: "Type",
+      supprimer: "Supprimer",
+      typesAbsence: {
+        CONGE: "Congé",
+        FORMATION: "Formation",
+        MALADIE: "Maladie",
+        AUTRE: "Autre",
+      },
+      horaires: {
+        titre: "Horaires de consultation",
+        aucunePlage: "Aucune plage définie : les rendez-vous peuvent être pris à toute heure.",
+        seulementPlages: "Les rendez-vous ne peuvent être pris que pendant ces plages.",
+        pasDeConsultation: "Pas de consultation",
+        jour: "Jour",
+        ajouter: "Ajouter la plage",
+        ajoutee: "Plage horaire ajoutée.",
+        erreurAjout: "Impossible d'ajouter la plage.",
+        erreurSuppression: "Impossible de supprimer la plage.",
+      },
+      absences: {
+        titre: "Absences prévues",
+        aucune: "Aucune absence à venir.",
+        rdvConcernes: "{n} RDV concerné(s)",
+        supprimer: "Supprimer l'absence",
+        placeholderMotif: "Ex : congrès de cardiologie",
+        declarer: "Déclarer l'absence",
+        enregistree: "Absence enregistrée.",
+        enregistreeRdv: "Absence enregistrée. {n} rendez-vous à réaffecter ou décaler.",
+        erreurAjout: "Impossible d'enregistrer l'absence.",
+        erreurSuppression: "Impossible de supprimer l'absence.",
+      },
+      gardes: {
+        titre: "Gardes",
+        description: "Nuits, week-ends, jours fériés : en plus des horaires habituels. Plusieurs médecins peuvent être de garde en même temps.",
+        aucune: "Aucune garde à venir.",
+        supprimer: "Supprimer la garde",
+        placeholderMotif: "Ex : garde de nuit, week-end",
+        ajouter: "Ajouter la garde",
+        enregistree: "Garde enregistrée : les rendez-vous sont possibles sur ce créneau.",
+        erreurAjout: "Impossible d'enregistrer la garde.",
+        erreurSuppression: "Impossible de supprimer la garde.",
+        enCours: "De garde en ce moment",
+      },
+      reaffectation: {
+        titre: "Rendez-vous à réaffecter",
+        description: "Rendez-vous à venir dont le médecin est absent ou hors de ses horaires. Choisissez un remplaçant disponible à ce créneau (✓ = même spécialité), ou décalez le rendez-vous.",
+        aucun: "Aucun rendez-vous à réaffecter.",
+        colMedecinPrevu: "Médecin prévu",
+        colRemplacement: "Remplacement",
+        choisir: "Choisir un remplaçant",
+        aucunDisponible: "Aucun médecin disponible",
+        reaffecter: "Réaffecter",
+        ouDecaler: "ou décaler",
+        confie: "Rendez-vous de {patient} confié à {medecin}.",
+        erreur: "Impossible de réaffecter ce rendez-vous.",
+      },
+    },
     pages: {
       dashboardTitre: "Tableau de bord",
       consultationsTitre: "Consultations",
@@ -916,6 +1060,78 @@ export const DICTIONNAIRES: Record<Langue, DictionnaireI18n> = {
       refusee: "Nolavina",
       page: "Pejy",
     },
+    planning: {
+      sousTitre: "Ora fizahana, fiambenana ary tsy fahatongavana : jerena ho azy rehefa maka fotoana.",
+      medecin: "Dokotera",
+      absentAujourdhui: "tsy eo anio",
+      lectureSeule: "(vakiana fotsiny : ny sekretera no mitantana ny fandaharana)",
+      aucunMedecin: "Tsy misy dokotera voasoratra.",
+      chargement: "Mampiditra…",
+      jours: ["Alatsinainy", "Talata", "Alarobia", "Alakamisy", "Zoma", "Asabotsy", "Alahady"],
+      du: "Nanomboka ny",
+      auInclus: "Hatramin'ny (tafiditra)",
+      le: "Ny",
+      de: "Manomboka",
+      a: "Ka hatramin'ny",
+      lendemain: "(ampitso)",
+      motifFacultatif: "Antony (tsy voatery)",
+      type: "Karazany",
+      supprimer: "Fafana",
+      typesAbsence: {
+        CONGE: "Fialan-tsasatra",
+        FORMATION: "Fiofanana",
+        MALADIE: "Aretina",
+        AUTRE: "Hafa",
+      },
+      horaires: {
+        titre: "Ora fizahana",
+        aucunePlage: "Tsy misy ora voafaritra : azo atao amin'ny ora rehetra ny fotoana.",
+        seulementPlages: "Amin'ireo ora ireo ihany no azo anaovana fotoana.",
+        pasDeConsultation: "Tsy misy fizahana",
+        jour: "Andro",
+        ajouter: "Hampiditra ora",
+        ajoutee: "Voampiditra ny ora.",
+        erreurAjout: "Tsy voampiditra ny ora.",
+        erreurSuppression: "Tsy voafafa ny ora.",
+      },
+      absences: {
+        titre: "Tsy fahatongavana voalahatra",
+        aucune: "Tsy misy tsy fahatongavana ho avy.",
+        rdvConcernes: "Fotoana {n} voakasika",
+        supprimer: "Fafana ny tsy fahatongavana",
+        placeholderMotif: "Ohatra : kongresin'ny kardiolojia",
+        declarer: "Ambara ny tsy fahatongavana",
+        enregistree: "Voatahiry ny tsy fahatongavana.",
+        enregistreeRdv: "Voatahiry ny tsy fahatongavana. Fotoana {n} tokony hafindra na hahemotra.",
+        erreurAjout: "Tsy voatahiry ny tsy fahatongavana.",
+        erreurSuppression: "Tsy voafafa ny tsy fahatongavana.",
+      },
+      gardes: {
+        titre: "Fiambenana",
+        description: "Alina, faran'ny herinandro, andro firavoravoana : ankoatra ny ora mahazatra. Dokotera maromaro no afaka miambina miaraka.",
+        aucune: "Tsy misy fiambenana ho avy.",
+        supprimer: "Fafana ny fiambenana",
+        placeholderMotif: "Ohatra : fiambenana alina, faran'ny herinandro",
+        ajouter: "Hampiditra fiambenana",
+        enregistree: "Voatahiry ny fiambenana : azo anaovana fotoana amin'io ora io.",
+        erreurAjout: "Tsy voatahiry ny fiambenana.",
+        erreurSuppression: "Tsy voafafa ny fiambenana.",
+        enCours: "Miambina amin'izao fotoana izao",
+      },
+      reaffectation: {
+        titre: "Fotoana tokony hafindra",
+        description: "Fotoana ho avy izay tsy eo ny dokotera na ivelan'ny orany. Mifidiana mpisolo malalaka amin'io ora io (✓ = sampana mitovy), na ahemory ny fotoana.",
+        aucun: "Tsy misy fotoana tokony hafindra.",
+        colMedecinPrevu: "Dokotera voalahatra",
+        colRemplacement: "Fisoloana",
+        choisir: "Mifidiana mpisolo",
+        aucunDisponible: "Tsy misy dokotera malalaka",
+        reaffecter: "Afindra",
+        ouDecaler: "na ahemory",
+        confie: "Ny fotoanan'i {patient} dia nankinina tamin'i {medecin}.",
+        erreur: "Tsy voafindra io fotoana io.",
+      },
+    },
     pages: {
       dashboardTitre: "Tabilao fanaraha-maso",
       consultationsTitre: "Fizahana",
@@ -1176,6 +1392,78 @@ export const DICTIONNAIRES: Record<Langue, DictionnaireI18n> = {
       reussie: "Succeeded",
       refusee: "Refused",
       page: "Page",
+    },
+    planning: {
+      sousTitre: "Consultation hours, on-call shifts and absences: appointment booking takes them into account automatically.",
+      medecin: "Doctor",
+      absentAujourdhui: "absent today",
+      lectureSeule: "(read only: the schedule is managed by the front desk)",
+      aucunMedecin: "No doctor registered.",
+      chargement: "Loading…",
+      jours: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      du: "From",
+      auInclus: "To (inclusive)",
+      le: "On",
+      de: "From",
+      a: "To",
+      lendemain: "(next day)",
+      motifFacultatif: "Reason (optional)",
+      type: "Type",
+      supprimer: "Delete",
+      typesAbsence: {
+        CONGE: "Leave",
+        FORMATION: "Training",
+        MALADIE: "Sick leave",
+        AUTRE: "Other",
+      },
+      horaires: {
+        titre: "Consultation hours",
+        aucunePlage: "No time slot defined: appointments can be booked at any time.",
+        seulementPlages: "Appointments can only be booked during these slots.",
+        pasDeConsultation: "No consultation",
+        jour: "Day",
+        ajouter: "Add slot",
+        ajoutee: "Time slot added.",
+        erreurAjout: "Unable to add the slot.",
+        erreurSuppression: "Unable to delete the slot.",
+      },
+      absences: {
+        titre: "Planned absences",
+        aucune: "No upcoming absence.",
+        rdvConcernes: "{n} appointment(s) affected",
+        supprimer: "Delete absence",
+        placeholderMotif: "E.g. cardiology conference",
+        declarer: "Declare absence",
+        enregistree: "Absence saved.",
+        enregistreeRdv: "Absence saved. {n} appointment(s) to reassign or reschedule.",
+        erreurAjout: "Unable to save the absence.",
+        erreurSuppression: "Unable to delete the absence.",
+      },
+      gardes: {
+        titre: "On-call shifts",
+        description: "Nights, weekends, public holidays: on top of the usual hours. Several doctors can be on call at the same time.",
+        aucune: "No upcoming on-call shift.",
+        supprimer: "Delete on-call shift",
+        placeholderMotif: "E.g. night shift, weekend",
+        ajouter: "Add on-call shift",
+        enregistree: "On-call shift saved: appointments can be booked in this slot.",
+        erreurAjout: "Unable to save the on-call shift.",
+        erreurSuppression: "Unable to delete the on-call shift.",
+        enCours: "On call right now",
+      },
+      reaffectation: {
+        titre: "Appointments to reassign",
+        description: "Upcoming appointments whose doctor is absent or outside their hours. Choose a replacement available at that time (✓ = same specialty), or reschedule the appointment.",
+        aucun: "No appointment to reassign.",
+        colMedecinPrevu: "Scheduled doctor",
+        colRemplacement: "Replacement",
+        choisir: "Choose a replacement",
+        aucunDisponible: "No doctor available",
+        reaffecter: "Reassign",
+        ouDecaler: "or reschedule",
+        confie: "{patient}'s appointment assigned to {medecin}.",
+        erreur: "Unable to reassign this appointment.",
+      },
     },
     pages: {
       dashboardTitre: "Dashboard",

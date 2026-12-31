@@ -11,8 +11,10 @@ import { ReaffectationSection } from "@/components/planning/ReaffectationSection
 import { GardesSection } from "@/components/planning/GardesSection"
 import { GardesEnCours } from "@/components/planning/GardesEnCours"
 import { MedecinOption } from "@/components/planning/types"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 export default function PlanningPage() {
+  const { t } = useI18n()
   const [notification, setNotification] = useState<{ type: "success" | "error"; message: string } | null>(null)
   const [medecinChoisi, setMedecinChoisi] = useState<number | null>(null)
 
@@ -58,15 +60,15 @@ export default function PlanningPage() {
           <div>
             <h1 className="flex items-center gap-2.5 text-2xl font-bold text-foreground sm:text-3xl">
               <CalendarClock className="size-7 text-primary" />
-              Planning des médecins
+              {t.pages.planningTitre}
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">
-              Horaires de consultation, gardes et absences : la prise de rendez-vous en tient compte automatiquement.
+              {t.planning.sousTitre}
             </p>
           </div>
           {gereLePlanning && medecins.length > 0 && (
             <label className="text-xs">
-              <span className="mb-1 block text-muted-foreground">Médecin</span>
+              <span className="mb-1 block text-muted-foreground">{t.planning.medecin}</span>
               <select
                 value={medecinId ?? ""}
                 onChange={(e) => setMedecinChoisi(Number(e.target.value))}
@@ -75,7 +77,7 @@ export default function PlanningPage() {
                 {medecins.map((m) => (
                   <option key={m.id} value={m.id}>
                     Dr. {m.nom} {m.prenom} {m.specialite ? `· ${m.specialite}` : ""}
-                    {m.absent_aujourdhui ? " · absent aujourd'hui" : ""}
+                    {m.absent_aujourdhui ? ` · ${t.planning.absentAujourdhui}` : ""}
                   </option>
                 ))}
               </select>
@@ -95,7 +97,7 @@ export default function PlanningPage() {
                 {medecin.specialite && <span className="text-muted-foreground"> · {medecin.specialite}</span>}
                 {!peutModifier && (
                   <span className="ml-2 text-xs font-normal text-muted-foreground">
-                    (lecture seule : le planning est géré par le secrétariat)
+                    {t.planning.lectureSeule}
                   </span>
                 )}
               </p>
@@ -108,7 +110,7 @@ export default function PlanningPage() {
           </>
         ) : (
           <p className="rounded-lg border border-dashed border-border py-10 text-center text-sm text-muted-foreground">
-            Aucun médecin enregistré.
+            {t.planning.aucunMedecin}
           </p>
         )}
       </main>
