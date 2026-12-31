@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Patient, Medecin, RdvFormState } from "./types"
 import { CreneauxPicker } from "./CreneauxPicker"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 interface RendezVousEditModalProps {
   isOpen: boolean
@@ -32,6 +33,7 @@ export function RendezVousEditModal({
   medecinsData,
   isSelectedDoctorAbsentToday,
 }: RendezVousEditModalProps) {
+  const { t } = useI18n()
   if (!isOpen) return null
 
   return (
@@ -39,7 +41,7 @@ export function RendezVousEditModal({
       <div className="w-full max-w-lg rounded-lg border border-border bg-card p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
         <div className="flex items-center justify-between border-b border-border/60 pb-4">
           <h3 className="text-lg font-bold flex items-center gap-2">
-            <Edit className="size-5 text-primary" /> Modifier le rendez-vous
+            <Edit className="size-5 text-primary" /> {t.agendaForm.modifierTitre}
           </h3>
           <button
             type="button"
@@ -59,14 +61,14 @@ export function RendezVousEditModal({
 
         <form onSubmit={onSubmit} className="mt-5 flex flex-col gap-4">
           <div className="space-y-1">
-            <Label>Patient *</Label>
+            <Label>{t.agendaForm.patient}</Label>
             <select
               required
               value={form.patient}
               onChange={(e) => setForm({ ...form, patient: e.target.value })}
               className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1.5 text-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-ring"
             >
-              <option value="">Sélectionner un patient</option>
+              <option value="">{t.agendaForm.selectionnerPatient}</option>
               {patientsData.map((p) => (
                 <option key={p.id} value={p.id}>
                   {p.nom} {p.prenom}
@@ -76,31 +78,31 @@ export function RendezVousEditModal({
           </div>
 
           <div className="space-y-1">
-            <Label>Médecin *</Label>
+            <Label>{t.agendaForm.medecin}</Label>
             <select
               required
               value={form.medecin}
               onChange={(e) => setForm({ ...form, medecin: e.target.value })}
               className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1.5 text-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-ring"
             >
-              <option value="">Sélectionner un médecin</option>
+              <option value="">{t.agendaForm.selectionnerMedecin}</option>
               {medecinsData.map((m) => (
                 <option key={m.id} value={m.id}>
-                  Dr. {m.nom} {m.prenom} - {m.specialite} [{m.absent_aujourdhui ? "Absent" : "Présent"}]
+                  Dr. {m.nom} {m.prenom} - {m.specialite} [{m.absent_aujourdhui ? t.agendaForm.absent : t.agendaForm.present}]
                 </option>
               ))}
             </select>
             {isSelectedDoctorAbsentToday && (
               <p className="mt-1 text-xs font-semibold text-rose-600 dark:text-rose-400 flex items-center gap-1.5">
                 <AlertTriangle className="size-4 shrink-0" />
-                Ce médecin est absent aujourd&apos;hui. Déplacement impossible à la date du jour.
+                {t.agendaForm.medecinAbsentModification}
               </p>
             )}
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-1">
-              <Label>Date *</Label>
+              <Label>{t.agendaForm.date}</Label>
               <Input
                 type="date"
                 required
@@ -109,7 +111,7 @@ export function RendezVousEditModal({
               />
             </div>
             <div className="space-y-1">
-              <Label>Heure *</Label>
+              <Label>{t.agendaForm.heure}</Label>
               <Input
                 type="time"
                 required
@@ -128,25 +130,25 @@ export function RendezVousEditModal({
 
           {form.type === "CONTROLE" && (
             <div className="space-y-1 animate-in fade-in duration-200">
-              <Label>Motif du suivi</Label>
+              <Label>{t.agendaForm.motifSuivi}</Label>
               <Input
                 value={form.motif}
                 onChange={(e) => setForm({ ...form, motif: e.target.value })}
-                placeholder="Ex : Suivi post-traitement, évolution clinique..."
+                placeholder={t.agendaForm.placeholderMotifSuivi}
               />
             </div>
           )}
 
           <div className="flex justify-end gap-3 pt-4 border-t border-border/60">
             <Button type="button" variant="outline" onClick={onClose}>
-              Annuler
+              {t.commun.annuler}
             </Button>
             <Button
               type="submit"
               disabled={isPending || isSelectedDoctorAbsentToday}
               className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold"
             >
-              {isPending ? "Modification..." : "Enregistrer les modifications"}
+              {isPending ? t.agendaForm.modification : t.agendaForm.enregistrerModifications}
             </Button>
           </div>
         </form>

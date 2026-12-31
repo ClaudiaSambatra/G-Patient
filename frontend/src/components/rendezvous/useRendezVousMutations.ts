@@ -8,6 +8,7 @@ import {
   EncaissementModalState,
   extractErrorMessage,
 } from "./types"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 interface UseRendezVousMutationsProps {
   form: RdvFormState
@@ -37,6 +38,7 @@ export function useRendezVousMutations({
   refetchRdv,
 }: UseRendezVousMutationsProps) {
   const queryClient = useQueryClient()
+  const { t } = useI18n()
 
   const updatePresenceMutation = useMutation({
     mutationFn: async ({ medecinId, absent }: { medecinId: number; absent: boolean }) =>
@@ -45,10 +47,10 @@ export function useRendezVousMutations({
       queryClient.invalidateQueries({ queryKey: ["medecins"] })
       queryClient.invalidateQueries({ queryKey: ["me"] })
       queryClient.invalidateQueries({ queryKey: ["rendezvous"] })
-      showNotification("success", "Statut de présence mis à jour avec succès.")
+      showNotification("success", t.agendaForm.messages.presenceMaj)
     },
     onError: (err) => {
-      const msg = extractErrorMessage(err, "Erreur lors de la modification de présence.")
+      const msg = extractErrorMessage(err, t.agendaForm.messages.erreurPresence)
       showNotification("error", msg)
     },
   })
@@ -69,10 +71,10 @@ export function useRendezVousMutations({
       if (encaissementModal) {
         setEncaissementModal((prev) => (prev ? { ...prev, isPaid: true } : null))
       }
-      showNotification("success", "Paiement encaissé avec succès. Rendez-vous confirmé.")
+      showNotification("success", t.agendaForm.messages.paiementEncaisse)
     },
     onError: (err) => {
-      const msg = extractErrorMessage(err, "Erreur lors de l'encaissement.")
+      const msg = extractErrorMessage(err, t.agendaForm.messages.erreurEncaissement)
       showNotification("error", msg)
     },
   })
@@ -111,10 +113,10 @@ export function useRendezVousMutations({
           isPaid: false,
         })
       } else {
-        showNotification("error", "Aucune facture impayée trouvée pour ce rendez-vous.")
+        showNotification("error", t.agendaForm.messages.aucuneFacture)
       }
     } catch {
-      showNotification("error", "Erreur lors de la récupération de la facture.")
+      showNotification("error", t.agendaForm.messages.erreurFacture)
     }
   }
 
@@ -159,13 +161,13 @@ export function useRendezVousMutations({
         } catch {
           // fallback
         }
-        showNotification("success", "Rendez-vous planifié avec succès.")
+        showNotification("success", t.agendaForm.messages.planifie)
       } else {
-        showNotification("success", "Rendez-vous de suivi gratuit planifié avec succès.")
+        showNotification("success", t.agendaForm.messages.suiviPlanifie)
       }
     },
     onError: (err) => {
-      const msg = extractErrorMessage(err, "Erreur lors de la planification.")
+      const msg = extractErrorMessage(err, t.agendaForm.messages.erreurPlanification)
       setFormError(msg)
       showNotification("error", msg)
     },
@@ -187,10 +189,10 @@ export function useRendezVousMutations({
       setSelectedRdv(null)
       setForm({ patient: "", medecin: "", date: "", heure: "", type: "CONSULTATION", motif: "" })
       queryClient.invalidateQueries({ queryKey: ["rendezvous"] })
-      showNotification("success", "Rendez-vous modifié avec succès.")
+      showNotification("success", t.agendaForm.messages.modifie)
     },
     onError: (err) => {
-      const msg = extractErrorMessage(err, "Erreur lors de la modification.")
+      const msg = extractErrorMessage(err, t.agendaForm.messages.erreurModification)
       setFormError(msg)
       showNotification("error", msg)
     },
@@ -201,10 +203,10 @@ export function useRendezVousMutations({
       apiClient.patch(`/rendezvous/${id}/`, { statut }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["rendezvous"] })
-      showNotification("success", "Statut du rendez-vous mis à jour.")
+      showNotification("success", t.agendaForm.messages.statutMaj)
     },
     onError: (err) => {
-      const msg = extractErrorMessage(err, "Transition de statut interdite.")
+      const msg = extractErrorMessage(err, t.agendaForm.messages.transitionInterdite)
       showNotification("error", msg)
     },
   })
@@ -213,10 +215,10 @@ export function useRendezVousMutations({
     mutationFn: async (id: number) => apiClient.post(`/rendezvous/${id}/annuler/`),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["rendezvous"] })
-      showNotification("success", "Rendez-vous annulé. Le créneau est désormais libre.")
+      showNotification("success", t.agendaForm.messages.annule)
     },
     onError: (err) => {
-      const msg = extractErrorMessage(err, "Erreur lors de l'annulation.")
+      const msg = extractErrorMessage(err, t.agendaForm.messages.erreurAnnulation)
       showNotification("error", msg)
     },
   })
@@ -225,10 +227,10 @@ export function useRendezVousMutations({
     mutationFn: async (id: number) => apiClient.delete(`/rendezvous/${id}/`),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["rendezvous"] })
-      showNotification("success", "Rendez-vous définitivement supprimé.")
+      showNotification("success", t.agendaForm.messages.supprime)
     },
     onError: (err) => {
-      const msg = extractErrorMessage(err, "Erreur lors de la suppression.")
+      const msg = extractErrorMessage(err, t.agendaForm.messages.erreurSuppression)
       showNotification("error", msg)
     },
   })
@@ -238,12 +240,12 @@ export function useRendezVousMutations({
       const { data } = await apiClient.post<{ detail: string }>(`/rendezvous/${id}/envoyer-rappel/`)
       return data
     },
-    onSuccess: (data) => {
+    onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["rendezvous"] })
-      showNotification("success", data.detail || "Rappel envoyé par courriel.")
+      showNotification("success", t.agendaForm.messages.rappelEnvoye)
     },
     onError: (err) => {
-      const msg = extractErrorMessage(err, "Impossible d'envoyer le rappel.")
+      const msg = extractErrorMessage(err, t.agendaForm.messages.erreurRappel)
       showNotification("error", msg)
     },
   })
@@ -262,11 +264,13 @@ export function useRendezVousMutations({
       queryClient.invalidateQueries({ queryKey: ["rendezvous"] })
       showNotification(
         "success",
-        `Rappels 24h : ${data.envoyes} envoyé(s) sur ${data.eligibles} éligible(s)${data.sans_email ? ` (${data.sans_email} sans e-mail)` : ""}.`
+        t.agendaForm.messages.rappelsGroupes.replace("{envoyes}", String(data.envoyes)).replace("{eligibles}", String(data.eligibles)) +
+          (data.sans_email ? t.agendaForm.messages.sansEmail.replace("{n}", String(data.sans_email)) : "") +
+          "."
       )
     },
     onError: (err) => {
-      const msg = extractErrorMessage(err, "Erreur lors de l'envoi groupé des rappels.")
+      const msg = extractErrorMessage(err, t.agendaForm.messages.erreurRappels)
       showNotification("error", msg)
     },
   })

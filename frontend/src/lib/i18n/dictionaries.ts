@@ -911,6 +911,75 @@ export interface DictionnaireI18n {
       horairesNonRenseignes: string
     }
   }
+  agendaForm: {
+    creerTitre: string
+    modifierTitre: string
+    patient: string
+    selectionnerPatient: string
+    medecin: string
+    selectionnerMedecin: string
+    absentAujourdhui: string
+    absent: string
+    present: string
+    medecinAbsentCreation: string
+    medecinAbsentModification: string
+    date: string
+    heure: string
+    typeVisite: string
+    consultation: string
+    suivi: string
+    suiviGrise: string
+    eligible: string
+    motifSuivi: string
+    placeholderMotifSuivi: string
+    enregistrement: string
+    confirmer: string
+    modification: string
+    enregistrerModifications: string
+    encaissement: {
+      titrePaye: string
+      titre: string
+      designation: string
+      fraisConsultation: string
+      montant: string
+      enregistre: string
+      confirme: string
+      explication: string
+      imprimerRecu: string
+      plusTard: string
+      enCours: string
+      maintenant: string
+    }
+    messages: {
+      presenceMaj: string
+      erreurPresence: string
+      paiementEncaisse: string
+      erreurEncaissement: string
+      aucuneFacture: string
+      erreurFacture: string
+      planifie: string
+      suiviPlanifie: string
+      erreurPlanification: string
+      modifie: string
+      erreurModification: string
+      statutMaj: string
+      transitionInterdite: string
+      annule: string
+      erreurAnnulation: string
+      supprime: string
+      erreurSuppression: string
+      rappelEnvoye: string
+      erreurRappel: string
+      rappelsGroupes: string
+      sansEmail: string
+      erreurRappels: string
+      consultationEnregistree: string
+      erreurConsultation: string
+      consultationModifiee: string
+      erreurModifConsultation: string
+      erreurOrigine: string
+    }
+  }
   pages: {
     dashboardTitre: string
     consultationsTitre: string
@@ -1693,6 +1762,75 @@ export const DICTIONNAIRES: Record<Langue, DictionnaireI18n> = {
         horairesNonRenseignes: " (horaires du médecin non renseignés : 8h-17h)",
       },
     },
+    agendaForm: {
+      creerTitre: "Planifier un nouveau rendez-vous",
+      modifierTitre: "Modifier le rendez-vous",
+      patient: "Patient *",
+      selectionnerPatient: "Sélectionner un patient",
+      medecin: "Médecin *",
+      selectionnerMedecin: "Sélectionner un médecin",
+      absentAujourdhui: "Absent aujourd'hui",
+      absent: "Absent",
+      present: "Présent",
+      medecinAbsentCreation: "Ce médecin est absent aujourd'hui. Veuillez sélectionner une autre date ou un autre médecin.",
+      medecinAbsentModification: "Ce médecin est absent aujourd'hui. Déplacement impossible à la date du jour.",
+      date: "Date *",
+      heure: "Heure *",
+      typeVisite: "Type de visite *",
+      consultation: "Consultation",
+      suivi: "Suivi",
+      suiviGrise: "Option Suivi grisée : aucune consultation payante de ce patient dans les 15 derniers jours.",
+      eligible: "Patient éligible au suivi gratuit.",
+      motifSuivi: "Motif du suivi",
+      placeholderMotifSuivi: "Ex : Suivi post-traitement, évolution clinique...",
+      enregistrement: "Enregistrement...",
+      confirmer: "Confirmer le rendez-vous",
+      modification: "Modification...",
+      enregistrerModifications: "Enregistrer les modifications",
+      encaissement: {
+        titrePaye: "Paiement encaissé",
+        titre: "Encaissement des frais de consultation",
+        designation: "Désignation",
+        fraisConsultation: "Frais de consultation",
+        montant: "Montant à régler",
+        enregistre: "Paiement enregistré avec succès !",
+        confirme: "Le rendez-vous est maintenant confirmé. Vous pouvez imprimer le reçu officiel pour le patient.",
+        explication: "Le patient paie les frais de consultation à l'accueil. L'encaissement confirmera automatiquement le rendez-vous.",
+        imprimerRecu: "Imprimer le reçu",
+        plusTard: "Plus tard",
+        enCours: "Encaissement...",
+        maintenant: "Encaisser maintenant",
+      },
+      messages: {
+        presenceMaj: "Statut de présence mis à jour avec succès.",
+        erreurPresence: "Erreur lors de la modification de présence.",
+        paiementEncaisse: "Paiement encaissé avec succès. Rendez-vous confirmé.",
+        erreurEncaissement: "Erreur lors de l'encaissement.",
+        aucuneFacture: "Aucune facture impayée trouvée pour ce rendez-vous.",
+        erreurFacture: "Erreur lors de la récupération de la facture.",
+        planifie: "Rendez-vous planifié avec succès.",
+        suiviPlanifie: "Rendez-vous de suivi gratuit planifié avec succès.",
+        erreurPlanification: "Erreur lors de la planification.",
+        modifie: "Rendez-vous modifié avec succès.",
+        erreurModification: "Erreur lors de la modification.",
+        statutMaj: "Statut du rendez-vous mis à jour.",
+        transitionInterdite: "Transition de statut interdite.",
+        annule: "Rendez-vous annulé. Le créneau est désormais libre.",
+        erreurAnnulation: "Erreur lors de l'annulation.",
+        supprime: "Rendez-vous définitivement supprimé.",
+        erreurSuppression: "Erreur lors de la suppression.",
+        rappelEnvoye: "Rappel envoyé par courriel.",
+        erreurRappel: "Impossible d'envoyer le rappel.",
+        rappelsGroupes: "Rappels 24h : {envoyes} envoyé(s) sur {eligibles} éligible(s)",
+        sansEmail: " ({n} sans e-mail)",
+        erreurRappels: "Erreur lors de l'envoi groupé des rappels.",
+        consultationEnregistree: "Consultation enregistrée avec succès. Rendez-vous passé à Terminé.",
+        erreurConsultation: "Erreur lors de l'enregistrement de la consultation.",
+        consultationModifiee: "Consultation modifiée avec succès.",
+        erreurModifConsultation: "Erreur lors de la modification de la consultation.",
+        erreurOrigine: "Impossible de charger la consultation d'origine.",
+      },
+    },
     pages: {
       dashboardTitre: "Tableau de bord",
       consultationsTitre: "Consultations",
@@ -2473,6 +2611,75 @@ export const DICTIONNAIRES: Record<Langue, DictionnaireI18n> = {
         horairesNonRenseignes: " (tsy voafaritra ny oran'ny dokotera : 8 ora - 17 ora)",
       },
     },
+    agendaForm: {
+      creerTitre: "Handahatra fotoana vaovao",
+      modifierTitre: "Ovay ny fotoana",
+      patient: "Marary *",
+      selectionnerPatient: "Mifidiana marary",
+      medecin: "Dokotera *",
+      selectionnerMedecin: "Mifidiana dokotera",
+      absentAujourdhui: "Tsy eo anio",
+      absent: "Tsy eo",
+      present: "Eo",
+      medecinAbsentCreation: "Tsy eo anio ity dokotera ity. Mifidiana daty na dokotera hafa azafady.",
+      medecinAbsentModification: "Tsy eo anio ity dokotera ity. Tsy azo afindra amin'ny daty anio.",
+      date: "Daty *",
+      heure: "Ora *",
+      typeVisite: "Karazana fitsidihana *",
+      consultation: "Fizahana",
+      suivi: "Fanarahana",
+      suiviGrise: "Tsy azo safidiana ny Fanarahana : tsy nisy fizahana naloa nataon'ity marary ity tao anatin'ny 15 andro.",
+      eligible: "Afaka mahazo fanarahana maimaimpoana ny marary.",
+      motifSuivi: "Antony fanarahana",
+      placeholderMotifSuivi: "Ohatra : Fanarahana aorian'ny fitsaboana, fivoaran'ny aretina...",
+      enregistrement: "Eo am-pitahirizana...",
+      confirmer: "Hamafiso ny fotoana",
+      modification: "Eo am-panovana...",
+      enregistrerModifications: "Tehirizo ny fanovana",
+      encaissement: {
+        titrePaye: "Voaray ny vola",
+        titre: "Fandraisana ny saran'ny fizahana",
+        designation: "Fanondroana",
+        fraisConsultation: "Saran'ny fizahana",
+        montant: "Vola aloa",
+        enregistre: "Voatahiry soa aman-tsara ny fandoavana !",
+        confirme: "Voamarina izao ny fotoana. Afaka manonta ny rosia ofisialy ho an'ny marary ianao.",
+        explication: "Mandoa ny saran'ny fizahana eo amin'ny fandraisana ny marary. Hamafisina ho azy ny fotoana rehefa voaray ny vola.",
+        imprimerRecu: "Atontà ny rosia",
+        plusTard: "Rahatrizay",
+        enCours: "Eo am-pandraisana...",
+        maintenant: "Handray vola izao",
+      },
+      messages: {
+        presenceMaj: "Voavao ny sata fahatongavana.",
+        erreurPresence: "Nisy olana tamin'ny fanovana ny fahatongavana.",
+        paiementEncaisse: "Voaray ny vola. Voamarina ny fotoana.",
+        erreurEncaissement: "Nisy olana tamin'ny fandraisana vola.",
+        aucuneFacture: "Tsy nahitana faktiora tsy voaloa ho an'ity fotoana ity.",
+        erreurFacture: "Nisy olana tamin'ny fakana ny faktiora.",
+        planifie: "Voalahatra soa aman-tsara ny fotoana.",
+        suiviPlanifie: "Voalahatra ny fotoana fanarahana maimaimpoana.",
+        erreurPlanification: "Nisy olana tamin'ny fandaharana.",
+        modifie: "Voaova soa aman-tsara ny fotoana.",
+        erreurModification: "Nisy olana tamin'ny fanovana.",
+        statutMaj: "Voavao ny satan'ny fotoana.",
+        transitionInterdite: "Tsy azo atao io fiovan'ny sata io.",
+        annule: "Nofoanana ny fotoana. Malalaka indray ilay ora.",
+        erreurAnnulation: "Nisy olana tamin'ny fanafoanana.",
+        supprime: "Voafafa tanteraka ny fotoana.",
+        erreurSuppression: "Nisy olana tamin'ny famafana.",
+        rappelEnvoye: "Lasa amin'ny mailaka ny fampahatsiahivana.",
+        erreurRappel: "Tsy lasa ny fampahatsiahivana.",
+        rappelsGroupes: "Fampahatsiahivana 24 ora : {envoyes} lasa amin'ny {eligibles} mety",
+        sansEmail: " ({n} tsy misy mailaka)",
+        erreurRappels: "Nisy olana tamin'ny fandefasana ny fampahatsiahivana.",
+        consultationEnregistree: "Voatahiry ny fizahana. Vita ny fotoana.",
+        erreurConsultation: "Nisy olana tamin'ny fitahirizana ny fizahana.",
+        consultationModifiee: "Voaova soa aman-tsara ny fizahana.",
+        erreurModifConsultation: "Nisy olana tamin'ny fanovana ny fizahana.",
+        erreurOrigine: "Tsy voasokatra ny fizahana voalohany.",
+      },
+    },
     pages: {
       dashboardTitre: "Tabilao fanaraha-maso",
       consultationsTitre: "Fizahana",
@@ -3251,6 +3458,75 @@ export const DICTIONNAIRES: Record<Langue, DictionnaireI18n> = {
         journeeComplete: " (fully booked or no consultation)",
         libres: "{n} free slot(s) of {duree} min",
         horairesNonRenseignes: " (doctor's hours not set: 8am-5pm)",
+      },
+    },
+    agendaForm: {
+      creerTitre: "Book a new appointment",
+      modifierTitre: "Edit appointment",
+      patient: "Patient *",
+      selectionnerPatient: "Select a patient",
+      medecin: "Doctor *",
+      selectionnerMedecin: "Select a doctor",
+      absentAujourdhui: "Absent today",
+      absent: "Absent",
+      present: "Present",
+      medecinAbsentCreation: "This doctor is absent today. Please choose another date or doctor.",
+      medecinAbsentModification: "This doctor is absent today. Cannot move the appointment to today.",
+      date: "Date *",
+      heure: "Time *",
+      typeVisite: "Visit type *",
+      consultation: "Consultation",
+      suivi: "Follow-up",
+      suiviGrise: "Follow-up unavailable: no paid consultation for this patient in the last 15 days.",
+      eligible: "Patient eligible for a free follow-up.",
+      motifSuivi: "Follow-up reason",
+      placeholderMotifSuivi: "E.g. Post-treatment follow-up, clinical progress...",
+      enregistrement: "Saving...",
+      confirmer: "Confirm appointment",
+      modification: "Saving...",
+      enregistrerModifications: "Save changes",
+      encaissement: {
+        titrePaye: "Payment collected",
+        titre: "Collecting consultation fees",
+        designation: "Description",
+        fraisConsultation: "Consultation fees",
+        montant: "Amount due",
+        enregistre: "Payment recorded successfully!",
+        confirme: "The appointment is now confirmed. You can print the official receipt for the patient.",
+        explication: "The patient pays the consultation fees at the front desk. Collecting payment will confirm the appointment automatically.",
+        imprimerRecu: "Print receipt",
+        plusTard: "Later",
+        enCours: "Collecting...",
+        maintenant: "Collect now",
+      },
+      messages: {
+        presenceMaj: "Attendance status updated successfully.",
+        erreurPresence: "Error while updating attendance.",
+        paiementEncaisse: "Payment collected successfully. Appointment confirmed.",
+        erreurEncaissement: "Error while collecting payment.",
+        aucuneFacture: "No unpaid invoice found for this appointment.",
+        erreurFacture: "Error while fetching the invoice.",
+        planifie: "Appointment booked successfully.",
+        suiviPlanifie: "Free follow-up appointment booked successfully.",
+        erreurPlanification: "Error while booking.",
+        modifie: "Appointment updated successfully.",
+        erreurModification: "Error while saving changes.",
+        statutMaj: "Appointment status updated.",
+        transitionInterdite: "Status change not allowed.",
+        annule: "Appointment cancelled. The slot is now free.",
+        erreurAnnulation: "Error while cancelling.",
+        supprime: "Appointment permanently deleted.",
+        erreurSuppression: "Error while deleting.",
+        rappelEnvoye: "Reminder sent by email.",
+        erreurRappel: "Unable to send the reminder.",
+        rappelsGroupes: "24h reminders: {envoyes} sent out of {eligibles} eligible",
+        sansEmail: " ({n} without email)",
+        erreurRappels: "Error while sending reminders.",
+        consultationEnregistree: "Consultation saved successfully. Appointment marked as Completed.",
+        erreurConsultation: "Error while saving the consultation.",
+        consultationModifiee: "Consultation updated successfully.",
+        erreurModifConsultation: "Error while updating the consultation.",
+        erreurOrigine: "Unable to load the original consultation.",
       },
     },
     pages: {
