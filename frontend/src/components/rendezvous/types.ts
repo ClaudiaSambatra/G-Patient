@@ -191,19 +191,19 @@ export function computeBMI(poids?: string | number | null, taille?: string | num
   const imc = p / (hM * hM)
   if (isNaN(imc) || imc <= 0) return null
   const val = Math.round(imc * 10) / 10
-  let label = "Corpulence normale"
+  let categorie: "insuffisance" | "normal" | "surpoids" | "obesite" = "normal"
   let color = "text-emerald-700 bg-emerald-50 border-emerald-200 dark:text-emerald-300 dark:bg-emerald-950/40 dark:border-emerald-800"
   if (val < 18.5) {
-    label = "Insuffisance pondérale"
+    categorie = "insuffisance"
     color = "text-blue-700 bg-blue-50 border-blue-200 dark:text-blue-300 dark:bg-blue-950/40 dark:border-blue-800"
   } else if (val >= 25 && val < 30) {
-    label = "Surpoids"
+    categorie = "surpoids"
     color = "text-amber-700 bg-amber-50 border-amber-200 dark:text-amber-300 dark:bg-amber-950/40 dark:border-amber-800"
   } else if (val >= 30) {
-    label = "Obésité"
+    categorie = "obesite"
     color = "text-rose-700 bg-rose-50 border-rose-200 dark:text-rose-300 dark:bg-rose-950/40 dark:border-rose-800"
   }
-  return { val, label, color }
+  return { val, categorie, color }
 }
 
 export function extractErrorMessage(err: unknown, fallback: string): string {

@@ -10,6 +10,7 @@ import {
   ConsultationOrigineModalState,
   extractErrorMessage,
 } from "./types"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 interface UseRendezVousConsultationMutationsProps {
   selectedRdv: RendezVous | null
@@ -43,6 +44,7 @@ export function useRendezVousConsultationMutations({
   showNotification,
 }: UseRendezVousConsultationMutationsProps) {
   const queryClient = useQueryClient()
+  const { t } = useI18n()
 
   const createConsultationMutation = useMutation({
     mutationFn: async () => {
@@ -80,10 +82,10 @@ export function useRendezVousConsultationMutations({
       setSelectedRdv(null)
       queryClient.invalidateQueries({ queryKey: ["rendezvous"] })
       queryClient.invalidateQueries({ queryKey: ["consultations"] })
-      showNotification("success", "Consultation enregistrée avec succès. Rendez-vous passé à Terminé.")
+      showNotification("success", t.agendaForm.messages.consultationEnregistree)
     },
     onError: (err) => {
-      const msg = extractErrorMessage(err, "Erreur lors de l'enregistrement de la consultation.")
+      const msg = extractErrorMessage(err, t.agendaForm.messages.erreurConsultation)
       showNotification("error", msg)
     },
   })
@@ -118,10 +120,10 @@ export function useRendezVousConsultationMutations({
       }
       queryClient.invalidateQueries({ queryKey: ["rendezvous"] })
       queryClient.invalidateQueries({ queryKey: ["consultations"] })
-      showNotification("success", "Consultation modifiée avec succès.")
+      showNotification("success", t.agendaForm.messages.consultationModifiee)
     },
     onError: (err) => {
-      const msg = extractErrorMessage(err, "Erreur lors de la modification de la consultation.")
+      const msg = extractErrorMessage(err, t.agendaForm.messages.erreurModifConsultation)
       showNotification("error", msg)
     },
   })
@@ -193,7 +195,7 @@ export function useRendezVousConsultationMutations({
       })
     } catch {
       setConsultationOrigineModal({ isOpen: true, consultation: null, ordonnances: [], loading: false })
-      showNotification("error", "Impossible de charger la consultation d'origine.")
+      showNotification("error", t.agendaForm.messages.erreurOrigine)
     }
   }
 

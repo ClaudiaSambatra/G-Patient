@@ -10,6 +10,7 @@ import {
   Prohibit,
   X,
 } from "@phosphor-icons/react"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 interface ExamenFiltersProps {
   filterCategorie: string
@@ -42,6 +43,7 @@ export function ExamenFilters({
   onResetFilters,
   stats,
 }: ExamenFiltersProps) {
+  const { t } = useI18n()
   return (
     <Card className="rounded-xl border-border/80 shadow-2xs">
       <CardContent className="p-2 sm:p-2.5 space-y-2">
@@ -58,7 +60,7 @@ export function ExamenFilters({
               }`}
             >
               <Flask size={14} weight="duotone" />
-              <span>Toutes</span>
+              <span>{t.examens.filtres.toutes}</span>
               <span className="text-[10px] opacity-80 font-mono">
                 ({stats.total})
               </span>
@@ -74,7 +76,7 @@ export function ExamenFilters({
               }`}
             >
               <Microscope size={14} weight="duotone" />
-              <span>Laboratoire & Biologie</span>
+              <span>{t.examens.filtres.laboratoire}</span>
               <span className="text-[10px] opacity-90 font-mono font-bold">
                 ({stats.countDemandesBio})
               </span>
@@ -90,7 +92,7 @@ export function ExamenFilters({
               }`}
             >
               <span className="text-xs">🩻</span>
-              <span>Radiologie</span>
+              <span>{t.examens.filtres.radiologie}</span>
               <span className="text-[10px] opacity-80 font-mono">
                 ({stats.countDemandesImg})
               </span>
@@ -106,7 +108,7 @@ export function ExamenFilters({
               }`}
             >
               <span className="text-xs">📋</span>
-              <span>Autres</span>
+              <span>{t.examens.filtres.autres}</span>
               <span className="text-[10px] opacity-80 font-mono">
                 ({stats.countDemandesAutre})
               </span>
@@ -119,10 +121,10 @@ export function ExamenFilters({
               size="sm"
               onClick={onResetFilters}
               className="h-7 px-2 rounded-lg text-[11px] text-muted-foreground hover:text-foreground gap-1 shrink-0"
-              title="Réinitialiser tous les critères"
+              title={t.examens.filtres.reinitialiser}
             >
               <X size={12} weight="bold" />
-              Effacer
+              {t.examens.filtres.effacer}
             </Button>
           )}
         </div>
@@ -136,7 +138,7 @@ export function ExamenFilters({
               className="absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none"
             />
             <Input
-              placeholder="Rechercher par n°, patient, médecin prescripteur, analyse..."
+              placeholder={t.examens.filtres.recherche}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="pl-8 pr-7 rounded-lg bg-muted/30 border-border/70 text-xs h-8"
@@ -162,7 +164,7 @@ export function ExamenFilters({
                   : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
               }`}
             >
-              Tous ({stats.total})
+              {t.examens.filtres.tous} ({stats.total})
             </button>
             <button
               type="button"
@@ -174,7 +176,7 @@ export function ExamenFilters({
               }`}
             >
               <CheckCircle size={12} weight="duotone" />
-              Actives ({stats.actives})
+              {t.examens.filtres.actives} ({stats.actives})
             </button>
             <button
               type="button"
@@ -186,7 +188,7 @@ export function ExamenFilters({
               }`}
             >
               <ClockCounterClockwise size={12} weight="duotone" />
-              Modifiées ({stats.modifiees})
+              {t.examens.filtres.modifiees} ({stats.modifiees})
             </button>
             {stats.annulees > 0 && (
               <button
@@ -199,7 +201,7 @@ export function ExamenFilters({
                 }`}
               >
                 <Prohibit size={12} weight="duotone" />
-                Annulées ({stats.annulees})
+                {t.examens.filtres.annulees} ({stats.annulees})
               </button>
             )}
           </div>

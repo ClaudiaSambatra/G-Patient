@@ -4,6 +4,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { Pencil, XCircle, ShieldAlert } from "lucide-react"
 import { Ordonnance, LigneOrdonnance } from "./types"
 import { OrdonnanceLignesForm } from "./OrdonnanceLignesForm"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 interface OrdonnanceEditModalProps {
   isOpen: boolean
@@ -32,6 +33,7 @@ export function OrdonnanceEditModal({
   onUpdateLine,
   onRemoveLine,
 }: OrdonnanceEditModalProps) {
+  const { t } = useI18n()
   if (!isOpen || !ordonnance) return null
 
   return (
@@ -44,10 +46,10 @@ export function OrdonnanceEditModal({
             </div>
             <div>
               <h3 className="text-lg font-bold text-foreground">
-                Correction de l&apos;ordonnance {ordonnance.numero}
+                {t.ordonnances.correction.titre} {ordonnance.numero}
               </h3>
               <p className="text-xs text-muted-foreground">
-                Patient :{" "}
+                {t.ordonnances.correction.patient}{" "}
                 <strong>
                   {ordonnance.patient_nom} {ordonnance.patient_prenom}
                 </strong>
@@ -67,21 +69,19 @@ export function OrdonnanceEditModal({
           <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-4 space-y-2">
             <div className="flex items-center gap-2 text-amber-700 dark:text-amber-400 font-semibold text-xs">
               <ShieldAlert className="size-4" />
-              Traçabilité réglementaire obligatoire
+              {t.ordonnances.correction.tracabilite}
             </div>
             <p className="text-xs text-muted-foreground">
-              Conformément aux exigences médicales, tout changement sur une
-              ordonnance validée doit être justifié et sera consigné dans
-              l&apos;historique d&apos;audit.
+              {t.ordonnances.correction.explication}
             </p>
             <div className="space-y-1 pt-1">
               <Label className="text-xs font-bold text-foreground">
-                Motif médical de la correction *
+                {t.ordonnances.correction.motif}
               </Label>
               <Textarea
                 required
                 rows={2}
-                placeholder="Ex : Remplacement pour intolérance digestive, adaptation de la posologie..."
+                placeholder={t.ordonnances.correction.placeholderMotif}
                 value={motif}
                 onChange={(e) => setMotif(e.target.value)}
                 className="rounded-xl text-xs bg-background"
@@ -94,7 +94,7 @@ export function OrdonnanceEditModal({
             onAddLine={onAddLine}
             onUpdateLine={onUpdateLine}
             onRemoveLine={onRemoveLine}
-            title="Lignes de prescription"
+            title={t.ordonnances.lignes.titreCorrection}
           />
 
           <div className="flex justify-end gap-3 pt-4 border-t border-border/60">
@@ -104,14 +104,14 @@ export function OrdonnanceEditModal({
               onClick={onClose}
               className="rounded-xl"
             >
-              Annuler
+              {t.commun.annuler}
             </Button>
             <Button
               type="submit"
               disabled={isPending || !motif.trim()}
               className="bg-amber-600 hover:bg-amber-700 text-white font-semibold rounded-xl"
             >
-              {isPending ? "Enregistrement..." : "Enregistrer la correction"}
+              {isPending ? t.ordonnances.correction.enregistrement : t.ordonnances.correction.enregistrer}
             </Button>
           </div>
         </form>

@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button"
 import { History, XCircle, User, Clock } from "lucide-react"
 import { Ordonnance } from "./types"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 interface OrdonnanceHistoryModalProps {
   isOpen: boolean
@@ -13,6 +14,8 @@ export function OrdonnanceHistoryModal({
   ordonnance,
   onClose,
 }: OrdonnanceHistoryModalProps) {
+  const { t, langue } = useI18n()
+  const locale = langue === "mg" ? "mg-MG" : langue === "en" ? "en-US" : "fr-FR"
   if (!isOpen || !ordonnance) return null
 
   return (
@@ -25,10 +28,10 @@ export function OrdonnanceHistoryModal({
             </div>
             <div>
               <h3 className="text-lg font-bold text-foreground">
-                Historique d&apos;audit — {ordonnance.numero}
+                {t.ordonnances.historique.titre} — {ordonnance.numero}
               </h3>
               <p className="text-xs text-muted-foreground">
-                Traçabilité complète des corrections apportées
+                {t.ordonnances.historique.sousTitre}
               </p>
             </div>
           </div>
@@ -53,13 +56,13 @@ export function OrdonnanceHistoryModal({
                 </span>
                 <span className="flex items-center gap-1">
                   <Clock className="size-3.5" />
-                  {new Date(h.date_modification).toLocaleString("fr-FR")}
+                  {new Date(h.date_modification).toLocaleString(locale)}
                 </span>
               </div>
 
               <div>
                 <span className="font-bold text-amber-600 dark:text-amber-400">
-                  Motif :{" "}
+                  {t.ordonnances.historique.motif}{" "}
                 </span>
                 <span className="text-foreground">{h.motif_correction}</span>
               </div>
@@ -67,7 +70,7 @@ export function OrdonnanceHistoryModal({
               {h.anciennes_lignes && h.anciennes_lignes.length > 0 && (
                 <div className="mt-2 pt-2 border-t border-border/40">
                   <span className="font-semibold text-muted-foreground">
-                    Prescription initiale :
+                    {t.ordonnances.historique.initiale}
                   </span>
                   <ul className="list-disc list-inside mt-1 space-y-0.5 text-muted-foreground">
                     {h.anciennes_lignes.map((l, i) => (
@@ -82,7 +85,7 @@ export function OrdonnanceHistoryModal({
               {h.nouvelles_lignes && h.nouvelles_lignes.length > 0 && (
                 <div className="mt-2 pt-2 border-t border-border/40">
                   <span className="font-semibold text-emerald-600 dark:text-emerald-400">
-                    Nouvelle prescription :
+                    {t.ordonnances.historique.nouvelle}
                   </span>
                   <ul className="list-disc list-inside mt-1 space-y-0.5 text-foreground font-medium">
                     {h.nouvelles_lignes.map((l, i) => (
@@ -103,7 +106,7 @@ export function OrdonnanceHistoryModal({
             onClick={onClose}
             className="rounded-xl text-xs"
           >
-            Fermer
+            {t.commun.fermer}
           </Button>
         </div>
       </div>

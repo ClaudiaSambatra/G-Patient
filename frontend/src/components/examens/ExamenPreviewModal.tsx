@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { FileText, Printer, X } from "@phosphor-icons/react"
 import { DemandeExamen, getAge } from "./types"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 interface ExamenPreviewModalProps {
   demande: DemandeExamen | null
@@ -14,6 +15,7 @@ export function ExamenPreviewModal({
   onClose,
   onPrint,
 }: ExamenPreviewModalProps) {
+  const { t } = useI18n()
   if (!demande) return null
 
   return (
@@ -27,7 +29,7 @@ export function ExamenPreviewModal({
             </div>
             <div>
               <h3 className="text-base font-bold text-foreground flex items-center gap-2">
-                Aperçu officiel — Demande {demande.numero}
+                {t.examens.apercu.titre} {demande.numero}
               </h3>
             </div>
           </div>
@@ -177,14 +179,14 @@ export function ExamenPreviewModal({
         {/* Actions footer */}
         <div className="flex items-center justify-between pt-2">
           <Button variant="outline" onClick={onClose} className="rounded-xl">
-            Fermer
+            {t.commun.fermer}
           </Button>
           <Button
             onClick={() => onPrint(demande)}
             className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold rounded-xl gap-2 shadow-xs"
           >
             <Printer size={16} weight="duotone" />
-            Imprimer en format A4
+            {t.examens.apercu.imprimer}
           </Button>
         </div>
       </div>

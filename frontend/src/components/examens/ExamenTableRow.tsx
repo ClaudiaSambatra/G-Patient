@@ -16,6 +16,7 @@ import {
 } from "@phosphor-icons/react"
 import { DemandeExamen, getAge } from "./types"
 import { ExamenAccordionDetail } from "./ExamenAccordionDetail"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 interface ExamenTableRowProps {
   demande: DemandeExamen
@@ -42,6 +43,8 @@ export function ExamenTableRow({
   onOpenEdit,
   onOpenCancel,
 }: ExamenTableRowProps) {
+  const { t, langue } = useI18n()
+  const locale = langue === "mg" ? "mg-MG" : langue === "en" ? "en-US" : "fr-FR"
   const isDoctor = currentUser?.role === "MEDECIN"
   const isAdmin = currentUser?.role === "ADMIN"
   const canEditOrCancel =
@@ -88,7 +91,7 @@ export function ExamenTableRow({
                 weight="duotone"
                 className="text-emerald-600"
               />
-              Active
+              {t.examens.statuts.ACTIVE}
             </Badge>
           )}
           {demande.statut === "MODIFIEE" && (
@@ -98,13 +101,13 @@ export function ExamenTableRow({
                 weight="duotone"
                 className="text-amber-600"
               />
-              Modifiée
+              {t.examens.statuts.MODIFIEE}
             </Badge>
           )}
           {demande.statut === "ANNULEE" && (
             <Badge className="bg-red-500/10 text-red-700 dark:text-red-300 border-red-500/20 font-semibold gap-1 text-[11px] hover:bg-red-500/20">
               <Prohibit size={13} weight="duotone" className="text-red-600" />
-              Annulée
+              {t.examens.statuts.ANNULEE}
             </Badge>
           )}
         </td>
@@ -120,7 +123,7 @@ export function ExamenTableRow({
               </div>
               <div className="text-xs text-muted-foreground">
                 {getAge(demande.patient_date_naissance) && (
-                  <span>{getAge(demande.patient_date_naissance)}</span>
+                  <span>{getAge(demande.patient_date_naissance, t.examens.ans)}</span>
                 )}
                 {demande.patient_date_naissance &&
                   demande.patient_contact &&
@@ -136,7 +139,7 @@ export function ExamenTableRow({
         <td className="py-3.5 px-4">
           <div className="font-medium text-foreground flex items-center gap-1.5">
             <Stethoscope size={15} weight="duotone" className="text-primary" />
-            {demande.medecin_nom || "Praticien"}
+            {demande.medecin_nom || t.examens.praticien}
           </div>
           {demande.medecin_specialite && (
             <div className="text-xs text-muted-foreground pl-5">
@@ -174,13 +177,13 @@ export function ExamenTableRow({
                   variant="outline"
                   className="text-[10px] px-1.5 py-0.5 font-normal"
                 >
-                  +{displayLignes.length - 3} autre(s)
+                  +{displayLignes.length - 3} {t.examens.table.autres}
                 </Badge>
               )}
             </div>
           ) : (
             <span className="text-xs text-muted-foreground italic">
-              Aucun examen
+              {t.examens.table.aucunExamen}
             </span>
           )}
         </td>
@@ -192,7 +195,7 @@ export function ExamenTableRow({
               weight="duotone"
               className="text-muted-foreground"
             />
-            {new Date(demande.date_creation).toLocaleDateString("fr-FR", {
+            {new Date(demande.date_creation).toLocaleDateString(locale, {
               day: "2-digit",
               month: "short",
               year: "numeric",
@@ -210,7 +213,7 @@ export function ExamenTableRow({
               size="sm"
               onClick={() => onPreview(demande)}
               className="size-8 p-0 rounded-lg text-muted-foreground hover:text-foreground"
-              title="Aperçu officiel de la demande"
+              title={t.examens.table.apercu}
             >
               <Eye size={17} weight="duotone" />
             </Button>
@@ -220,7 +223,7 @@ export function ExamenTableRow({
               size="sm"
               onClick={() => onPrint(demande)}
               className="size-8 p-0 rounded-lg text-sky-600 hover:text-sky-700 hover:bg-sky-50 dark:hover:bg-sky-950/40"
-              title="Imprimer la demande"
+              title={t.examens.table.imprimer}
             >
               <Printer size={17} weight="duotone" />
             </Button>
@@ -231,7 +234,7 @@ export function ExamenTableRow({
                 size="sm"
                 onClick={() => onOpenHistory(demande)}
                 className="size-8 p-0 rounded-lg text-amber-600 hover:text-amber-700 hover:bg-amber-50 dark:hover:bg-amber-950/40"
-                title="Audit médico-légal des modifications"
+                title={t.examens.table.audit}
               >
                 <ClockCounterClockwise size={17} weight="duotone" />
               </Button>
@@ -243,7 +246,7 @@ export function ExamenTableRow({
                 size="sm"
                 onClick={() => onOpenEdit(demande)}
                 className="size-8 p-0 rounded-lg text-muted-foreground hover:text-foreground"
-                title="Modifier avec motif obligatoire"
+                title={t.examens.table.modifier}
               >
                 <PencilSimple size={17} weight="duotone" />
               </Button>
@@ -255,7 +258,7 @@ export function ExamenTableRow({
                 size="sm"
                 onClick={() => onOpenCancel(demande)}
                 className="size-8 p-0 rounded-lg text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950/40"
-                title="Annuler la demande"
+                title={t.examens.table.annuler}
               >
                 <Prohibit size={17} weight="duotone" />
               </Button>

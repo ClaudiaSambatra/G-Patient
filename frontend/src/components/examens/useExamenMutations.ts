@@ -8,6 +8,7 @@ import {
   DEFAULT_LIGNE_EXAMEN,
 } from "./types"
 import { EditModalState } from "./ExamenEditModal"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 interface UseExamenMutationsProps {
   setIsCreateOpen: (v: boolean) => void
@@ -41,6 +42,7 @@ export function useExamenMutations({
   showNotification,
 }: UseExamenMutationsProps) {
   const queryClient = useQueryClient()
+  const { t } = useI18n()
 
   const [formConsultation, setFormConsultation] = useState("")
   const [formRenseignements, setFormRenseignements] = useState("")
@@ -71,7 +73,7 @@ export function useExamenMutations({
   const createMutation = useMutation({
     mutationFn: async () => {
       if (!formConsultation) {
-        throw new Error("Veuillez sélectionner une consultation.")
+        throw new Error(t.examens.messages.selectionnerConsultation)
       }
       const validLignes = formLignes
         .filter((l) => l.nom_examen.trim().length > 0)
@@ -83,7 +85,7 @@ export function useExamenMutations({
         }))
 
       if (validLignes.length === 0) {
-        throw new Error("Veuillez spécifier au moins un examen médical.")
+        throw new Error(t.examens.messages.auMoinsUnExamen)
       }
 
       const payload = {
@@ -103,13 +105,13 @@ export function useExamenMutations({
       setFormLignes([{ ...DEFAULT_LIGNE_EXAMEN }])
       showNotification(
         "success",
-        `Demande d'examens ${newExam.numero} créée avec succès.`
+        t.examens.messages.creee.replace("{numero}", newExam.numero)
       )
     },
     onError: (err) => {
       const msg = extractErrorMessage(
         err,
-        "Erreur lors de la création de la demande."
+        t.examens.messages.erreurCreation
       )
       showNotification("error", msg)
     },
@@ -120,7 +122,7 @@ export function useExamenMutations({
       if (!editModal.demande) return
       const motif = editModal.motif_correction.trim()
       if (!motif) {
-        throw new Error("Le motif de correction est obligatoire.")
+        throw new Error(t.examens.messages.motifCorrectionObligatoire)
       }
 
       const validLignes = editModal.lignes
@@ -133,7 +135,7 @@ export function useExamenMutations({
         }))
 
       if (validLignes.length === 0) {
-        throw new Error("La demande doit comporter au moins un examen.")
+        throw new Error(t.examens.messages.demandeSansExamen)
       }
 
       const payload = {
@@ -162,11 +164,11 @@ export function useExamenMutations({
       }
       showNotification(
         "success",
-        `Demande ${updated.numero} modifiée avec succès.`
+        t.examens.messages.modifiee.replace("{numero}", updated.numero)
       )
     },
     onError: (err) => {
-      const msg = extractErrorMessage(err, "Erreur lors de la mise à jour.")
+      const msg = extractErrorMessage(err, t.examens.messages.erreurModification)
       showNotification("error", msg)
     },
   })
@@ -176,7 +178,7 @@ export function useExamenMutations({
       if (!cancelModal.demande) return
       const motif = cancelModal.motif.trim()
       if (!motif) {
-        throw new Error("Le motif d'annulation est obligatoire.")
+        throw new Error(t.examens.messages.motifAnnulationObligatoire)
       }
       const { data } = await apiClient.post(
         `/examinations/${cancelModal.demande.id}/annuler/`,
@@ -192,11 +194,11 @@ export function useExamenMutations({
       }
       showNotification(
         "success",
-        `Demande d'examens ${cancelled.numero} annulée avec succès.`
+        t.examens.messages.annulee.replace("{numero}", cancelled.numero)
       )
     },
     onError: (err) => {
-      const msg = extractErrorMessage(err, "Erreur lors de l'annulation.")
+      const msg = extractErrorMessage(err, t.examens.messages.erreurAnnulation)
       showNotification("error", msg)
     },
   })

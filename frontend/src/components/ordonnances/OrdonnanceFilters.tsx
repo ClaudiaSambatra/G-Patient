@@ -1,5 +1,6 @@
 import { Card } from "@/components/ui/card"
 import { Search } from "lucide-react"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 interface OrdonnanceFiltersProps {
   search: string
@@ -14,6 +15,7 @@ export function OrdonnanceFilters({
   statutFilter,
   onStatutChange,
 }: OrdonnanceFiltersProps) {
+  const { t } = useI18n()
   return (
     <Card className="border-border/80 shadow-xs rounded-lg p-4 bg-card/60 backdrop-blur-xs">
       <div className="flex flex-col sm:flex-row items-center gap-3 justify-between">
@@ -21,7 +23,7 @@ export function OrdonnanceFilters({
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
           <input
             type="text"
-            placeholder="Rechercher par numéro, patient, médicament..."
+            placeholder={t.ordonnances.recherche}
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
             className="h-10 w-full rounded-xl border border-border bg-background pl-9 pr-3 text-sm placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/30"
@@ -30,10 +32,10 @@ export function OrdonnanceFilters({
 
         <div className="flex items-center gap-2 w-full sm:w-auto">
           <span className="text-xs text-muted-foreground font-medium hidden sm:inline">
-            Statut :
+            {t.ordonnances.statutLabel}
           </span>
           <div className="flex rounded-xl bg-muted/50 p-1 border border-border/60 text-xs font-medium">
-            {["ALL", "ACTIVE", "MODIFIEE", "ANNULEE"].map((st) => (
+            {(["ALL", "ACTIVE", "MODIFIEE", "ANNULEE"] as const).map((st) => (
               <button
                 key={st}
                 onClick={() => onStatutChange(st)}
@@ -43,13 +45,7 @@ export function OrdonnanceFilters({
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                {st === "ALL"
-                  ? "Toutes"
-                  : st === "ACTIVE"
-                  ? "Actives"
-                  : st === "MODIFIEE"
-                  ? "Modifiées"
-                  : "Annulées"}
+                {t.ordonnances.statuts[st]}
               </button>
             ))}
           </div>

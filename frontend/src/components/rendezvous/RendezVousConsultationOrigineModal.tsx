@@ -4,6 +4,7 @@ import { FileText, XCircle, RefreshCw, FileSignature } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import { ConsultationOrigineModalState } from "./types"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 interface RendezVousConsultationOrigineModalProps {
   modalState: ConsultationOrigineModalState
@@ -14,6 +15,8 @@ export function RendezVousConsultationOrigineModal({
   modalState,
   onClose,
 }: RendezVousConsultationOrigineModalProps) {
+  const { t, langue } = useI18n()
+  const locale = langue === "mg" ? "mg-MG" : langue === "en" ? "en-US" : "fr-FR"
   if (!modalState.isOpen) return null
 
   return (
@@ -23,10 +26,10 @@ export function RendezVousConsultationOrigineModal({
           <div>
             <h3 className="text-base font-bold flex items-center gap-2">
               <FileText className="size-5 text-primary" />
-              Consultation d&apos;origine
+              {t.agendaConsult.origine.titre}
             </h3>
             <p className="text-xs text-muted-foreground mt-0.5">
-              Dossier de référence pour la visite de suivi gratuite
+              {t.agendaConsult.origine.sousTitre}
             </p>
           </div>
           <button
@@ -41,44 +44,44 @@ export function RendezVousConsultationOrigineModal({
         {modalState.loading ? (
           <div className="py-12 text-center text-sm text-muted-foreground">
             <RefreshCw className="mx-auto size-5 animate-spin mb-2 text-primary" />
-            Chargement de la consultation d&apos;origine…
+            {t.agendaConsult.origine.chargement}
           </div>
         ) : modalState.consultation ? (
           <div className="mt-4 space-y-4">
             <div className="grid grid-cols-2 gap-3 text-xs bg-muted/20 p-3 rounded-xl border border-border/60">
               <div>
-                <span className="text-muted-foreground">Patient :</span>{" "}
+                <span className="text-muted-foreground">{t.agendaConsult.patient}</span>{" "}
                 <strong className="text-foreground">
                   {modalState.consultation.patient_nom} {modalState.consultation.patient_prenom}
                 </strong>
               </div>
               <div>
-                <span className="text-muted-foreground">Médecin d&apos;origine :</span>{" "}
+                <span className="text-muted-foreground">{t.agendaConsult.origine.medecinOrigine}</span>{" "}
                 <strong className="text-foreground">{modalState.consultation.medecin_nom}</strong>
               </div>
               <div>
-                <span className="text-muted-foreground">Date consultation :</span>{" "}
+                <span className="text-muted-foreground">{t.agendaConsult.origine.dateConsultation}</span>{" "}
                 <span className="font-medium text-foreground">
-                  {new Date(modalState.consultation.date_consultation).toLocaleString("fr-FR")}
+                  {new Date(modalState.consultation.date_consultation).toLocaleString(locale)}
                 </span>
               </div>
               <div>
-                <span className="text-muted-foreground">Statut paiement initial :</span>{" "}
-                <span className="font-semibold text-emerald-600">Payé</span>
+                <span className="text-muted-foreground">{t.agendaConsult.origine.statutPaiement}</span>{" "}
+                <span className="font-semibold text-emerald-600">{t.agendaConsult.origine.paye}</span>
               </div>
             </div>
 
             <div className="space-y-3 text-sm">
               <div>
-                <Label className="text-xs text-muted-foreground uppercase font-semibold">Motif</Label>
+                <Label className="text-xs text-muted-foreground uppercase font-semibold">{t.agendaConsult.motifTitre}</Label>
                 <p className="mt-1 rounded-lg border border-border/60 bg-muted/10 p-2.5 text-xs text-foreground">
-                  {modalState.consultation.motif || "Non renseigné"}
+                  {modalState.consultation.motif || t.agendaConsult.origine.nonRenseigne}
                 </p>
               </div>
 
               {modalState.consultation.observations && (
                 <div>
-                  <Label className="text-xs text-muted-foreground uppercase font-semibold">Observations</Label>
+                  <Label className="text-xs text-muted-foreground uppercase font-semibold">{t.agendaConsult.origine.observations}</Label>
                   <p className="mt-1 rounded-lg border border-border/60 bg-muted/10 p-2.5 text-xs text-foreground whitespace-pre-wrap">
                     {modalState.consultation.observations}
                   </p>
@@ -87,7 +90,7 @@ export function RendezVousConsultationOrigineModal({
 
               {modalState.consultation.diagnostic && (
                 <div>
-                  <Label className="text-xs text-muted-foreground uppercase font-semibold">Diagnostic</Label>
+                  <Label className="text-xs text-muted-foreground uppercase font-semibold">{t.agendaConsult.diagnosticTitre}</Label>
                   <p className="mt-1 rounded-lg border border-border/60 bg-muted/10 p-2.5 text-xs text-foreground whitespace-pre-wrap font-medium">
                     {modalState.consultation.diagnostic}
                   </p>
@@ -96,7 +99,7 @@ export function RendezVousConsultationOrigineModal({
 
               {modalState.consultation.compte_rendu && (
                 <div>
-                  <Label className="text-xs text-muted-foreground uppercase font-semibold">Compte-rendu</Label>
+                  <Label className="text-xs text-muted-foreground uppercase font-semibold">{t.agendaConsult.origine.compteRendu}</Label>
                   <p className="mt-1 rounded-lg border border-border/60 bg-muted/10 p-2.5 text-xs text-foreground whitespace-pre-wrap">
                     {modalState.consultation.compte_rendu}
                   </p>
@@ -107,11 +110,11 @@ export function RendezVousConsultationOrigineModal({
             <div className="pt-3 border-t border-border/60">
               <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-2 flex items-center gap-1.5">
                 <FileSignature className="size-4 text-primary" />
-                Ordonnances délivrées lors de la consultation d&apos;origine
+                {t.agendaConsult.origine.ordonnancesDelivrees}
               </h4>
               {modalState.ordonnances.length === 0 ? (
                 <p className="text-xs text-muted-foreground italic">
-                  Aucune ordonnance rédigée lors de cette consultation.
+                  {t.agendaConsult.origine.aucuneOrdonnance}
                 </p>
               ) : (
                 <div className="space-y-2">
@@ -119,22 +122,22 @@ export function RendezVousConsultationOrigineModal({
                     <div key={ord.id} className="rounded-xl border border-border/70 bg-card p-3 text-xs space-y-1.5">
                       <div className="flex justify-between items-center font-bold text-foreground">
                         <span className="font-mono text-primary bg-primary/10 px-2 py-0.5 rounded border border-primary/20">
-                          {ord.numero || `Ordonnance n°${ord.id}`}
+                          {ord.numero || `${t.agendaConsult.origine.ordonnanceNo}${ord.id}`}
                         </span>
                         <span className="text-muted-foreground font-normal">
-                          {new Date(ord.date_creation).toLocaleDateString("fr-FR")}
+                          {new Date(ord.date_creation).toLocaleDateString(locale)}
                         </span>
                       </div>
                       <div>
-                        <span className="font-semibold text-muted-foreground">Médicaments :</span>
+                        <span className="font-semibold text-muted-foreground">{t.agendaConsult.origine.medicaments}</span>
                         <div className="font-mono text-foreground mt-0.5 whitespace-pre-wrap">{ord.medicaments}</div>
                       </div>
                       <div>
-                        <span className="font-semibold text-muted-foreground">Posologie :</span>{" "}
+                        <span className="font-semibold text-muted-foreground">{t.agendaConsult.origine.posologie}</span>{" "}
                         <span className="text-foreground">{ord.posologie}</span>
                       </div>
                       <div>
-                        <span className="font-semibold text-muted-foreground">Durée :</span>{" "}
+                        <span className="font-semibold text-muted-foreground">{t.agendaConsult.origine.duree}</span>{" "}
                         <span className="text-foreground">{ord.duree}</span>
                       </div>
                     </div>
@@ -145,13 +148,13 @@ export function RendezVousConsultationOrigineModal({
           </div>
         ) : (
           <div className="py-8 text-center text-xs text-muted-foreground">
-            Détails de consultation indisponibles.
+            {t.agendaConsult.origine.indisponible}
           </div>
         )}
 
         <div className="flex justify-end pt-4 mt-4 border-t border-border/60">
           <Button type="button" variant="outline" onClick={onClose}>
-            Fermer
+            {t.commun.fermer}
           </Button>
         </div>
       </div>

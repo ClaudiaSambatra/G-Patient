@@ -14,6 +14,7 @@ import {
   ChevronUp,
 } from "lucide-react"
 import { Ordonnance, getAge } from "./types"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 interface OrdonnancesTableProps {
   filteredOrdonnances: Ordonnance[]
@@ -40,28 +41,30 @@ export function OrdonnancesTable({
   onOpenEdit,
   onOpenCancel,
 }: OrdonnancesTableProps) {
+  const { t, langue } = useI18n()
+  const locale = langue === "mg" ? "mg-MG" : langue === "en" ? "en-US" : "fr-FR"
   return (
     <Card className="border-border/80 shadow-xs rounded-lg overflow-hidden">
       <CardHeader className="border-b border-border/60 bg-muted/20 py-3.5 px-6 flex flex-row items-center justify-between">
         <CardTitle className="text-base font-semibold">
-          Registre officiel des ordonnances
+          {t.ordonnances.table.registre}
         </CardTitle>
         <span className="text-xs text-muted-foreground">
-          {filteredOrdonnances.length} ordonnances
+          {filteredOrdonnances.length} {t.ordonnances.table.nombre}
         </span>
       </CardHeader>
       <CardContent className="p-0">
         {isLoading ? (
           <div className="py-12 text-center text-sm text-muted-foreground">
             <RefreshCw className="mx-auto size-5 animate-spin mb-2 text-primary" />
-            Chargement des ordonnances...
+            {t.ordonnances.table.chargement}
           </div>
         ) : filteredOrdonnances.length === 0 ? (
           <div className="py-16 text-center text-sm text-muted-foreground">
             <FileSignature className="mx-auto size-10 mb-2 opacity-30" />
-            <p className="font-medium text-foreground">Aucune ordonnance trouvée</p>
+            <p className="font-medium text-foreground">{t.ordonnances.table.aucune}</p>
             <p className="text-xs text-muted-foreground mt-1">
-              Les ordonnances rédigées lors des consultations apparaîtront ici.
+              {t.ordonnances.table.aucuneAide}
             </p>
           </div>
         ) : (
@@ -69,12 +72,12 @@ export function OrdonnancesTable({
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="border-b border-border/60 bg-muted/30 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  <th className="py-3 px-6">N° Ordonnance</th>
-                  <th className="py-3 px-4">Date</th>
-                  <th className="py-3 px-4">Patient</th>
-                  <th className="py-3 px-4">Médecin Prescripteur</th>
-                  <th className="py-3 px-4">Prescription</th>
-                  <th className="py-3 px-6 text-right">Actions</th>
+                  <th className="py-3 px-6">{t.ordonnances.table.numero}</th>
+                  <th className="py-3 px-4">{t.commun.date}</th>
+                  <th className="py-3 px-4">{t.commun.patient}</th>
+                  <th className="py-3 px-4">{t.ordonnances.table.prescripteur}</th>
+                  <th className="py-3 px-4">{t.ordonnances.table.prescription}</th>
+                  <th className="py-3 px-6 text-right">{t.commun.actions}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/40">
@@ -104,7 +107,7 @@ export function OrdonnancesTable({
                       <td className="py-3 px-4 whitespace-nowrap">
                         <span className="flex items-center gap-1.5 text-foreground text-xs font-medium">
                           <Calendar className="size-3.5 text-muted-foreground" />
-                          {new Date(ord.date_creation).toLocaleDateString("fr-FR")}
+                          {new Date(ord.date_creation).toLocaleDateString(locale)}
                         </span>
                       </td>
 
@@ -118,7 +121,7 @@ export function OrdonnancesTable({
                         </div>
                         {ord.patient_date_naissance && (
                           <span className="text-[11px] text-muted-foreground pl-5">
-                            {getAge(ord.patient_date_naissance)}
+                            {getAge(ord.patient_date_naissance, t.ordonnances.ans)}
                           </span>
                         )}
                       </td>
@@ -152,7 +155,7 @@ export function OrdonnancesTable({
                                 ))}
                                 {ord.lignes.length > 2 && (
                                   <span className="text-[10px] text-muted-foreground">
-                                    +{ord.lignes.length - 2} autres
+                                    +{ord.lignes.length - 2} {t.ordonnances.table.autres}
                                   </span>
                                 )}
                               </div>
@@ -168,8 +171,8 @@ export function OrdonnancesTable({
                                   <ChevronDown className="size-3" />
                                 )}
                                 {isExpanded
-                                  ? "Masquer détails"
-                                  : "Voir lignes détaillées"}
+                                  ? t.ordonnances.table.masquerDetails
+                                  : t.ordonnances.table.voirLignes}
                               </button>
                             </div>
                           ) : (
@@ -221,7 +224,7 @@ export function OrdonnancesTable({
                             size="sm"
                             variant="outline"
                             onClick={() => onPrint(ord)}
-                            title="Imprimer l'ordonnance A4"
+                            title={t.ordonnances.table.imprimer}
                             className="h-8 w-8 p-0 border-border bg-card hover:bg-muted text-foreground"
                           >
                             <Printer className="size-3.5 text-primary" />
@@ -235,7 +238,7 @@ export function OrdonnancesTable({
                                 size="sm"
                                 variant="outline"
                                 onClick={() => onOpenHistory(ord)}
-                                title="Consulter l'historique d'audit des modifications"
+                                title={t.ordonnances.table.historique}
                                 className="h-8 w-8 p-0 border-border bg-card hover:bg-amber-50 dark:hover:bg-amber-950/30 text-amber-600"
                               >
                                 <History className="size-3.5" />
@@ -248,7 +251,7 @@ export function OrdonnancesTable({
                               size="sm"
                               variant="outline"
                               onClick={() => onOpenEdit(ord)}
-                              title="Corriger l'ordonnance"
+                              title={t.ordonnances.table.corriger}
                               className="h-8 w-8 p-0 border-border bg-card hover:bg-muted text-foreground"
                             >
                               <Pencil className="size-3.5 text-blue-600" />
@@ -261,7 +264,7 @@ export function OrdonnancesTable({
                               size="sm"
                               variant="outline"
                               onClick={() => onOpenCancel(ord)}
-                              title="Annuler formellement l'ordonnance"
+                              title={t.ordonnances.table.annuler}
                               className="h-8 w-8 p-0 border-border bg-card hover:bg-red-50 dark:hover:bg-red-950/30 text-destructive"
                             >
                               <Ban className="size-3.5" />

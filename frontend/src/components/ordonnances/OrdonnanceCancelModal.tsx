@@ -3,6 +3,7 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Ban, XCircle } from "lucide-react"
 import { Ordonnance } from "./types"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 interface OrdonnanceCancelModalProps {
   isOpen: boolean
@@ -23,6 +24,7 @@ export function OrdonnanceCancelModal({
   onSubmit,
   isPending,
 }: OrdonnanceCancelModalProps) {
+  const { t } = useI18n()
   if (!isOpen || !ordonnance) return null
 
   return (
@@ -30,7 +32,7 @@ export function OrdonnanceCancelModal({
       <div className="w-full max-w-md rounded-xl border border-destructive/40 bg-card p-6 shadow-2xl">
         <div className="flex items-center justify-between border-b border-border/60 pb-3">
           <h3 className="text-base font-bold text-destructive flex items-center gap-2">
-            <Ban className="size-5" /> Annuler l&apos;ordonnance {ordonnance.numero}
+            <Ban className="size-5" /> {t.ordonnances.annulation.titre} {ordonnance.numero}
           </h3>
           <button
             onClick={onClose}
@@ -42,16 +44,15 @@ export function OrdonnanceCancelModal({
 
         <form onSubmit={onSubmit} className="mt-4 space-y-4">
           <p className="text-xs text-muted-foreground">
-            Cette action marquera l&apos;ordonnance comme annulée. Un motif obligatoire
-            doit être consigné.
+            {t.ordonnances.annulation.explication}
           </p>
 
           <div className="space-y-1">
-            <Label className="text-xs font-semibold">Motif d&apos;annulation *</Label>
+            <Label className="text-xs font-semibold">{t.ordonnances.annulation.motif}</Label>
             <Textarea
               required
               rows={3}
-              placeholder="Ex : Erreur de diagnostic, prescription remplacée par un autre protocole..."
+              placeholder={t.ordonnances.annulation.placeholderMotif}
               value={motif}
               onChange={(e) => setMotif(e.target.value)}
               className="rounded-xl text-xs"
@@ -65,14 +66,14 @@ export function OrdonnanceCancelModal({
               onClick={onClose}
               className="rounded-xl text-xs"
             >
-              Retour
+              {t.ordonnances.annulation.retour}
             </Button>
             <Button
               type="submit"
               disabled={isPending || !motif.trim()}
               className="bg-destructive hover:bg-destructive/90 text-destructive-foreground font-semibold rounded-xl text-xs"
             >
-              {isPending ? "Annulation..." : "Confirmer l'annulation"}
+              {isPending ? t.ordonnances.annulation.enCours : t.ordonnances.annulation.confirmer}
             </Button>
           </div>
         </form>

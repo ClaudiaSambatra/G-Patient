@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { Pill, PencilSimple } from "@phosphor-icons/react"
 import { StockMedicament, formatAriary } from "@/components/stocks/types"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 // Recherche insensible aux majuscules et aux accents (« paracetamol » trouve « Paracétamol »)
 const normaliser = (texte: string) =>
@@ -20,6 +21,8 @@ interface MedicamentComboboxProps {
  * correspondants (avec le stock), ou garde son texte pour un achat en pharmacie extérieure.
  */
 export function MedicamentCombobox({ id, value, stockId, catalogue, onChoisirStock, onTexteLibre }: MedicamentComboboxProps) {
+  const { t, langue } = useI18n()
+  const locale = langue === "mg" ? "mg-MG" : langue === "en" ? "en-US" : "fr-FR"
   const [ouvert, setOuvert] = useState(false)
   const [actif, setActif] = useState(0)
 
@@ -51,7 +54,7 @@ export function MedicamentCombobox({ id, value, stockId, catalogue, onChoisirSto
         role="combobox"
         aria-expanded={ouvert}
         aria-controls={`${id}-liste`}
-        placeholder="Tapez le nom, ex : Amoxicilline"
+        placeholder={t.ordonnances.combobox.placeholder}
         value={value}
         onFocus={() => setOuvert(true)}
         onBlur={() => setOuvert(false)}
@@ -82,7 +85,7 @@ export function MedicamentCombobox({ id, value, stockId, catalogue, onChoisirSto
       />
       {medLie && (
         <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded bg-primary/10 px-1.5 py-0.5 text-[10px] font-semibold text-primary">
-          Cabinet
+          {t.ordonnances.combobox.cabinet}
         </span>
       )}
 
@@ -113,7 +116,7 @@ export function MedicamentCombobox({ id, value, stockId, catalogue, onChoisirSto
                 <Pill size={16} className="shrink-0 text-primary" />
                 <span className="flex-1 truncate">{m.libelle}</span>
                 <span className={`shrink-0 text-xs ${rupture ? "text-red-600" : m.en_alerte ? "text-amber-700" : "text-muted-foreground"}`}>
-                  {rupture ? "rupture" : `${m.quantite} en stock · ${formatAriary(m.prix_unitaire)}`}
+                  {rupture ? t.ordonnances.combobox.rupture : `${m.quantite} ${t.ordonnances.lignes.enStock} · ${formatAriary(m.prix_unitaire, locale)}`}
                 </span>
               </li>
             )
@@ -132,7 +135,7 @@ export function MedicamentCombobox({ id, value, stockId, catalogue, onChoisirSto
               }`}
             >
               <PencilSimple size={16} className="shrink-0" />
-              Utiliser « {value.trim()} » (pharmacie extérieure)
+              {t.ordonnances.combobox.utiliser.replace("{nom}", value.trim())}
             </li>
           )}
         </ul>

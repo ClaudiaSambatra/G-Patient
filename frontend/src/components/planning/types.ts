@@ -46,14 +46,7 @@ export interface Remplacant {
   meme_specialite: boolean
 }
 
-export const JOURS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"]
-
-export const TYPES_ABSENCE = [
-  { value: "CONGE", label: "Congé" },
-  { value: "FORMATION", label: "Formation" },
-  { value: "MALADIE", label: "Maladie" },
-  { value: "AUTRE", label: "Autre" },
-]
+export const TYPES_ABSENCE = ["CONGE", "FORMATION", "MALADIE", "AUTRE"] as const
 
 export function messageErreur(err: unknown, defaut: string): string {
   const data = (err as { response?: { data?: Record<string, unknown> } })?.response?.data
@@ -63,8 +56,8 @@ export function messageErreur(err: unknown, defaut: string): string {
   return valeurs.length ? valeurs.map(String).join(" ") : defaut
 }
 
-export const formatDate = (iso: string) =>
-  new Date(iso + (iso.length === 10 ? "T00:00:00" : "")).toLocaleDateString("fr-FR", {
+export const formatDate = (iso: string, locale = "fr-FR") =>
+  new Date(iso + (iso.length === 10 ? "T00:00:00" : "")).toLocaleDateString(locale, {
     weekday: "short",
     day: "numeric",
     month: "short",
@@ -89,5 +82,5 @@ export interface Garde {
 }
 
 // « 18:00 → 08:00 (lendemain) » à partir des heures renvoyées par l'API (HH:MM:SS)
-export const plageGarde = (g: Garde) =>
-  `${g.heure_debut.slice(0, 5)} → ${g.heure_fin.slice(0, 5)}${g.finit_le_lendemain ? " (lendemain)" : ""}`
+export const plageGarde = (g: Garde, lendemain: string) =>
+  `${g.heure_debut.slice(0, 5)} → ${g.heure_fin.slice(0, 5)}${g.finit_le_lendemain ? ` ${lendemain}` : ""}`

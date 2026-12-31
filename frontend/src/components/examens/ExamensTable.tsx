@@ -10,6 +10,7 @@ import {
 } from "@phosphor-icons/react"
 import { DemandeExamen } from "./types"
 import { ExamenTableRow } from "./ExamenTableRow"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 interface ExamensTableProps {
   demandesList: DemandeExamen[]
@@ -42,6 +43,7 @@ export function ExamensTable({
   onOpenEdit,
   onOpenCancel,
 }: ExamensTableProps) {
+  const { t } = useI18n()
   return (
     <Card className="rounded-xl border-border/80 shadow-xs overflow-hidden">
       <CardHeader className="p-3 sm:px-4 sm:py-3 border-b border-border/60 bg-muted/20">
@@ -58,19 +60,19 @@ export function ExamensTable({
             )}
             <span>
               {filterCategorie === "BIOLOGIE"
-                ? "Analyses de laboratoire prescrites"
+                ? t.examens.table.titreBio
                 : filterCategorie === "IMAGERIE"
-                ? "Examens radiologiques prescrits"
+                ? t.examens.table.titreImg
                 : filterCategorie === "AUTRE"
-                ? "Autres explorations médicales"
-                : "Registre des demandes d'examens"}
+                ? t.examens.table.titreAutre
+                : t.examens.table.titreTous}
             </span>
             <Badge variant="secondary" className="text-xs font-semibold">
               {demandesList.length}
             </Badge>
           </CardTitle>
           <span className="text-xs text-muted-foreground hidden sm:inline">
-            Cliquez sur une ligne pour afficher les détails et instructions
+            {t.examens.table.aide}
           </span>
         </div>
       </CardHeader>
@@ -83,7 +85,7 @@ export function ExamensTable({
               weight="duotone"
               className="animate-spin text-primary"
             />
-            <span>Chargement des demandes d&apos;examens...</span>
+            <span>{t.examens.table.chargement}</span>
           </div>
         ) : demandesList.length === 0 ? (
           <div className="py-16 px-4 text-center text-muted-foreground text-sm flex flex-col items-center justify-center">
@@ -96,13 +98,13 @@ export function ExamensTable({
             </div>
             <p className="font-semibold text-foreground text-base">
               {filterCategorie === "BIOLOGIE"
-                ? "Aucune analyse de laboratoire trouvée"
-                : "Aucune demande d'examens trouvée"}
+                ? t.examens.table.aucuneBio
+                : t.examens.table.aucune}
             </p>
             <p className="text-xs text-muted-foreground mt-1 max-w-sm">
               {hasActiveFilters
-                ? "Aucun résultat ne correspond à vos filtres de recherche. Essayez d'élargir vos critères."
-                : "Aucune prescription d'examen n'a encore été enregistrée."}
+                ? t.examens.table.aucunResultatFiltres
+                : t.examens.table.aucunePrescription}
             </p>
             {hasActiveFilters && (
               <Button
@@ -112,7 +114,7 @@ export function ExamensTable({
                 className="mt-4 rounded-xl text-xs gap-1.5"
               >
                 <X size={14} weight="bold" />
-                Effacer les filtres
+                {t.examens.table.effacerFiltres}
               </Button>
             )}
           </div>
@@ -122,17 +124,17 @@ export function ExamensTable({
               <thead>
                 <tr className="border-b border-border/60 bg-muted/40 text-[11px] font-semibold uppercase text-muted-foreground tracking-wider">
                   <th className="py-3 px-4 w-12 text-center">#</th>
-                  <th className="py-3 px-4">Numéro</th>
-                  <th className="py-3 px-4">Statut</th>
-                  <th className="py-3 px-4">Patient</th>
-                  <th className="py-3 px-4">Médecin prescripteur</th>
+                  <th className="py-3 px-4">{t.examens.table.numero}</th>
+                  <th className="py-3 px-4">{t.commun.statut}</th>
+                  <th className="py-3 px-4">{t.commun.patient}</th>
+                  <th className="py-3 px-4">{t.examens.table.prescripteur}</th>
                   <th className="py-3 px-4">
                     {filterCategorie === "BIOLOGIE"
-                      ? "Analyses prescrites"
-                      : "Examens prescrits"}
+                      ? t.examens.table.analysesPrescrites
+                      : t.examens.table.examensPrescrits}
                   </th>
-                  <th className="py-3 px-4">Date</th>
-                  <th className="py-3 px-4 text-right">Actions</th>
+                  <th className="py-3 px-4">{t.commun.date}</th>
+                  <th className="py-3 px-4 text-right">{t.commun.actions}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/40">

@@ -3,6 +3,7 @@
 import { AlertTriangle } from "lucide-react"
 import { CurrentUser } from "@/components/sidebar"
 import { Medecin, RendezVous, TIME_SLOTS_30MIN } from "./types"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 interface RendezVousCalendarDayViewProps {
   calendarDate: Date
@@ -23,6 +24,8 @@ export function RendezVousCalendarDayView({
   onSlotClick,
   onOpenConsultation,
 }: RendezVousCalendarDayViewProps) {
+  const { t, langue } = useI18n()
+  const locale = langue === "mg" ? "mg-MG" : langue === "en" ? "en-US" : "fr-FR"
   const visibleDoctors = medecinsData.filter(
     (m) => currentUser?.role !== "MEDECIN" || m.id === currentUser.medecin_id
   )
@@ -31,7 +34,7 @@ export function RendezVousCalendarDayView({
   return (
     <div className="min-w-[700px]">
       <div className="grid grid-cols-[80px_repeat(auto-fit,minmax(180px,1fr))] border-b border-border/60 pb-2">
-        <div className="text-xs font-bold text-muted-foreground text-center">Créneau</div>
+        <div className="text-xs font-bold text-muted-foreground text-center">{t.agenda.calendrier.creneau}</div>
         {visibleDoctors.map((m) => (
           <div key={m.id} className="text-xs font-bold text-center px-2">
             <div>
@@ -40,7 +43,7 @@ export function RendezVousCalendarDayView({
             <div className="text-[10px] text-muted-foreground font-normal">{m.specialite}</div>
             {m.absent_aujourdhui && dateSelectedStr === todayStr && (
               <span className="inline-block mt-0.5 text-[9px] font-bold bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-400 px-1.5 rounded">
-                Absent aujourd&apos;hui
+                {t.agenda.calendrier.absentAujourdhui}
               </span>
             )}
           </div>
@@ -86,7 +89,7 @@ export function RendezVousCalendarDayView({
                   {hasConflict && (
                     <div className="mb-1 rounded bg-rose-600 px-1.5 py-0.5 text-[10px] font-bold text-white flex items-center gap-1 shadow-xs animate-pulse">
                       <AlertTriangle className="size-3 shrink-0" />
-                      Conflit : 2 RDV à la même heure impossible !
+                      {t.agenda.calendrier.conflit}
                     </div>
                   )}
 
@@ -122,12 +125,12 @@ export function RendezVousCalendarDayView({
                       >
                         <div className="font-bold flex items-center justify-between">
                           <span>
-                            {new Date(rdv.date_heure).toLocaleTimeString("fr-FR", {
+                            {new Date(rdv.date_heure).toLocaleTimeString(locale, {
                               hour: "2-digit",
                               minute: "2-digit",
                             })}
                           </span>
-                          <span className="text-[9px] uppercase font-bold">{rdv.statut}</span>
+                          <span className="text-[9px] uppercase font-bold">{t.agenda.statuts[rdv.statut] ?? rdv.statut}</span>
                         </div>
                         <div className="font-semibold truncate">{rdv.patient_nom}</div>
                         {rdv.motif && <div className="text-[10px] truncate opacity-80">{rdv.motif}</div>}

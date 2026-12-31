@@ -3,6 +3,7 @@
 import { CheckCircle2, XCircle, Printer } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { EncaissementModalState } from "./types"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 interface RendezVousEncaissementModalProps {
   modalState: EncaissementModalState | null
@@ -21,6 +22,8 @@ export function RendezVousEncaissementModal({
   onPrintRecu,
   onRefetch,
 }: RendezVousEncaissementModalProps) {
+  const { t, langue } = useI18n()
+  const locale = langue === "mg" ? "mg-MG" : langue === "en" ? "en-US" : "fr-FR"
   if (!modalState?.isOpen) return null
 
   return (
@@ -29,7 +32,7 @@ export function RendezVousEncaissementModal({
         <div className="flex items-center justify-between border-b border-border/60 pb-3">
           <h3 className="text-base font-bold flex items-center gap-2">
             <CheckCircle2 className="size-5 text-emerald-600" />
-            {modalState.isPaid ? "Paiement encaissé" : "Encaissement des frais de consultation"}
+            {modalState.isPaid ? t.agendaForm.encaissement.titrePaye : t.agendaForm.encaissement.titre}
           </h3>
           <button
             type="button"
@@ -43,17 +46,17 @@ export function RendezVousEncaissementModal({
         <div className="mt-4 space-y-3">
           <div className="rounded-xl border border-border/80 bg-muted/20 p-4">
             <div className="flex justify-between text-xs text-muted-foreground">
-              <span>Patient</span>
+              <span>{t.commun.patient}</span>
               <span className="font-semibold text-foreground">{modalState.patientNom}</span>
             </div>
             <div className="flex justify-between text-xs text-muted-foreground mt-2">
-              <span>Désignation</span>
-              <span className="font-medium text-foreground">Frais de consultation</span>
+              <span>{t.agendaForm.encaissement.designation}</span>
+              <span className="font-medium text-foreground">{t.agendaForm.encaissement.fraisConsultation}</span>
             </div>
             <div className="flex justify-between items-center text-sm mt-3 pt-3 border-t border-border/60">
-              <span className="font-semibold text-foreground">Montant à régler</span>
+              <span className="font-semibold text-foreground">{t.agendaForm.encaissement.montant}</span>
               <span className="text-lg font-bold text-primary">
-                {modalState.montant.toLocaleString("fr-FR")} Ar
+                {modalState.montant.toLocaleString(locale)} Ar
               </span>
             </div>
           </div>
@@ -62,15 +65,15 @@ export function RendezVousEncaissementModal({
             <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-800 dark:bg-emerald-950/40 dark:border-emerald-900/60 dark:text-emerald-300">
               <p className="font-semibold flex items-center gap-1.5">
                 <CheckCircle2 className="size-4 text-emerald-600 shrink-0" />
-                Paiement enregistré avec succès !
+                {t.agendaForm.encaissement.enregistre}
               </p>
               <p className="mt-1 text-[11px] opacity-90">
-                Le rendez-vous est maintenant confirmé. Vous pouvez imprimer le reçu officiel pour le patient.
+                {t.agendaForm.encaissement.confirme}
               </p>
             </div>
           ) : (
             <p className="text-xs text-muted-foreground">
-              Le patient paie les frais de consultation à l&apos;accueil. L&apos;encaissement confirmera automatiquement le rendez-vous.
+              {t.agendaForm.encaissement.explication}
             </p>
           )}
         </div>
@@ -84,7 +87,7 @@ export function RendezVousEncaissementModal({
                 className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold flex items-center gap-1.5"
               >
                 <Printer className="size-4" />
-                Imprimer le reçu
+                {t.agendaForm.encaissement.imprimerRecu}
               </Button>
               <Button
                 type="button"
@@ -94,13 +97,13 @@ export function RendezVousEncaissementModal({
                   onRefetch()
                 }}
               >
-                Fermer
+                {t.commun.fermer}
               </Button>
             </>
           ) : (
             <>
               <Button type="button" variant="outline" onClick={onClose}>
-                Plus tard
+                {t.agendaForm.encaissement.plusTard}
               </Button>
               <Button
                 type="button"
@@ -109,7 +112,7 @@ export function RendezVousEncaissementModal({
                 className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold flex items-center gap-1.5"
               >
                 <CheckCircle2 className="size-4" />
-                {isEncaisserPending ? "Encaissement..." : "Encaisser maintenant"}
+                {isEncaisserPending ? t.agendaForm.encaissement.enCours : t.agendaForm.encaissement.maintenant}
               </Button>
             </>
           )}
