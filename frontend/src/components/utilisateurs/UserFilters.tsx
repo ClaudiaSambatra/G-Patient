@@ -1,4 +1,5 @@
 import { Search, Stethoscope, Briefcase, Shield } from "lucide-react"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 interface UserFiltersProps {
   search: string
@@ -17,6 +18,7 @@ export function UserFilters({
   statusFilter,
   onStatusFilterChange,
 }: UserFiltersProps) {
+  const { t } = useI18n()
   return (
     <div className="rounded-lg border border-border/80 bg-card p-4 shadow-xs flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
       {/* Recherche textuelle */}
@@ -25,7 +27,7 @@ export function UserFilters({
         <input
           type="text"
           id="input-search-users"
-          placeholder="Rechercher par nom, prénom, email, identifiant..."
+          placeholder={t.utilisateurs.filtres.recherche}
           value={search}
           onChange={(e) => onSearchChange(e.target.value)}
           className="h-10 w-full rounded-xl border border-border bg-background pl-10 pr-4 text-sm placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
@@ -44,7 +46,7 @@ export function UserFilters({
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            Tous les rôles
+            {t.utilisateurs.filtres.tousRoles}
           </button>
           <button
             onClick={() => onRoleFilterChange("MEDECIN")}
@@ -54,7 +56,7 @@ export function UserFilters({
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            <Stethoscope className="size-3" /> Médecins
+            <Stethoscope className="size-3" /> {t.utilisateurs.stats.medecins}
           </button>
           <button
             onClick={() => onRoleFilterChange("SECRETAIRE")}
@@ -64,7 +66,7 @@ export function UserFilters({
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            <Briefcase className="size-3" /> Secrétaires
+            <Briefcase className="size-3" /> {t.utilisateurs.stats.secretaires}
           </button>
           <button
             onClick={() => onRoleFilterChange("ADMIN")}
@@ -74,7 +76,7 @@ export function UserFilters({
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            <Shield className="size-3" /> Admins
+            <Shield className="size-3" /> {t.utilisateurs.stats.admins}
           </button>
         </div>
 
@@ -84,9 +86,9 @@ export function UserFilters({
           onChange={(e) => onStatusFilterChange(e.target.value)}
           className="h-9 rounded-xl border border-border bg-background px-3 text-xs font-medium text-foreground focus:border-primary focus:outline-none cursor-pointer"
         >
-          <option value="">Tous les statuts</option>
-          <option value="true">Actifs uniquement</option>
-          <option value="false">Inactifs uniquement</option>
+          <option value="">{t.utilisateurs.filtres.tousStatuts}</option>
+          <option value="true">{t.utilisateurs.filtres.actifsSeulement}</option>
+          <option value="false">{t.utilisateurs.filtres.inactifsSeulement}</option>
         </select>
       </div>
     </div>

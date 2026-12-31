@@ -1,6 +1,7 @@
 import { RefreshCw, Users, Shield, Stethoscope, Briefcase, Mail, Phone, Edit3, Power, Trash2 } from "lucide-react"
 import { Utilisateur, UserListResponse } from "./types"
 import { CurrentUser } from "@/components/sidebar"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 interface UsersTableProps {
   usersData?: UserListResponse
@@ -19,18 +20,20 @@ export function UsersTable({
   onToggleActive,
   onDeleteUser,
 }: UsersTableProps) {
+  const { t, langue } = useI18n()
+  const locale = langue === "mg" ? "mg-MG" : langue === "en" ? "en-US" : "fr-FR"
   return (
     <div className="rounded-lg border border-border/80 bg-card shadow-xs overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full text-left text-sm" id="table-users">
           <thead>
             <tr className="border-b border-border/60 bg-muted/40 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              <th className="py-3.5 pl-6 pr-4">Utilisateur</th>
-              <th className="py-3.5 px-4">Rôle métier</th>
-              <th className="py-3.5 px-4">Coordonnées</th>
-              <th className="py-3.5 px-4">Statut</th>
-              <th className="py-3.5 px-4">Créé le</th>
-              <th className="py-3.5 pl-4 pr-6 text-right">Actions</th>
+              <th className="py-3.5 pl-6 pr-4">{t.utilisateurs.table.utilisateur}</th>
+              <th className="py-3.5 px-4">{t.utilisateurs.table.role}</th>
+              <th className="py-3.5 px-4">{t.utilisateurs.table.coordonnees}</th>
+              <th className="py-3.5 px-4">{t.commun.statut}</th>
+              <th className="py-3.5 px-4">{t.utilisateurs.table.creeLe}</th>
+              <th className="py-3.5 pl-4 pr-6 text-right">{t.commun.actions}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-border/40">
@@ -38,16 +41,16 @@ export function UsersTable({
               <tr>
                 <td colSpan={6} className="py-12 text-center text-muted-foreground">
                   <RefreshCw className="mx-auto size-6 animate-spin mb-2 text-primary" />
-                  Chargement des utilisateurs…
+                  {t.utilisateurs.table.chargement}
                 </td>
               </tr>
             ) : usersData?.results?.length === 0 ? (
               <tr>
                 <td colSpan={6} className="py-16 text-center text-muted-foreground">
                   <Users className="mx-auto size-10 mb-2 opacity-40" />
-                  <p className="font-medium text-foreground">Aucun utilisateur trouvé</p>
+                  <p className="font-medium text-foreground">{t.utilisateurs.table.aucun}</p>
                   <p className="text-xs mt-1">
-                    Modifiez vos critères de recherche ou ajoutez un nouvel utilisateur.
+                    {t.utilisateurs.table.aucunAide}
                   </p>
                 </td>
               </tr>
@@ -87,11 +90,11 @@ export function UsersTable({
                                 {u.first_name} {u.last_name}
                               </span>
                             ) : (
-                              <span className="italic text-muted-foreground">Nom non renseigné</span>
+                              <span className="italic text-muted-foreground">{t.utilisateurs.table.nomNonRenseigne}</span>
                             )}
                             {isSelf && (
                               <span className="rounded-full bg-primary/20 px-2 py-0.5 text-[10px] font-bold text-primary dark:bg-primary/20 dark:text-primary-foreground">
-                                Vous
+                                {t.utilisateurs.table.vous}
                               </span>
                             )}
                           </div>
@@ -107,13 +110,13 @@ export function UsersTable({
                       {u.role === "ADMIN" && (
                         <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary dark:border-primary/30 dark:bg-primary/20 dark:text-primary-foreground">
                           <Shield className="size-3 text-primary" />
-                          Administrateur
+                          {t.utilisateurs.roles.ADMIN}
                         </span>
                       )}
                       {u.role === "MEDECIN" && (
                         <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 dark:border-emerald-900/50 dark:bg-emerald-950/50 dark:text-emerald-300">
                           <Stethoscope className="size-3 text-emerald-500" />
-                          Médecin
+                          {t.utilisateurs.roles.MEDECIN}
                         </span>
                       )}
                       {u.role === "MEDECIN" && u.specialite && (
@@ -122,12 +125,12 @@ export function UsersTable({
                       {u.role === "SECRETAIRE" && (
                         <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700 dark:border-amber-900/50 dark:bg-amber-950/50 dark:text-amber-300">
                           <Briefcase className="size-3 text-amber-500" />
-                          Secrétaire
+                          {t.utilisateurs.roles.SECRETAIRE}
                         </span>
                       )}
                       {u.role === "PATIENT" && (
                         <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
-                          Patient
+                          {t.utilisateurs.roles.PATIENT}
                         </span>
                       )}
                     </td>
@@ -137,7 +140,7 @@ export function UsersTable({
                       <div className="flex flex-col gap-1 text-xs">
                         <div className="flex items-center gap-1.5 text-foreground">
                           <Mail className="size-3.5 text-muted-foreground shrink-0" />
-                          <span className="truncate max-w-[180px]">{u.email || "Non renseigné"}</span>
+                          <span className="truncate max-w-[180px]">{u.email || t.utilisateurs.table.nonRenseigne}</span>
                         </div>
                         {u.telephone && (
                           <div className="flex items-center gap-1.5 text-muted-foreground">
@@ -153,19 +156,19 @@ export function UsersTable({
                       {u.is_active ? (
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400">
                           <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                          Actif
+                          {t.utilisateurs.table.actif}
                         </span>
                       ) : (
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-400">
                           <span className="size-1.5 rounded-full bg-slate-400" />
-                          Suspendu
+                          {t.utilisateurs.table.suspendu}
                         </span>
                       )}
                     </td>
 
                     {/* Date */}
                     <td className="py-4 px-4 text-xs text-muted-foreground whitespace-nowrap">
-                      {new Date(u.date_joined).toLocaleDateString("fr-FR", {
+                      {new Date(u.date_joined).toLocaleDateString(locale, {
                         day: "2-digit",
                         month: "short",
                         year: "numeric",
@@ -177,7 +180,7 @@ export function UsersTable({
                       <div className="inline-flex items-center gap-1">
                         <button
                           onClick={() => onEditUser(u)}
-                          title="Modifier l'utilisateur"
+                          title={t.utilisateurs.table.modifier}
                           id={`btn-edit-user-${u.id}`}
                           className="rounded-lg p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground cursor-pointer"
                         >
@@ -189,10 +192,10 @@ export function UsersTable({
                           disabled={isSelf}
                           title={
                             isSelf
-                              ? "Vous ne pouvez pas désactiver votre propre compte"
+                              ? t.utilisateurs.table.pasDesactiverSoi
                               : u.is_active
-                              ? "Suspendre le compte"
-                              : "Activer le compte"
+                              ? t.utilisateurs.table.suspendre
+                              : t.utilisateurs.table.activer
                           }
                           id={`btn-toggle-active-${u.id}`}
                           className={`rounded-lg p-2 transition-colors cursor-pointer ${
@@ -211,8 +214,8 @@ export function UsersTable({
                           disabled={isSelf}
                           title={
                             isSelf
-                              ? "Vous ne pouvez pas supprimer votre propre compte"
-                              : "Supprimer le compte"
+                              ? t.utilisateurs.table.pasSupprimerSoi
+                              : t.utilisateurs.table.supprimer
                           }
                           id={`btn-delete-user-${u.id}`}
                           className={`rounded-lg p-2 transition-colors cursor-pointer ${

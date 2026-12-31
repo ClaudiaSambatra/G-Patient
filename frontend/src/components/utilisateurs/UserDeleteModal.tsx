@@ -1,5 +1,6 @@
 import { AlertCircle } from "lucide-react"
 import { Utilisateur } from "./types"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 interface UserDeleteModalProps {
   user: Utilisateur | null
@@ -14,6 +15,7 @@ export function UserDeleteModal({
   onConfirm,
   isPending,
 }: UserDeleteModalProps) {
+  const { t } = useI18n()
   if (!user) return null
 
   return (
@@ -24,13 +26,13 @@ export function UserDeleteModal({
             <AlertCircle className="size-6" />
           </div>
           <div>
-            <h3 className="text-lg font-bold text-foreground">Supprimer l&apos;utilisateur ?</h3>
-            <p className="text-xs text-muted-foreground">Cette action est irréversible</p>
+            <h3 className="text-lg font-bold text-foreground">{t.utilisateurs.suppression.titre}</h3>
+            <p className="text-xs text-muted-foreground">{t.utilisateurs.suppression.irreversible}</p>
           </div>
         </div>
 
         <p className="text-sm text-foreground mt-2">
-          Êtes-vous sûr de vouloir supprimer définitivement le compte de{" "}
+          {t.utilisateurs.suppression.confirmation}{" "}
           <span className="font-bold">
             {user.first_name || user.last_name
               ? `${user.first_name} ${user.last_name}`
@@ -40,7 +42,7 @@ export function UserDeleteModal({
         </p>
 
         <p className="text-xs text-muted-foreground mt-2">
-          Toutes les permissions associées à ce compte seront révoquées immédiatement.
+          {t.utilisateurs.suppression.revocation}
         </p>
 
         <div className="flex items-center justify-end gap-3 pt-6">
@@ -49,7 +51,7 @@ export function UserDeleteModal({
             onClick={onClose}
             className="rounded-xl border border-border px-4 py-2 text-sm font-medium text-foreground hover:bg-muted cursor-pointer"
           >
-            Annuler
+            {t.commun.annuler}
           </button>
           <button
             type="button"
@@ -58,7 +60,7 @@ export function UserDeleteModal({
             id="btn-confirm-delete-user"
             className="flex items-center gap-2 rounded-xl bg-destructive px-5 py-2 text-sm font-semibold text-white shadow-md hover:bg-destructive/90 disabled:opacity-50 cursor-pointer"
           >
-            {isPending ? "Suppression…" : "Supprimer définitivement"}
+            {isPending ? t.utilisateurs.suppression.enCours : t.utilisateurs.suppression.definitivement}
           </button>
         </div>
       </div>

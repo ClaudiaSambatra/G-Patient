@@ -464,6 +464,113 @@ export interface DictionnaireI18n {
       erreur: string
     }
   }
+  utilisateurs: {
+    reserveAdmin: string
+    titre: string
+    comptes: string
+    sousTitre: string
+    nouvelUtilisateur: string
+    roles: {
+      ADMIN: string
+      MEDECIN: string
+      SECRETAIRE: string
+      PATIENT: string
+    }
+    stats: {
+      total: string
+      comptesEnregistres: string
+      medecins: string
+      corpsMedical: string
+      secretaires: string
+      accueil: string
+      admins: string
+      accesComplet: string
+      actifs: string
+      inactifs: string
+      operationnels: string
+    }
+    filtres: {
+      recherche: string
+      tousRoles: string
+      tousStatuts: string
+      actifsSeulement: string
+      inactifsSeulement: string
+    }
+    table: {
+      utilisateur: string
+      role: string
+      coordonnees: string
+      creeLe: string
+      chargement: string
+      aucun: string
+      aucunAide: string
+      nomNonRenseigne: string
+      vous: string
+      nonRenseigne: string
+      actif: string
+      suspendu: string
+      modifier: string
+      pasDesactiverSoi: string
+      suspendre: string
+      activer: string
+      pasSupprimerSoi: string
+      supprimer: string
+    }
+    form: {
+      creerTitre: string
+      creerSousTitre: string
+      roleAcces: string
+      medecinDesc: string
+      secretaireDesc: string
+      adminDesc: string
+      identifiant: string
+      emailObligatoire: string
+      email: string
+      prenom: string
+      nom: string
+      telephone: string
+      specialite: string
+      placeholderSpecialite: string
+      numeroOrdre: string
+      placeholderNumeroOrdre: string
+      motDePasse: string
+      genererMotDePasse: string
+      copie: string
+      placeholderMotDePasse: string
+      copierMotDePasse: string
+      activerImmediatement: string
+      creationEnCours: string
+      creerCompte: string
+      modifierTitre: string
+      modifierSousTitre: string
+      roleMetier: string
+      fixeCreation: string
+      roleActuel: string
+      roleNonModifiable: string
+      compteActif: string
+      enregistrement: string
+      sauvegarder: string
+    }
+    suppression: {
+      titre: string
+      irreversible: string
+      confirmation: string
+      revocation: string
+      enCours: string
+      definitivement: string
+    }
+    messages: {
+      cree: string
+      erreurCreation: string
+      misAJour: string
+      erreurModification: string
+      compteActive: string
+      compteDesactive: string
+      erreurStatut: string
+      supprime: string
+      erreurSuppression: string
+    }
+  }
   pages: {
     dashboardTitre: string
     consultationsTitre: string
@@ -799,6 +906,113 @@ export const DICTIONNAIRES: Record<Langue, DictionnaireI18n> = {
         erreur: "Impossible de réaffecter ce rendez-vous.",
       },
     },
+    utilisateurs: {
+      reserveAdmin: "Cet espace de gestion des comptes est strictement réservé aux Administrateurs du système.",
+      titre: "Gestion des comptes utilisateurs",
+      comptes: "comptes",
+      sousTitre: "Créez des accès, attribuez les rôles métier et pilotez les autorisations du personnel.",
+      nouvelUtilisateur: "Nouvel utilisateur",
+      roles: {
+        ADMIN: "Administrateur",
+        MEDECIN: "Médecin",
+        SECRETAIRE: "Secrétaire",
+        PATIENT: "Patient",
+      },
+      stats: {
+        total: "Total",
+        comptesEnregistres: "Comptes enregistrés",
+        medecins: "Médecins",
+        corpsMedical: "Corps médical",
+        secretaires: "Secrétaires",
+        accueil: "Accueil & Réception",
+        admins: "Admins",
+        accesComplet: "Accès complet",
+        actifs: "Actifs",
+        inactifs: "inactif(s)",
+        operationnels: "Comptes opérationnels",
+      },
+      filtres: {
+        recherche: "Rechercher par nom, prénom, email, identifiant...",
+        tousRoles: "Tous les rôles",
+        tousStatuts: "Tous les statuts",
+        actifsSeulement: "Actifs uniquement",
+        inactifsSeulement: "Inactifs uniquement",
+      },
+      table: {
+        utilisateur: "Utilisateur",
+        role: "Rôle métier",
+        coordonnees: "Coordonnées",
+        creeLe: "Créé le",
+        chargement: "Chargement des utilisateurs…",
+        aucun: "Aucun utilisateur trouvé",
+        aucunAide: "Modifiez vos critères de recherche ou ajoutez un nouvel utilisateur.",
+        nomNonRenseigne: "Nom non renseigné",
+        vous: "Vous",
+        nonRenseigne: "Non renseigné",
+        actif: "Actif",
+        suspendu: "Suspendu",
+        modifier: "Modifier l'utilisateur",
+        pasDesactiverSoi: "Vous ne pouvez pas désactiver votre propre compte",
+        suspendre: "Suspendre le compte",
+        activer: "Activer le compte",
+        pasSupprimerSoi: "Vous ne pouvez pas supprimer votre propre compte",
+        supprimer: "Supprimer le compte",
+      },
+      form: {
+        creerTitre: "Créer un utilisateur",
+        creerSousTitre: "Définissez les accès et le rôle du nouvel agent hospitalier",
+        roleAcces: "Rôle & Niveau d'accès *",
+        medecinDesc: "Consultations, ordonnances",
+        secretaireDesc: "Patients, rendez-vous",
+        adminDesc: "Gestion complète & comptes",
+        identifiant: "Identifiant de connexion *",
+        emailObligatoire: "Adresse email *",
+        email: "Adresse email",
+        prenom: "Prénom",
+        nom: "Nom",
+        telephone: "Téléphone professionnel",
+        specialite: "Spécialité",
+        placeholderSpecialite: "ex: Médecine générale",
+        numeroOrdre: "N° d'ordre",
+        placeholderNumeroOrdre: "Inscription à l'Ordre des Médecins",
+        motDePasse: "Mot de passe initial *",
+        genererMotDePasse: "Générer un mot de passe fort",
+        copie: "Copié !",
+        placeholderMotDePasse: "Mot de passe ou généré automatiquement",
+        copierMotDePasse: "Copier le mot de passe",
+        activerImmediatement: "Activer immédiatement le compte",
+        creationEnCours: "Création en cours…",
+        creerCompte: "Créer le compte",
+        modifierTitre: "Modifier l'utilisateur",
+        modifierSousTitre: "Mettez à jour le rôle métier et les informations du profil",
+        roleMetier: "Rôle métier",
+        fixeCreation: "Fixé à la création",
+        roleActuel: "Rôle actuel de l'utilisateur",
+        roleNonModifiable: "Rôle non modifiable",
+        compteActif: "Compte actif",
+        enregistrement: "Enregistrement…",
+        sauvegarder: "Sauvegarder",
+      },
+      suppression: {
+        titre: "Supprimer l'utilisateur ?",
+        irreversible: "Cette action est irréversible",
+        confirmation: "Êtes-vous sûr de vouloir supprimer définitivement le compte de",
+        revocation: "Toutes les permissions associées à ce compte seront révoquées immédiatement.",
+        enCours: "Suppression…",
+        definitivement: "Supprimer définitivement",
+      },
+      messages: {
+        cree: "L'utilisateur a été créé avec succès.",
+        erreurCreation: "Erreur lors de la création de l'utilisateur.",
+        misAJour: "Les informations ont été mises à jour.",
+        erreurModification: "Erreur lors de la modification.",
+        compteActive: "Compte activé avec succès.",
+        compteDesactive: "Compte désactivé avec succès.",
+        erreurStatut: "Impossible de modifier le statut.",
+        supprime: "Le compte utilisateur a été supprimé.",
+        erreurSuppression: "Impossible de supprimer ce compte.",
+      },
+    },
     pages: {
       dashboardTitre: "Tableau de bord",
       consultationsTitre: "Consultations",
@@ -1132,6 +1346,113 @@ export const DICTIONNAIRES: Record<Langue, DictionnaireI18n> = {
         erreur: "Tsy voafindra io fotoana io.",
       },
     },
+    utilisateurs: {
+      reserveAdmin: "Ny mpitantana ny rafitra ihany no afaka mampiasa ity fitantanana kaonty ity.",
+      titre: "Fitantanana ny kaontin'ny mpampiasa",
+      comptes: "kaonty",
+      sousTitre: "Mamorona fidirana, omeo andraikitra ary tantano ny fahazoan-dàlan'ny mpiasa.",
+      nouvelUtilisateur: "Mpampiasa vaovao",
+      roles: {
+        ADMIN: "Mpitantana",
+        MEDECIN: "Dokotera",
+        SECRETAIRE: "Sekretera",
+        PATIENT: "Marary",
+      },
+      stats: {
+        total: "Totaliny",
+        comptesEnregistres: "Kaonty voasoratra",
+        medecins: "Dokotera",
+        corpsMedical: "Mpitsabo",
+        secretaires: "Sekretera",
+        accueil: "Fandraisana",
+        admins: "Mpitantana",
+        accesComplet: "Fidirana feno",
+        actifs: "Mavitrika",
+        inactifs: "tsy mavitrika",
+        operationnels: "Kaonty miasa",
+      },
+      filtres: {
+        recherche: "Hikaroka amin'ny anarana, fanampin'anarana, mailaka, anarana fidirana...",
+        tousRoles: "Andraikitra rehetra",
+        tousStatuts: "Sata rehetra",
+        actifsSeulement: "Ireo mavitrika ihany",
+        inactifsSeulement: "Ireo tsy mavitrika ihany",
+      },
+      table: {
+        utilisateur: "Mpampiasa",
+        role: "Andraikitra",
+        coordonnees: "Fifandraisana",
+        creeLe: "Noforonina ny",
+        chargement: "Mampiditra ny mpampiasa…",
+        aucun: "Tsy nahitana mpampiasa",
+        aucunAide: "Ovay ny fepetra fikarohana na ampidiro mpampiasa vaovao.",
+        nomNonRenseigne: "Tsy misy anarana",
+        vous: "Ianao",
+        nonRenseigne: "Tsy voafeno",
+        actif: "Mavitrika",
+        suspendu: "Naato",
+        modifier: "Hanova ny mpampiasa",
+        pasDesactiverSoi: "Tsy afaka manajanona ny kaontinao manokana ianao",
+        suspendre: "Hampiato ny kaonty",
+        activer: "Hampandeha ny kaonty",
+        pasSupprimerSoi: "Tsy afaka mamafa ny kaontinao manokana ianao",
+        supprimer: "Hamafa ny kaonty",
+      },
+      form: {
+        creerTitre: "Hamorona mpampiasa",
+        creerSousTitre: "Farito ny fidirana sy ny andraikitry ny mpiasa vaovao",
+        roleAcces: "Andraikitra sy haavon'ny fidirana *",
+        medecinDesc: "Fizahana, taratasim-panafody",
+        secretaireDesc: "Marary, fotoana",
+        adminDesc: "Fitantanana feno sy kaonty",
+        identifiant: "Anarana fidirana *",
+        emailObligatoire: "Adiresy mailaka *",
+        email: "Adiresy mailaka",
+        prenom: "Fanampin'anarana",
+        nom: "Anarana",
+        telephone: "Finday ho an'ny asa",
+        specialite: "Sampana",
+        placeholderSpecialite: "ohatra : Fitsaboana ankapobeny",
+        numeroOrdre: "Laharana amin'ny Holafitra",
+        placeholderNumeroOrdre: "Fisoratana ao amin'ny Holafitry ny Dokotera",
+        motDePasse: "Tenimiafina voalohany *",
+        genererMotDePasse: "Hamorona tenimiafina matanjaka",
+        copie: "Voadika !",
+        placeholderMotDePasse: "Tenimiafina na noforonina ho azy",
+        copierMotDePasse: "Hadika ny tenimiafina",
+        activerImmediatement: "Hampandeha avy hatrany ny kaonty",
+        creationEnCours: "Eo am-pamoronana…",
+        creerCompte: "Hamorona ny kaonty",
+        modifierTitre: "Hanova ny mpampiasa",
+        modifierSousTitre: "Havaozy ny andraikitra sy ny mombamomba ny mpampiasa",
+        roleMetier: "Andraikitra",
+        fixeCreation: "Voafaritra tamin'ny famoronana",
+        roleActuel: "Andraikitry ny mpampiasa amin'izao",
+        roleNonModifiable: "Tsy azo ovaina ny andraikitra",
+        compteActif: "Kaonty mavitrika",
+        enregistrement: "Eo am-pitahirizana…",
+        sauvegarder: "Tehirizo",
+      },
+      suppression: {
+        titre: "Hamafa ny mpampiasa ?",
+        irreversible: "Tsy azo averina io hetsika io",
+        confirmation: "Tena hamafa tanteraka ny kaontin'i",
+        revocation: "Hofoanana avy hatrany ny fahazoan-dàlana rehetra mifandraika amin'ity kaonty ity.",
+        enCours: "Eo am-pamafana…",
+        definitivement: "Fafana tanteraka",
+      },
+      messages: {
+        cree: "Voaforona soa aman-tsara ny mpampiasa.",
+        erreurCreation: "Nisy olana tamin'ny famoronana ny mpampiasa.",
+        misAJour: "Voavao ny mombamomba.",
+        erreurModification: "Nisy olana tamin'ny fanovana.",
+        compteActive: "Mandeha ny kaonty.",
+        compteDesactive: "Naato ny kaonty.",
+        erreurStatut: "Tsy voaova ny sata.",
+        supprime: "Voafafa ny kaontin'ny mpampiasa.",
+        erreurSuppression: "Tsy voafafa io kaonty io.",
+      },
+    },
     pages: {
       dashboardTitre: "Tabilao fanaraha-maso",
       consultationsTitre: "Fizahana",
@@ -1463,6 +1784,113 @@ export const DICTIONNAIRES: Record<Langue, DictionnaireI18n> = {
         ouDecaler: "or reschedule",
         confie: "{patient}'s appointment assigned to {medecin}.",
         erreur: "Unable to reassign this appointment.",
+      },
+    },
+    utilisateurs: {
+      reserveAdmin: "This account management area is strictly reserved for system administrators.",
+      titre: "User account management",
+      comptes: "accounts",
+      sousTitre: "Create access, assign job roles and manage staff permissions.",
+      nouvelUtilisateur: "New user",
+      roles: {
+        ADMIN: "Administrator",
+        MEDECIN: "Doctor",
+        SECRETAIRE: "Secretary",
+        PATIENT: "Patient",
+      },
+      stats: {
+        total: "Total",
+        comptesEnregistres: "Registered accounts",
+        medecins: "Doctors",
+        corpsMedical: "Medical staff",
+        secretaires: "Secretaries",
+        accueil: "Front desk",
+        admins: "Admins",
+        accesComplet: "Full access",
+        actifs: "Active",
+        inactifs: "inactive",
+        operationnels: "Operational accounts",
+      },
+      filtres: {
+        recherche: "Search by last name, first name, email, username...",
+        tousRoles: "All roles",
+        tousStatuts: "All statuses",
+        actifsSeulement: "Active only",
+        inactifsSeulement: "Inactive only",
+      },
+      table: {
+        utilisateur: "User",
+        role: "Job role",
+        coordonnees: "Contact",
+        creeLe: "Created on",
+        chargement: "Loading users…",
+        aucun: "No user found",
+        aucunAide: "Change your search criteria or add a new user.",
+        nomNonRenseigne: "No name provided",
+        vous: "You",
+        nonRenseigne: "Not provided",
+        actif: "Active",
+        suspendu: "Suspended",
+        modifier: "Edit user",
+        pasDesactiverSoi: "You cannot deactivate your own account",
+        suspendre: "Suspend account",
+        activer: "Activate account",
+        pasSupprimerSoi: "You cannot delete your own account",
+        supprimer: "Delete account",
+      },
+      form: {
+        creerTitre: "Create a user",
+        creerSousTitre: "Set the access and role of the new staff member",
+        roleAcces: "Role & access level *",
+        medecinDesc: "Consultations, prescriptions",
+        secretaireDesc: "Patients, appointments",
+        adminDesc: "Full management & accounts",
+        identifiant: "Username *",
+        emailObligatoire: "Email address *",
+        email: "Email address",
+        prenom: "First name",
+        nom: "Last name",
+        telephone: "Work phone",
+        specialite: "Specialty",
+        placeholderSpecialite: "e.g. General medicine",
+        numeroOrdre: "Registration no.",
+        placeholderNumeroOrdre: "Medical council registration",
+        motDePasse: "Initial password *",
+        genererMotDePasse: "Generate a strong password",
+        copie: "Copied!",
+        placeholderMotDePasse: "Password or generated automatically",
+        copierMotDePasse: "Copy password",
+        activerImmediatement: "Activate the account immediately",
+        creationEnCours: "Creating…",
+        creerCompte: "Create account",
+        modifierTitre: "Edit user",
+        modifierSousTitre: "Update the job role and profile information",
+        roleMetier: "Job role",
+        fixeCreation: "Set at creation",
+        roleActuel: "User's current role",
+        roleNonModifiable: "Role cannot be changed",
+        compteActif: "Active account",
+        enregistrement: "Saving…",
+        sauvegarder: "Save",
+      },
+      suppression: {
+        titre: "Delete this user?",
+        irreversible: "This action cannot be undone",
+        confirmation: "Are you sure you want to permanently delete the account of",
+        revocation: "All permissions linked to this account will be revoked immediately.",
+        enCours: "Deleting…",
+        definitivement: "Delete permanently",
+      },
+      messages: {
+        cree: "The user was created successfully.",
+        erreurCreation: "Error while creating the user.",
+        misAJour: "The information has been updated.",
+        erreurModification: "Error while saving changes.",
+        compteActive: "Account activated successfully.",
+        compteDesactive: "Account deactivated successfully.",
+        erreurStatut: "Unable to change the status.",
+        supprime: "The user account has been deleted.",
+        erreurSuppression: "Unable to delete this account.",
       },
     },
     pages: {

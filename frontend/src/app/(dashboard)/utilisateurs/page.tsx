@@ -15,9 +15,11 @@ import { UserCreateModal } from "@/components/utilisateurs/UserCreateModal"
 import { UserEditModal } from "@/components/utilisateurs/UserEditModal"
 import { UserDeleteModal } from "@/components/utilisateurs/UserDeleteModal"
 import { useUserMutations } from "@/components/utilisateurs/useUserMutations"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 export default function UtilisateursPage() {
   const router = useRouter()
+  const { t } = useI18n()
   const queryClient = useQueryClient()
 
   // Filtres
@@ -104,15 +106,15 @@ export default function UtilisateursPage() {
       <div className="flex-1 flex flex-col items-center justify-center p-8">
         <div className="rounded-lg border border-destructive/30 bg-destructive/10 p-8 shadow-sm text-center max-w-md">
           <ShieldAlert className="mx-auto size-12 text-destructive mb-3" />
-          <h2 className="text-xl font-bold text-foreground">Accès restreint</h2>
+          <h2 className="text-xl font-bold text-foreground">{t.audit.accesRestreint}</h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            Cet espace de gestion des comptes est strictement réservé aux Administrateurs du système.
+            {t.utilisateurs.reserveAdmin}
           </p>
           <button
             onClick={() => router.push("/patients")}
             className="mt-6 rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-sm hover:bg-primary/90 cursor-pointer"
           >
-            Retourner aux patients
+            {t.audit.retourPatients}
           </button>
         </div>
       </div>
@@ -145,16 +147,16 @@ export default function UtilisateursPage() {
           <div>
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary dark:text-accent">
               <Shield className="size-3.5" />
-              <span>Administration &amp; Sécurité</span>
+              <span>{t.audit.rubrique}</span>
             </div>
             <h1 className="mt-1 text-2xl font-bold tracking-tight text-foreground sm:text-3xl flex items-center gap-3">
-              Gestion des comptes utilisateurs
+              {t.utilisateurs.titre}
               <span className="rounded-full bg-primary/20 px-3 py-0.5 text-xs font-semibold text-primary dark:bg-primary/20 dark:text-primary-foreground">
-                {usersData?.count ?? 0} comptes
+                {usersData?.count ?? 0} {t.utilisateurs.comptes}
               </span>
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">
-              Créez des accès, attribuez les rôles métier et pilotez les autorisations du personnel.
+              {t.utilisateurs.sousTitre}
             </p>
           </div>
 
@@ -168,7 +170,7 @@ export default function UtilisateursPage() {
               className="flex items-center gap-2 rounded-xl bg-primary hover:bg-primary/90 px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-all active:scale-[0.99] cursor-pointer"
             >
               <UserPlus className="size-4.5" />
-              <span>Nouvel utilisateur</span>
+              <span>{t.utilisateurs.nouvelUtilisateur}</span>
             </button>
           </div>
         </div>

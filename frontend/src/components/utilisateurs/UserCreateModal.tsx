@@ -1,4 +1,5 @@
 import { UserPlus, XCircle, Stethoscope, Briefcase, Shield, KeyRound, Check, Copy } from "lucide-react"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 interface CreateUserFormData {
   username: string
@@ -38,6 +39,7 @@ export function UserCreateModal({
   onGeneratePassword,
   onCopyPassword,
 }: UserCreateModalProps) {
+  const { t } = useI18n()
   if (!isOpen) return null
 
   return (
@@ -49,9 +51,9 @@ export function UserCreateModal({
               <UserPlus className="size-5" />
             </div>
             <div>
-              <h3 className="text-lg font-bold text-foreground">Créer un utilisateur</h3>
+              <h3 className="text-lg font-bold text-foreground">{t.utilisateurs.form.creerTitre}</h3>
               <p className="text-xs text-muted-foreground">
-                Définissez les accès et le rôle du nouvel agent hospitalier
+                {t.utilisateurs.form.creerSousTitre}
               </p>
             </div>
           </div>
@@ -79,7 +81,7 @@ export function UserCreateModal({
           {/* Choix du rôle par cartes visuelles */}
           <div>
             <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground block mb-2">
-              Rôle &amp; Niveau d&apos;accès *
+              {t.utilisateurs.form.roleAcces}
             </label>
             <div className="grid grid-cols-3 gap-3">
               <button
@@ -92,8 +94,8 @@ export function UserCreateModal({
                 }`}
               >
                 <Stethoscope className="size-5 mb-1.5 text-emerald-600" />
-                <span className="font-bold">Médecin</span>
-                <span className="text-[10px] opacity-75 mt-0.5">Consultations, ordonnances</span>
+                <span className="font-bold">{t.utilisateurs.roles.MEDECIN}</span>
+                <span className="text-[10px] opacity-75 mt-0.5">{t.utilisateurs.form.medecinDesc}</span>
               </button>
 
               <button
@@ -106,8 +108,8 @@ export function UserCreateModal({
                 }`}
               >
                 <Briefcase className="size-5 mb-1.5 text-amber-600" />
-                <span className="font-bold">Secrétaire</span>
-                <span className="text-[10px] opacity-75 mt-0.5">Patients, rendez-vous</span>
+                <span className="font-bold">{t.utilisateurs.roles.SECRETAIRE}</span>
+                <span className="text-[10px] opacity-75 mt-0.5">{t.utilisateurs.form.secretaireDesc}</span>
               </button>
 
               <button
@@ -120,8 +122,8 @@ export function UserCreateModal({
                 }`}
               >
                 <Shield className="size-5 mb-1.5 text-primary" />
-                <span className="font-bold">Administrateur</span>
-                <span className="text-[10px] opacity-75 mt-0.5">Gestion complète &amp; comptes</span>
+                <span className="font-bold">{t.utilisateurs.roles.ADMIN}</span>
+                <span className="text-[10px] opacity-75 mt-0.5">{t.utilisateurs.form.adminDesc}</span>
               </button>
             </div>
           </div>
@@ -130,7 +132,7 @@ export function UserCreateModal({
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="text-xs font-medium text-foreground block mb-1">
-                Identifiant de connexion *
+                {t.utilisateurs.form.identifiant}
               </label>
               <input
                 type="text"
@@ -144,7 +146,7 @@ export function UserCreateModal({
             </div>
             <div>
               <label className="text-xs font-medium text-foreground block mb-1">
-                Adresse email *
+                {t.utilisateurs.form.emailObligatoire}
               </label>
               <input
                 type="email"
@@ -161,7 +163,7 @@ export function UserCreateModal({
           {/* Prénom & Nom */}
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs font-medium text-foreground block mb-1">Prénom</label>
+              <label className="text-xs font-medium text-foreground block mb-1">{t.utilisateurs.form.prenom}</label>
               <input
                 type="text"
                 id="create-user-firstname"
@@ -172,7 +174,7 @@ export function UserCreateModal({
               />
             </div>
             <div>
-              <label className="text-xs font-medium text-foreground block mb-1">Nom</label>
+              <label className="text-xs font-medium text-foreground block mb-1">{t.utilisateurs.form.nom}</label>
               <input
                 type="text"
                 id="create-user-lastname"
@@ -187,7 +189,7 @@ export function UserCreateModal({
           {/* Téléphone */}
           <div>
             <label className="text-xs font-medium text-foreground block mb-1">
-              Téléphone professionnel
+              {t.utilisateurs.form.telephone}
             </label>
             <input
               type="text"
@@ -203,26 +205,26 @@ export function UserCreateModal({
           {form.role === "MEDECIN" && (
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="text-xs font-medium text-foreground block mb-1">Spécialité</label>
+                <label className="text-xs font-medium text-foreground block mb-1">{t.utilisateurs.form.specialite}</label>
                 <input
                   type="text"
                   id="create-user-specialite"
                   maxLength={100}
                   value={form.specialite}
                   onChange={(e) => setForm({ ...form, specialite: e.target.value })}
-                  placeholder="ex: Médecine générale"
+                  placeholder={t.utilisateurs.form.placeholderSpecialite}
                   className="h-10 w-full rounded-xl border border-border bg-background px-3 text-sm focus:border-primary focus:outline-none"
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-foreground block mb-1">N° d&apos;ordre</label>
+                <label className="text-xs font-medium text-foreground block mb-1">{t.utilisateurs.form.numeroOrdre}</label>
                 <input
                   type="text"
                   id="create-user-numero-ordre"
                   maxLength={50}
                   value={form.numero_ordre}
                   onChange={(e) => setForm({ ...form, numero_ordre: e.target.value })}
-                  placeholder="Inscription à l'Ordre des Médecins"
+                  placeholder={t.utilisateurs.form.placeholderNumeroOrdre}
                   className="h-10 w-full rounded-xl border border-border bg-background px-3 text-sm focus:border-primary focus:outline-none"
                 />
               </div>
@@ -233,7 +235,7 @@ export function UserCreateModal({
           <div>
             <div className="flex items-center justify-between mb-1">
               <label className="text-xs font-medium text-foreground">
-                Mot de passe initial *
+                {t.utilisateurs.form.motDePasse}
               </label>
               <button
                 type="button"
@@ -241,7 +243,7 @@ export function UserCreateModal({
                 className="text-[11px] font-semibold text-primary hover:text-primary dark:text-accent flex items-center gap-1 cursor-pointer"
               >
                 <KeyRound className="size-3" />
-                {copiedPassword ? "Copié !" : "Générer un mot de passe fort"}
+                {copiedPassword ? t.utilisateurs.form.copie : t.utilisateurs.form.genererMotDePasse}
               </button>
             </div>
             <div className="relative">
@@ -251,7 +253,7 @@ export function UserCreateModal({
                 id="create-user-password"
                 value={form.password}
                 onChange={(e) => setForm({ ...form, password: e.target.value })}
-                placeholder="Mot de passe ou généré automatiquement"
+                placeholder={t.utilisateurs.form.placeholderMotDePasse}
                 className="h-10 w-full rounded-xl border border-border bg-background px-3 pr-10 text-sm font-mono focus:border-primary focus:outline-none"
               />
               {form.password && (
@@ -259,7 +261,7 @@ export function UserCreateModal({
                   type="button"
                   onClick={onCopyPassword}
                   className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
-                  title="Copier le mot de passe"
+                  title={t.utilisateurs.form.copierMotDePasse}
                 >
                   {copiedPassword ? <Check className="size-4 text-emerald-600" /> : <Copy className="size-4" />}
                 </button>
@@ -277,7 +279,7 @@ export function UserCreateModal({
               className="size-4 rounded-md border-border text-primary focus:ring-primary cursor-pointer"
             />
             <label htmlFor="create-user-is-active" className="text-xs text-foreground cursor-pointer">
-              Activer immédiatement le compte
+              {t.utilisateurs.form.activerImmediatement}
             </label>
           </div>
 
@@ -288,7 +290,7 @@ export function UserCreateModal({
               onClick={onClose}
               className="rounded-xl border border-border px-4 py-2 text-sm font-medium text-foreground hover:bg-muted cursor-pointer"
             >
-              Annuler
+              {t.commun.annuler}
             </button>
             <button
               type="submit"
@@ -296,7 +298,7 @@ export function UserCreateModal({
               id="btn-submit-create-user"
               className="flex items-center gap-2 rounded-xl bg-primary px-5 py-2 text-sm font-semibold text-white hover:bg-primary/90 disabled:opacity-50 cursor-pointer"
             >
-              {isPending ? "Création en cours…" : "Créer le compte"}
+              {isPending ? t.utilisateurs.form.creationEnCours : t.utilisateurs.form.creerCompte}
             </button>
           </div>
         </form>

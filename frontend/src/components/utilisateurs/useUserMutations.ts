@@ -2,11 +2,13 @@ import { useState } from "react"
 import { useMutation } from "@tanstack/react-query"
 import { apiClient } from "@/lib/api-client"
 import { Utilisateur } from "./types"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 export function useUserMutations(
   refreshAll: () => void,
   showNotification: (type: "success" | "error", message: string) => void
 ) {
+  const { t } = useI18n()
   const [isCreateOpen, setIsCreateOpen] = useState(false)
   const [editingUser, setEditingUser] = useState<Utilisateur | null>(null)
   const [deletingUser, setDeletingUser] = useState<Utilisateur | null>(null)
@@ -60,7 +62,7 @@ export function useUserMutations(
       })
       setCreateError(null)
       refreshAll()
-      showNotification("success", "L'utilisateur a été créé avec succès.")
+      showNotification("success", t.utilisateurs.messages.cree)
     },
     onError: (err: unknown) => {
       const resp = (err as { response?: { data?: Record<string, unknown> } })?.response
@@ -68,7 +70,7 @@ export function useUserMutations(
         ? Object.entries(resp.data)
             .map(([k, v]) => `${k}: ${Array.isArray(v) ? v.join(" ") : v}`)
             .join(" | ")
-        : "Erreur lors de la création de l'utilisateur."
+        : t.utilisateurs.messages.erreurCreation
       setCreateError(msg)
     },
   })
@@ -83,7 +85,7 @@ export function useUserMutations(
       setEditingUser(null)
       setEditError(null)
       refreshAll()
-      showNotification("success", "Les informations ont été mises à jour.")
+      showNotification("success", t.utilisateurs.messages.misAJour)
     },
     onError: (err: unknown) => {
       const resp = (err as { response?: { data?: Record<string, unknown> } })?.response
@@ -91,7 +93,7 @@ export function useUserMutations(
         ? Object.entries(resp.data)
             .map(([k, v]) => `${k}: ${Array.isArray(v) ? v.join(" ") : v}`)
             .join(" | ")
-        : "Erreur lors de la modification."
+        : t.utilisateurs.messages.erreurModification
       setEditError(msg)
     },
   })
@@ -101,13 +103,16 @@ export function useUserMutations(
       const { data } = await apiClient.post(`/accounts/utilisateurs/${user.id}/toggle-active/`)
       return data
     },
-    onSuccess: (res: { message?: string }) => {
+    onSuccess: (res: { is_active: boolean }) => {
       refreshAll()
-      showNotification("success", res.message || "Statut modifié avec succès.")
+      showNotification(
+        "success",
+        res.is_active ? t.utilisateurs.messages.compteActive : t.utilisateurs.messages.compteDesactive,
+      )
     },
     onError: (err: unknown) => {
       const resp = (err as { response?: { data?: { detail?: string } } })?.response
-      showNotification("error", resp?.data?.detail || "Impossible de modifier le statut.")
+      showNotification("error", resp?.data?.detail || t.utilisateurs.messages.erreurStatut)
     },
   })
 
@@ -119,11 +124,11 @@ export function useUserMutations(
     onSuccess: () => {
       setDeletingUser(null)
       refreshAll()
-      showNotification("success", "Le compte utilisateur a été supprimé.")
+      showNotification("success", t.utilisateurs.messages.supprime)
     },
     onError: (err: unknown) => {
       const resp = (err as { response?: { data?: { detail?: string } } })?.response
-      showNotification("error", resp?.data?.detail || "Impossible de supprimer ce compte.")
+      showNotification("error", resp?.data?.detail || t.utilisateurs.messages.erreurSuppression)
     },
   })
 

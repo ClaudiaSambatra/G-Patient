@@ -1,5 +1,6 @@
 import { Edit3, XCircle, Lock, Stethoscope, Briefcase, Shield } from "lucide-react"
 import { Utilisateur } from "./types"
+import { useI18n } from "@/lib/i18n/I18nProvider"
 
 interface EditUserFormData {
   username: string
@@ -34,6 +35,7 @@ export function UserEditModal({
   error,
   isSelf,
 }: UserEditModalProps) {
+  const { t } = useI18n()
   if (!user) return null
 
   return (
@@ -55,10 +57,10 @@ export function UserEditModal({
             )}
             <div>
               <h3 className="text-lg font-bold text-foreground">
-                Modifier l&apos;utilisateur @{user.username}
+                {t.utilisateurs.form.modifierTitre} @{user.username}
               </h3>
               <p className="text-xs text-muted-foreground">
-                Mettez à jour le rôle métier et les informations du profil
+                {t.utilisateurs.form.modifierSousTitre}
               </p>
             </div>
           </div>
@@ -87,18 +89,18 @@ export function UserEditModal({
           <div>
             <div className="flex items-center justify-between mb-2">
               <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground block">
-                Rôle métier
+                {t.utilisateurs.form.roleMetier}
               </label>
               <span className="text-[11px] text-muted-foreground flex items-center gap-1">
                 <Lock className="size-3" />
-                Fixé à la création
+                {t.utilisateurs.form.fixeCreation}
               </span>
             </div>
             <div className="grid grid-cols-3 gap-3">
               <button
                 type="button"
                 disabled={true}
-                title={user.role === "MEDECIN" ? "Rôle actuel de l'utilisateur" : "Rôle non modifiable"}
+                title={user.role === "MEDECIN" ? t.utilisateurs.form.roleActuel : t.utilisateurs.form.roleNonModifiable}
                 className={`flex flex-col items-center text-center p-3 rounded-xl border text-xs transition-all ${
                   user.role === "MEDECIN"
                     ? "border-emerald-500 bg-emerald-50/50 text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200 ring-2 ring-emerald-500/20 shadow-xs cursor-default"
@@ -106,13 +108,13 @@ export function UserEditModal({
                 }`}
               >
                 <Stethoscope className={`size-5 mb-1.5 ${user.role === "MEDECIN" ? "text-emerald-600" : "text-muted-foreground"}`} />
-                <span className="font-bold">Médecin</span>
+                <span className="font-bold">{t.utilisateurs.roles.MEDECIN}</span>
               </button>
 
               <button
                 type="button"
                 disabled={true}
-                title={user.role === "SECRETAIRE" ? "Rôle actuel de l'utilisateur" : "Rôle non modifiable"}
+                title={user.role === "SECRETAIRE" ? t.utilisateurs.form.roleActuel : t.utilisateurs.form.roleNonModifiable}
                 className={`flex flex-col items-center text-center p-3 rounded-xl border text-xs transition-all ${
                   user.role === "SECRETAIRE"
                     ? "border-amber-500 bg-amber-50/50 text-amber-900 dark:bg-amber-950/40 dark:text-amber-200 ring-2 ring-amber-500/20 shadow-xs cursor-default"
@@ -120,13 +122,13 @@ export function UserEditModal({
                 }`}
               >
                 <Briefcase className={`size-5 mb-1.5 ${user.role === "SECRETAIRE" ? "text-amber-600" : "text-muted-foreground"}`} />
-                <span className="font-bold">Secrétaire</span>
+                <span className="font-bold">{t.utilisateurs.roles.SECRETAIRE}</span>
               </button>
 
               <button
                 type="button"
                 disabled={true}
-                title={user.role === "ADMIN" ? "Rôle actuel de l'utilisateur" : "Rôle non modifiable"}
+                title={user.role === "ADMIN" ? t.utilisateurs.form.roleActuel : t.utilisateurs.form.roleNonModifiable}
                 className={`flex flex-col items-center text-center p-3 rounded-xl border text-xs transition-all ${
                   user.role === "ADMIN"
                     ? "border-primary bg-primary/10 text-primary-foreground dark:bg-primary/20 dark:text-primary ring-2 ring-primary/20 shadow-xs cursor-default"
@@ -134,7 +136,7 @@ export function UserEditModal({
                 }`}
               >
                 <Shield className={`size-5 mb-1.5 ${user.role === "ADMIN" ? "text-primary" : "text-muted-foreground"}`} />
-                <span className="font-bold">Administrateur</span>
+                <span className="font-bold">{t.utilisateurs.roles.ADMIN}</span>
               </button>
             </div>
           </div>
@@ -143,7 +145,7 @@ export function UserEditModal({
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="text-xs font-medium text-foreground block mb-1">
-                Identifiant de connexion *
+                {t.utilisateurs.form.identifiant}
               </label>
               <input
                 type="text"
@@ -156,7 +158,7 @@ export function UserEditModal({
             </div>
             <div>
               <label className="text-xs font-medium text-foreground block mb-1">
-                Adresse email
+                {t.utilisateurs.form.email}
               </label>
               <input
                 type="email"
@@ -172,7 +174,7 @@ export function UserEditModal({
           {/* Prénom & Nom */}
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs font-medium text-foreground block mb-1">Prénom</label>
+              <label className="text-xs font-medium text-foreground block mb-1">{t.utilisateurs.form.prenom}</label>
               <input
                 type="text"
                 id="edit-user-firstname"
@@ -182,7 +184,7 @@ export function UserEditModal({
               />
             </div>
             <div>
-              <label className="text-xs font-medium text-foreground block mb-1">Nom</label>
+              <label className="text-xs font-medium text-foreground block mb-1">{t.utilisateurs.form.nom}</label>
               <input
                 type="text"
                 id="edit-user-lastname"
@@ -196,7 +198,7 @@ export function UserEditModal({
           {/* Téléphone */}
           <div>
             <label className="text-xs font-medium text-foreground block mb-1">
-              Téléphone professionnel
+              {t.utilisateurs.form.telephone}
             </label>
             <input
               type="text"
@@ -211,26 +213,26 @@ export function UserEditModal({
           {user.role === "MEDECIN" && (
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="text-xs font-medium text-foreground block mb-1">Spécialité</label>
+                <label className="text-xs font-medium text-foreground block mb-1">{t.utilisateurs.form.specialite}</label>
                 <input
                   type="text"
                   id="edit-user-specialite"
                   maxLength={100}
                   value={form.specialite}
                   onChange={(e) => setForm({ ...form, specialite: e.target.value })}
-                  placeholder="ex: Médecine générale"
+                  placeholder={t.utilisateurs.form.placeholderSpecialite}
                   className="h-10 w-full rounded-xl border border-border bg-background px-3 text-sm focus:border-primary focus:outline-none"
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-foreground block mb-1">N° d&apos;ordre</label>
+                <label className="text-xs font-medium text-foreground block mb-1">{t.utilisateurs.form.numeroOrdre}</label>
                 <input
                   type="text"
                   id="edit-user-numero-ordre"
                   maxLength={50}
                   value={form.numero_ordre}
                   onChange={(e) => setForm({ ...form, numero_ordre: e.target.value })}
-                  placeholder="Inscription à l'Ordre des Médecins"
+                  placeholder={t.utilisateurs.form.placeholderNumeroOrdre}
                   className="h-10 w-full rounded-xl border border-border bg-background px-3 text-sm focus:border-primary focus:outline-none"
                 />
               </div>
@@ -248,7 +250,7 @@ export function UserEditModal({
               className="size-4 rounded-md border-border text-primary focus:ring-primary cursor-pointer"
             />
             <label htmlFor="edit-user-is-active" className="text-xs text-foreground cursor-pointer">
-              Compte actif
+              {t.utilisateurs.form.compteActif}
             </label>
           </div>
 
@@ -259,7 +261,7 @@ export function UserEditModal({
               onClick={onClose}
               className="rounded-xl border border-border px-4 py-2 text-sm font-medium text-foreground hover:bg-muted cursor-pointer"
             >
-              Annuler
+              {t.commun.annuler}
             </button>
             <button
               type="submit"
@@ -267,7 +269,7 @@ export function UserEditModal({
               id="btn-submit-edit-user"
               className="flex items-center gap-2 rounded-xl bg-primary px-5 py-2 text-sm font-semibold text-white hover:bg-primary/90 disabled:opacity-50 cursor-pointer"
             >
-              {isPending ? "Enregistrement…" : "Sauvegarder"}
+              {isPending ? t.utilisateurs.form.enregistrement : t.utilisateurs.form.sauvegarder}
             </button>
           </div>
         </form>
